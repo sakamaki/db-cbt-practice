@@ -24,10 +24,30 @@ const DOCS = [
 
 type DocKey = (typeof DOCS)[number]["key"];
 
+/** 右側に出すもの。自分の解答か、自分の書き込み（マーカー・線）を重ねた問題冊子 */
+const SIDES = [
+  { key: "answers", label: "自分の解答" },
+  { key: "drawing", label: "描いた図" },
+] as const;
+
+type SideKey = (typeof SIDES)[number]["key"];
+
 export function ResultReview({ result, exam }: { result: ExamResult; exam: CatalogExam }) {
   const [doc, setDoc] = useState<DocKey>("answer");
   const [zoom, setZoom] = useState(100);
+  const [side, setSide] = useState<SideKey>("answers");
+  const [sideZoom, setSideZoom] = useState(100);
   const annotations = result.annotations ?? EMPTY_ANNOTATIONS;
+  // 書き込みのあるページ。右側で問題冊子を開いたら最初のページへ移る
+  const drawnPages = [...new Set([...annotations.markers, ...annotations.lines].map((a) => a.page))].sort(
+    (a, b) => a - b,
+  );
+  const [jump, setJump] = useState<{ page: number; seq: number } | null>(null);
+  const jumpTo = (page: number) => setJump((j) => ({ page, seq: (j?.seq ?? 0) + 1 }));
+  const openSide = (key: SideKey) => {
+    setSide(key);
+    if (key === "drawing" && drawnPages.length > 0) jumpTo(drawnPages[0]);
+  };
   const reviewKeys = result.reviewKeys ?? [];
 
   const byQuestion = result.selectedQuestions.map((no) => ({
@@ -99,37 +119,94 @@ export function ResultReview({ result, exam }: { result: ExamResult; exam: Catal
         </ResizablePanel>
         <ResizableHandle withHandle />
         <ResizablePanel id="mine" defaultSize="38" minSize="20">
-          <div className="h-full overflow-y-auto pb-16">
-            {byQuestion.length === 0 && (
-              <p className="p-4 text-sm text-neutral-700">解答する問題が選ばれていませんでした。</p>
-            )}
-            {byQuestion.map((q) => (
-              <section key={q.no}>
-                <h2 className="sticky top-0 z-10 border-b bg-neutral-100 px-3 py-1.5 text-sm font-bold">
-                  問{q.no}
-                  {q.theme && <span className="ml-2 font-normal">{q.theme}</span>}
-                  <span className="ml-2 text-xs font-normal text-neutral-600">
-                    未解答 {q.answers.filter((a) => a.type !== "diagram" && a.text.trim() === "").length} /{" "}
-                    {q.answers.filter((a) => a.type !== "diagram").length}欄
-                  </span>
-                </h2>
-                <dl className="divide-y">
-                  {q.answers.map((a) => (
-                    <ReviewItem
-                      key={a.itemId}
-                      answer={a}
-                      review={reviewKeys.includes(answerKey(a.questionNo, a.itemId))}
-                      lineCount={annotations.lines.length}
-                    />
-                  ))}
-                </dl>
-              </section>
-            ))}
-            {result.memo && (
-              <section>
-                <h2 className="sticky top-0 z-10 border-b bg-neutral-100 px-3 py-1.5 text-sm font-bold">メモ</h2>
-                <p className="whitespace-pre-wrap break-words px-3 py-2 text-sm">{result.memo}</p>
-              </section>
+          <div className="flex h-full flex-col">
+            <div className="flex h-9 shrink-0 items-center gap-3 border-b px-3">
+              <div className="flex overflow-hidden rounded border text-xs">
+                {SIDES.map((d) => (
+                  <button
+                    key={d.key}
+                    type="button"
+                    aria-pressed={side === d.key}
+                    onClick={() => openSide(d.key)}
+                    title={d.key === "drawing" ? "マーカーと線を重ねた問題冊子" : undefined}
+                    className={cn(
+                      "border-r px-3 py-1 whitespace-nowrap last:border-r-0",
+                      side === d.key ? "bg-slate-800 text-white" : "bg-white hover:bg-neutral-50",
+                    )}
+                  >
+                    {d.label}
+                  </button>
+                ))}
+              </div>
+              {side === "drawing" && <ZoomSlider value={sideZoom} onChange={setSideZoom} />}
+            </div>
+            {side === "drawing" ? (
+              <div className="flex min-h-0 flex-1 flex-col">
+                <div className="flex shrink-0 flex-wrap items-center gap-1.5 border-b px-3 py-1 text-xs text-neutral-700">
+                  {drawnPages.length === 0 ? (
+                    "マーカーも線も描いていませんでした。"
+                  ) : (
+                    <>
+                      書き込みのあるページ：
+                      {drawnPages.map((p) => (
+                        <button
+                          key={p}
+                          type="button"
+                          onClick={() => jumpTo(p)}
+                          className="rounded border bg-white px-1.5 tabular-nums hover:bg-neutral-50"
+                        >
+                          {p}ページ
+                        </button>
+                      ))}
+                    </>
+                  )}
+                </div>
+                <div className="min-h-0 flex-1">
+                  <PdfViewer
+                    url={fileUrl(exam.files.question)}
+                    zoom={sideZoom}
+                    jumpTo={jump}
+                    renderOverlay={(p, size) => (
+                      <AnnotationLayer page={p} width={size.width} height={size.height} annotations={annotations} />
+                    )}
+                  />
+                </div>
+              </div>
+            ) : (
+              <div className="min-h-0 flex-1 overflow-y-auto pb-16">
+                {byQuestion.length === 0 && (
+                  <p className="p-4 text-sm text-neutral-700">解答する問題が選ばれていませんでした。</p>
+                )}
+                {byQuestion.map((q) => (
+                  <section key={q.no}>
+                    <h2 className="sticky top-0 z-10 border-b bg-neutral-100 px-3 py-1.5 text-sm font-bold">
+                      問{q.no}
+                      {q.theme && <span className="ml-2 font-normal">{q.theme}</span>}
+                      <span className="ml-2 text-xs font-normal text-neutral-600">
+                        未解答 {q.answers.filter((a) => a.type !== "diagram" && a.text.trim() === "").length} /{" "}
+                        {q.answers.filter((a) => a.type !== "diagram").length}欄
+                      </span>
+                    </h2>
+                    <dl className="divide-y">
+                      {q.answers.map((a) => (
+                        <ReviewItem
+                          key={a.itemId}
+                          answer={a}
+                          review={reviewKeys.includes(answerKey(a.questionNo, a.itemId))}
+                          lineCount={annotations.lines.length}
+                          onShowDrawing={() => openSide("drawing")}
+                        />
+                      ))}
+                    </dl>
+                  </section>
+                ))}
+                {result.memo && (
+                  <section>
+                    <h2 className="sticky top-0 z-10 border-b bg-neutral-100 px-3 py-1.5 text-sm font-bold">メモ</h2>
+                    <p className="whitespace-pre-wrap break-words px-3 py-2 text-sm">{result.memo}</p>
+                  </section>
+                )}
+              </div>
             )}
           </div>
         </ResizablePanel>
@@ -138,7 +215,17 @@ export function ResultReview({ result, exam }: { result: ExamResult; exam: Catal
   );
 }
 
-function ReviewItem({ answer: a, review, lineCount }: { answer: ResultAnswer; review: boolean; lineCount: number }) {
+function ReviewItem({
+  answer: a,
+  review,
+  lineCount,
+  onShowDrawing,
+}: {
+  answer: ResultAnswer;
+  review: boolean;
+  lineCount: number;
+  onShowDrawing: () => void;
+}) {
   const empty = a.text.trim() === "";
   return (
     <div className={cn("border-l-4 px-3 py-2", review ? "border-amber-400 bg-amber-50/60" : "border-transparent")}>
@@ -150,7 +237,11 @@ function ReviewItem({ answer: a, review, lineCount }: { answer: ResultAnswer; re
       <dd className="mt-0.5 text-sm">
         {a.type === "diagram" ? (
           <span className="text-neutral-700">
-            図に描く設問。描いた線は全体で{lineCount}本（左を「問題冊子」にすると重ねて見られます）
+            図に描く設問。描いた線は全体で{lineCount}本。{" "}
+            <button type="button" onClick={onShowDrawing} className="text-blue-700 underline">
+              描いた図を見る
+            </button>
+            （解答例と並べて見られます）
           </span>
         ) : empty ? (
           <span className="rounded bg-red-50 px-1.5 text-red-700">未解答</span>

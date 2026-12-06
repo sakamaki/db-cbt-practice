@@ -18,9 +18,11 @@ type Props = {
   onPageChange?: (page: number, pageCount: number) => void;
   /** ページの上に重ねる層（マーカーなど）。page は1始まり、大きさは表示上のピクセル */
   renderOverlay?: (page: number, size: { width: number; height: number }) => React.ReactNode;
+  /** このページの先頭へ移る。同じページへもう一度移るときは seq を変える */
+  jumpTo?: { page: number; seq: number } | null;
 };
 
-export function PdfViewer({ url, zoom, blurred, onPageChange, renderOverlay }: Props) {
+export function PdfViewer({ url, zoom, blurred, onPageChange, renderOverlay, jumpTo }: Props) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [doc, setDoc] = useState<{ url: string; doc: PDFDocumentProxy; sizes: PageSize[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -95,6 +97,18 @@ export function PdfViewer({ url, zoom, blurred, onPageChange, renderOverlay }: P
     }
     onPageChange(page, heights.length);
   };
+
+  // 指定のページへ移る（読み込みが終わってから）
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || !loaded || !jumpTo) return;
+    const target = el.querySelector<HTMLElement>(`[data-page="${jumpTo.page}"]`);
+    if (!target) return;
+    // 枠を transform: scale() で縮めているので、画面上の距離を枠の中の距離に直す
+    const box = el.getBoundingClientRect();
+    const scale = el.offsetHeight > 0 ? box.height / el.offsetHeight : 1;
+    el.scrollTop += (target.getBoundingClientRect().top - box.top) / scale - PADDING;
+  }, [jumpTo, loaded]);
 
   useEffect(() => {
     if (loaded && onPageChange) onPageChange(1, loaded.sizes.length);
