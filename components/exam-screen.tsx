@@ -20,6 +20,7 @@ import { ZoomSlider } from "@/components/zoom-slider";
 import { EMPTY_ANNOTATIONS, type Annotations, type LineKind, type Tool } from "@/lib/annotations";
 import { answerKey, buildResultAnswers, formatDuration, isAnswered } from "@/lib/answers";
 import { fileUrl, saveResult } from "@/lib/data";
+import { type ExamProgress, deleteProgress, loadProgress, saveProgress } from "@/lib/progress-store";
 import type { AnswerSheet, AnswerValue, Answers, CatalogExam, ExamResult } from "@/lib/types";
 
 const LAYOUT_KEY = "examLayout";
@@ -31,7 +32,15 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
   const [phase, setPhase] = useState<Phase>("ready");
   const [zoom, setZoom] = useState(100);
   const [page, setPage] = useState<{ page: number; count: number } | null>(null);
-  const [startedAt, setStartedAt] = useState<number | null>(null);
+  /** 時計。使った時間 = elapsedBeforeMs + (今 - resumedAt)。閉じていた間は数えない */
+  const [clock, setClock] = useState<{
+    startedAt: number;
+    resumedAt: number;
+    elapsedBeforeMs: number;
+    resumeCount: number;
+  } | null>(null);
+  /** 保存してある途中経過。undefined は読み込み中 */
+  const [saved, setSaved] = useState<ExamProgress | null | undefined>(undefined);
   const [now, setNow] = useState(() => Date.now());
   const [selected, setSelected] = useState<number[]>([]);
   const [answers, setAnswers] = useState<Answers>({});
@@ -52,7 +61,11 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
   const [questionRect, setQuestionRect] = useState<WindowRect | null>(null);
 
   const limitSeconds = exam.minutes * 60;
-  const elapsed = startedAt ? Math.floor((now - startedAt) / 1000) : 0;
+  // 再開する前は、保存してある使った時間を出す
+  const elapsedMs = clock
+    ? clock.elapsedBeforeMs + Math.max(0, now - clock.resumedAt)
+    : (saved?.elapsedMs ?? 0);
+  const elapsed = Math.floor(elapsedMs / 1000);
   const remaining = Math.max(0, limitSeconds - elapsed);
   const requiredCount = exam.answer_count;
   const running = phase === "running";
@@ -82,33 +95,110 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
   const timedOutRef = useRef(false);
   const finishRef = useRef<(by: ExamResult["finishedBy"]) => Promise<void>>(async () => {});
   useEffect(() => {
-    if (phase !== "running" || !startedAt) return;
+    if (phase !== "running" || !clock) return;
     const t = setInterval(() => {
       const current = Date.now();
       setNow(current);
-      if (current - startedAt >= limitSeconds * 1000 && !timedOutRef.current) {
+      if (clock.elapsedBeforeMs + (current - clock.resumedAt) >= limitSeconds * 1000 && !timedOutRef.current) {
         timedOutRef.current = true; // 保存に失敗しても自動では1回だけ。あとは確認ダイアログの「OK」で保存し直す
         void finishRef.current("timeout");
       }
     }, 250);
     return () => clearInterval(t);
-  }, [phase, startedAt, limitSeconds]);
+  }, [phase, clock, limitSeconds]);
 
-  // 演習中にページを閉じようとしたら確かめる
+  // 保存してある途中経過を読み込む
   useEffect(() => {
-    if (phase !== "running") return;
-    const onBeforeUnload = (e: BeforeUnloadEvent) => e.preventDefault();
-    window.addEventListener("beforeunload", onBeforeUnload);
-    return () => window.removeEventListener("beforeunload", onBeforeUnload);
-  }, [phase]);
+    let cancelled = false;
+    loadProgress(exam.id).then(
+      (p) => !cancelled && setSaved(p),
+      () => !cancelled && setSaved(null), // IndexedDB が使えなければ、再開なしで続ける
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [exam.id]);
 
   const start = () => {
     const t = Date.now();
-    setStartedAt(t);
+    setClock({ startedAt: t, resumedAt: t, elapsedBeforeMs: 0, resumeCount: 0 });
     setNow(t);
     setPhase("running");
     setSelectOpen(true);
   };
+
+  /** 保存してある途中経過から再開する */
+  const resume = () => {
+    if (!saved) return;
+    const t = Date.now();
+    setClock({
+      startedAt: Date.parse(saved.startedAt),
+      resumedAt: t,
+      elapsedBeforeMs: saved.elapsedMs,
+      resumeCount: saved.resumeCount + 1,
+    });
+    setNow(t);
+    setSelected(saved.selected);
+    setAnswers(saved.answers);
+    setAnnotations(saved.annotations);
+    setReviewKeys(saved.reviewKeys);
+    setMemo(saved.memo);
+    setCurrentKey(saved.currentKey);
+    setPhase("running");
+    if (saved.selected.length === 0) setSelectOpen(true);
+  };
+
+  /** 途中経過を捨てて、最初からやり直す */
+  const discard = async () => {
+    if (!window.confirm("中断した演習の解答・マーカー・メモを消して、最初からやり直します。よろしいですか。")) return;
+    await deleteProgress(exam.id).catch(() => {});
+    setSaved(null);
+  };
+
+  // 演習中は、変わるたびに（と5秒ごとに使った時間を）途中経過として保存する
+  const progressRef = useRef<ExamProgress | null>(null);
+  const elapsedBucket = Math.floor(elapsedMs / 5000);
+  useEffect(() => {
+    if (phase !== "running" || !clock) return;
+    const progress: ExamProgress = {
+      version: 1,
+      examId: exam.id,
+      startedAt: new Date(clock.startedAt).toISOString(),
+      savedAt: new Date().toISOString(),
+      elapsedMs: clock.elapsedBeforeMs + Math.max(0, Date.now() - clock.resumedAt),
+      resumeCount: clock.resumeCount,
+      selected,
+      answers,
+      annotations,
+      reviewKeys,
+      memo,
+      currentKey,
+    };
+    progressRef.current = progress;
+    const t = setTimeout(() => void saveProgress(progress).catch(() => {}), 300);
+    return () => clearTimeout(t);
+  }, [phase, clock, exam.id, selected, answers, annotations, reviewKeys, memo, currentKey, elapsedBucket]);
+
+  // ページを閉じる・隠れるときにも保存する（間に合わないこともあるので、上の保存と併せて使う）
+  useEffect(() => {
+    if (phase !== "running" || !clock) return;
+    const flush = () => {
+      const p = progressRef.current;
+      if (!p) return;
+      void saveProgress({
+        ...p,
+        savedAt: new Date().toISOString(),
+        elapsedMs: clock.elapsedBeforeMs + Math.max(0, Date.now() - clock.resumedAt),
+      }).catch(() => {});
+    };
+    const onVisibility = () => document.visibilityState === "hidden" && flush();
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [phase, clock]);
 
   const onAnswerChange = useCallback((key: string, value: AnswerValue) => {
     setAnswers((a) => ({ ...a, [key]: value }));
@@ -121,7 +211,7 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
   const finishingRef = useRef(false);
   const finish = useCallback(
     async (finishedBy: ExamResult["finishedBy"]) => {
-      if (finishingRef.current || !startedAt) return;
+      if (finishingRef.current || !clock) return;
       finishingRef.current = true;
       setSaving(true);
       setSaveError(null);
@@ -135,19 +225,25 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
         legacyName: exam.legacy_name,
         selectedQuestions: selected,
         requiredCount,
-        startedAt: new Date(startedAt).toISOString(),
+        startedAt: new Date(clock.startedAt).toISOString(),
         finishedAt: new Date(finishedAt).toISOString(),
         timeLimitSeconds: limitSeconds,
-        elapsedSeconds: Math.min(limitSeconds, Math.round((finishedAt - startedAt) / 1000)),
+        elapsedSeconds: Math.min(
+          limitSeconds,
+          Math.round((clock.elapsedBeforeMs + (finishedAt - clock.resumedAt)) / 1000),
+        ),
         finishedBy,
         answers: buildResultAnswers(selectedQuestions, answers),
         annotations,
         reviewKeys: reviewKeys.filter((k) => selected.includes(Number(k.split(":")[0]))),
         memo,
+        resumeCount: clock.resumeCount,
       };
       try {
         const name = await saveResult(result);
         setPhase("finished");
+        // 結果を保存できたら、途中経過は要らない
+        await deleteProgress(exam.id).catch(() => {});
         router.push(`/results/${encodeURIComponent(name)}`);
       } catch (e) {
         finishingRef.current = false;
@@ -156,7 +252,7 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
         setFinishOpen(true);
       }
     },
-    [annotations, answers, exam, limitSeconds, memo, requiredCount, reviewKeys, router, selected, selectedQuestions, startedAt],
+    [annotations, answers, clock, exam, limitSeconds, memo, requiredCount, reviewKeys, router, selected, selectedQuestions],
   );
 
   useEffect(() => {
@@ -251,8 +347,13 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
     <div className="relative flex h-full flex-col">
       <AppHeader title={title}>
         {phase === "ready" ? (
-          <Button size="sm" className="h-7 bg-emerald-600 hover:bg-emerald-700" onClick={start}>
-            開始
+          <Button
+            size="sm"
+            className="h-7 bg-emerald-600 hover:bg-emerald-700"
+            disabled={saved === undefined}
+            onClick={saved ? resume : start}
+          >
+            {saved ? "再開" : "開始"}
           </Button>
         ) : (
           <>
@@ -334,7 +435,7 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
         <ResizablePanel id="answer" defaultSize="38" minSize="20">
           <div className="h-full overflow-y-auto pb-24">
             {phase === "ready" ? (
-              <ReadyGuide exam={exam} />
+              <ReadyGuide exam={exam} saved={saved ?? null} onResume={resume} onDiscard={() => void discard()} />
             ) : selectedQuestions.length === 0 ? (
               <div className="p-4 text-sm text-neutral-700">
                 <p>解答する問題が選ばれていません。</p>
@@ -462,9 +563,42 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
   );
 }
 
-function ReadyGuide({ exam }: { exam: CatalogExam }) {
+function ReadyGuide({
+  exam,
+  saved,
+  onResume,
+  onDiscard,
+}: {
+  exam: CatalogExam;
+  saved: ExamProgress | null;
+  onResume: () => void;
+  onDiscard: () => void;
+}) {
   return (
     <div className="space-y-3 p-4 text-sm leading-relaxed text-neutral-800">
+      {saved && (
+        <div className="space-y-2 rounded border border-amber-300 bg-amber-50 p-3">
+          <h2 className="font-bold">中断した演習があります</h2>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-3 text-xs">
+            <dt className="text-neutral-600">中断した日時</dt>
+            <dd>{new Date(saved.savedAt).toLocaleString("ja-JP")}</dd>
+            <dt className="text-neutral-600">残り時間</dt>
+            <dd className="tabular-nums">{formatDuration(exam.minutes * 60 - saved.elapsedMs / 1000)}</dd>
+            <dt className="text-neutral-600">選んだ問題</dt>
+            <dd>{saved.selected.length > 0 ? saved.selected.map((n) => `問${n}`).join("・") : "なし"}</dd>
+            <dt className="text-neutral-600">入力した欄</dt>
+            <dd>{Object.values(saved.answers).filter((a) => a.text.trim() !== "").length}欄</dd>
+          </dl>
+          <div className="flex gap-2">
+            <Button size="sm" onClick={onResume}>
+              続きから再開
+            </Button>
+            <Button size="sm" variant="outline" onClick={onDiscard}>
+              最初からやり直す
+            </Button>
+          </div>
+        </div>
+      )}
       <h2 className="text-base font-bold">開始前の準備</h2>
       <ul className="list-disc space-y-1 pl-5">
         <li>
@@ -474,6 +608,7 @@ function ReadyGuide({ exam }: { exam: CatalogExam }) {
         <li>拡大・縮小のスライダーで、問題の表示の大きさを決めてください。</li>
         <li>画面右上で、解像度とフルスクリーンを切り替えられます。</li>
         <li>準備ができたら「開始」を押してください。タイマーが始まり、問題選択の画面が開きます。</li>
+        <li>演習の途中経過はブラウザに自動で保存します。閉じても、もう一度この試験を開くと続きから再開できます（閉じていた間は時間を数えません）。</li>
       </ul>
       <h2 className="pt-2 text-base font-bold">解くための道具</h2>
       <ul className="list-disc space-y-1 pl-5">

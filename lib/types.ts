@@ -91,6 +91,8 @@ export type ExamResult = {
   reviewKeys?: string[];
   /** メモ */
   memo?: string;
+  /** 中断して再開した回数（ステップ6で追加） */
+  resumeCount?: number;
 };
 
 /** 結果の一覧に出す要約 */

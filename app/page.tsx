@@ -5,7 +5,9 @@ import { useEffect, useMemo, useState } from "react";
 import { AppHeader } from "@/components/app-header";
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/native-select";
+import { formatDuration } from "@/lib/answers";
 import { fetchAnswerSheetIds, fetchCatalog, fetchResults } from "@/lib/data";
+import { type ExamProgress, listProgress } from "@/lib/progress-store";
 import type { CatalogExam, ResultSummary } from "@/lib/types";
 
 const ALL = "all";
@@ -14,6 +16,7 @@ export default function HomePage() {
   const [exams, setExams] = useState<CatalogExam[] | null>(null);
   const [ready, setReady] = useState<Set<string>>(new Set());
   const [results, setResults] = useState<ResultSummary[]>([]);
+  const [progress, setProgress] = useState<ExamProgress[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [year, setYear] = useState(ALL);
   const [subject, setSubject] = useState(ALL);
@@ -31,6 +34,7 @@ export default function HomePage() {
         setError(String(e));
       }
       fetchResults().then(setResults, () => setResults([]));
+      listProgress().then(setProgress, () => setProgress([]));
     })();
   }, []);
 
@@ -91,6 +95,7 @@ export default function HomePage() {
               {filtered.map((e) => {
                 const h = historyOf(e.id);
                 const available = ready.has(e.id);
+                const paused = progress.find((p) => p.examId === e.id);
                 return (
                   <tr key={e.id} className="border-b align-top hover:bg-neutral-50">
                     <td className="px-4 py-2">
@@ -129,9 +134,16 @@ export default function HomePage() {
                     </td>
                     <td className="px-4 py-2 text-right">
                       {available ? (
-                        <Button asChild size="sm">
-                          <Link href={`/exam/${e.id}`}>演習する</Link>
-                        </Button>
+                        <div className="flex flex-col items-end gap-1">
+                          <Button asChild size="sm" className={paused ? "bg-amber-600 hover:bg-amber-700" : ""}>
+                            <Link href={`/exam/${e.id}`}>{paused ? "再開する" : "演習する"}</Link>
+                          </Button>
+                          {paused && (
+                            <span className="text-xs text-amber-700" title={`中断した日時 ${new Date(paused.savedAt).toLocaleString("ja-JP")}`}>
+                              中断中（残り{formatDuration(e.minutes * 60 - paused.elapsedMs / 1000)}）
+                            </span>
+                          )}
+                        </div>
                       ) : (
                         <span className="text-xs text-neutral-500" title="解答欄の定義がまだない">
                           準備中

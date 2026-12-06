@@ -10,7 +10,7 @@
 | 解答欄の定義 | `data/answer-sheets/<試験ID>.json` | `scripts/build_answer_sheet.py` の下書きを手で直す（UC-01） |
 | 演習の結果 | `results/<試験ID>_<YYYYMMDD-HHmm>.json` | 演習の終了時にアプリが書き出す（Git管理外） |
 | 画面の設定 | ブラウザの localStorage | アプリ |
-| 途中経過 | ブラウザの IndexedDB | ステップ6で作る（未実装） |
+| 途中経過 | ブラウザの IndexedDB（データベース `db-cbt-practice`、ストア `progress`） | 演習中にアプリが保存する |
 
 ## カタログ（`data/catalog.json`）
 
@@ -125,6 +125,30 @@ type Answers = Record<string /* <大問番号>:<欄のid> */, AnswerValue>;
 
 - `color`：`red`／`blue`／`yellow`。
 - `kind`：`one-to-one`／`one-to-many`／`supertype`。`one-to-many` は (x2, y2) の側が「多」、`supertype` は (x2, y2) の側がスーパータイプ。
+
+## 途中経過（IndexedDB、`lib/progress-store.ts`）
+
+データベース `db-cbt-practice`、オブジェクトストア `progress`（キーは `examId`）。試験ごとに1件。
+
+```ts
+type ExamProgress = {
+  version: 1;
+  examId: string;
+  startedAt: string;    // 最初に開始した時刻
+  savedAt: string;      // 最後に保存した時刻
+  elapsedMs: number;    // これまでに使った時間。閉じている間は増えない
+  resumeCount: number;  // 再開した回数
+  selected: number[];
+  answers: Answers;
+  annotations: Annotations;
+  reviewKeys: string[];
+  memo: string;
+  currentKey: string | null;
+};
+```
+
+- 結果を保存できたら消す。「最初からやり直す」でも消す。
+- 結果JSONには `resumeCount`（再開した回数）を足した。`elapsedSeconds` は、閉じていた間を除いた、実際に使った時間。
 
 ## 画面の設定（localStorage）
 
