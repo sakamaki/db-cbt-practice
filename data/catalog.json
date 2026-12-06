@@ -1,0 +1,566 @@
+{
+  "version": 1,
+  "description": "問題選択画面で使う過去問の一覧。scripts/build_catalog.py で programs/ から生成する。",
+  "exams": [
+    {
+      "id": "2025r07a_db_pm1",
+      "year": 2025,
+      "era_label": "令和7年度",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-1",
+      "legacy_name": "午後Ⅰ",
+      "minutes": 90,
+      "answer_count": 2,
+      "files": {
+        "answer": "programs/2025/2025r07a_db_pm1_ans.pdf",
+        "comment": "programs/2025/2025r07a_db_pm1_cmnt.pdf",
+        "question": "programs/2025/2025r07a_db_pm1_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": "大学の講義受講管理システム"
+        },
+        {
+          "no": 2,
+          "theme": "化学メーカーにおける営業販売管理システム"
+        },
+        {
+          "no": 3,
+          "theme": "オフィスじゅう器メーカーの在庫管理システムの改修"
+        }
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "2025r07a_db_pm2",
+      "year": 2025,
+      "era_label": "令和7年度",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-2",
+      "legacy_name": "午後Ⅱ",
+      "minutes": 120,
+      "answer_count": 1,
+      "files": {
+        "answer": "programs/2025/2025r07a_db_pm2_ans.pdf",
+        "comment": "programs/2025/2025r07a_db_pm2_cmnt.pdf",
+        "question": "programs/2025/2025r07a_db_pm2_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": "コード決済事業者の決済業務"
+        },
+        {
+          "no": 2,
+          "theme": "宅配ピザチェーンの店舗資材配送業務"
+        }
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "2024r06a_db_pm1",
+      "year": 2024,
+      "era_label": "令和6年度",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-1",
+      "legacy_name": "午後Ⅰ",
+      "minutes": 90,
+      "answer_count": 2,
+      "files": {
+        "answer": "programs/2024/2024r06a_db_pm1_ans.pdf",
+        "comment": "programs/2024/2024r06a_db_pm1_cmnt.pdf",
+        "question": "programs/2024/2024r06a_db_pm1_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": "オンライン学習プラットフォームのデータベース設計"
+        },
+        {
+          "no": 2,
+          "theme": "労務管理システムのデータベース実装"
+        },
+        {
+          "no": 3,
+          "theme": "プロジェクト稼働管理システムのデータベース設計"
+        }
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "2024r06a_db_pm2",
+      "year": 2024,
+      "era_label": "令和6年度",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-2",
+      "legacy_name": "午後Ⅱ",
+      "minutes": 120,
+      "answer_count": 1,
+      "files": {
+        "answer": "programs/2024/2024r06a_db_pm2_ans.pdf",
+        "comment": "programs/2024/2024r06a_db_pm2_cmnt.pdf",
+        "question": "programs/2024/2024r06a_db_pm2_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": "オートリース会社における車両の保守業務"
+        },
+        {
+          "no": 2,
+          "theme": "車体部品メーカーの資材調達業務"
+        }
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "2023r05a_db_pm1",
+      "year": 2023,
+      "era_label": "令和5年度",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-1",
+      "legacy_name": "午後Ⅰ",
+      "minutes": 90,
+      "answer_count": 2,
+      "files": {
+        "answer": "programs/2023/2023r05a_db_pm1_ans.pdf",
+        "comment": "programs/2023/2023r05a_db_pm1_cmnt.pdf",
+        "question": "programs/2023/2023r05a_db_pm1_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": "電子機器の製造受託会社における調達システム"
+        },
+        {
+          "no": 2,
+          "theme": "ホテルの予約システムの再構築"
+        },
+        {
+          "no": 3,
+          "theme": "農業用ハウスの機器から送られる大量の観測データを,データベースに蓄積する観測データ分析データシステム"
+        }
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "2023r05a_db_pm2",
+      "year": 2023,
+      "era_label": "令和5年度",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-2",
+      "legacy_name": "午後Ⅱ",
+      "minutes": 120,
+      "answer_count": 1,
+      "files": {
+        "answer": "programs/2023/2023r05a_db_pm2_ans.pdf",
+        "comment": "programs/2023/2023r05a_db_pm2_cmnt.pdf",
+        "question": "programs/2023/2023r05a_db_pm2_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": "生活用品メーカーの在庫管理業務"
+        },
+        {
+          "no": 2,
+          "theme": "ドラッグストアチェーンの商品物流業務"
+        }
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "2022r04a_db_pm1",
+      "year": 2022,
+      "era_label": "令和4年度",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-1",
+      "legacy_name": "午後Ⅰ",
+      "minutes": 90,
+      "answer_count": 2,
+      "files": {
+        "answer": "programs/2022/2022r04a_db_pm1_ans.pdf",
+        "comment": "programs/2022/2022r04a_db_pm1_cmnt.pdf",
+        "question": "programs/2022/2022r04a_db_pm1_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": "住宅設備メーカーのアフターサービス業務"
+        },
+        {
+          "no": 2,
+          "theme": "見積業務システムのマスター保守業務及びクラウド環境への移行"
+        },
+        {
+          "no": 3,
+          "theme": "販売管理システムの倉庫管理業務"
+        }
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "2022r04a_db_pm2",
+      "year": 2022,
+      "era_label": "令和4年度",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-2",
+      "legacy_name": "午後Ⅱ",
+      "minutes": 120,
+      "answer_count": 1,
+      "files": {
+        "answer": "programs/2022/2022r04a_db_pm2_ans.pdf",
+        "comment": "programs/2022/2022r04a_db_pm2_cmnt.pdf",
+        "question": "programs/2022/2022r04a_db_pm2_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": "宿泊施設の予約業務における分析データ抽出"
+        },
+        {
+          "no": 2,
+          "theme": "フェリー会社の乗船予約システムの再構築におけるデータベース設計"
+        }
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "2021r03a_db_pm1",
+      "year": 2021,
+      "era_label": "令和3年度",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-1",
+      "legacy_name": "午後Ⅰ",
+      "minutes": 90,
+      "answer_count": 2,
+      "files": {
+        "answer": "programs/2021/2021r03a_db_pm1_ans.pdf",
+        "comment": "programs/2021/2021r03a_db_pm1_cmnt.pdf",
+        "question": "programs/2021/2021r03a_db_pm1_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": "共通ポイントサービスのデータベース設計"
+        },
+        {
+          "no": 2,
+          "theme": "クレジットカード会社におけるオーソリ業務"
+        },
+        {
+          "no": 3,
+          "theme": "RDBMSを用いた不動産賃貸仲介業の検索システム"
+        }
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "2021r03a_db_pm2",
+      "year": 2021,
+      "era_label": "令和3年度",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-2",
+      "legacy_name": "午後Ⅱ",
+      "minutes": 120,
+      "answer_count": 1,
+      "files": {
+        "answer": "programs/2021/2021r03a_db_pm2_ans.pdf",
+        "comment": "programs/2021/2021r03a_db_pm2_cmnt.pdf",
+        "question": "programs/2021/2021r03a_db_pm2_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": "不動産販売会社の商談管理システム"
+        },
+        {
+          "no": 2,
+          "theme": "中堅市販薬メーカの製品物流業務"
+        }
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "2020r02o_db_pm1",
+      "year": 2020,
+      "era_label": "令和2年度",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-1",
+      "legacy_name": "午後Ⅰ",
+      "minutes": 90,
+      "answer_count": 2,
+      "files": {
+        "answer": "programs/2020/2020r02o_db_pm1_ans.pdf",
+        "comment": "programs/2020/2020r02o_db_pm1_cmnt.pdf",
+        "question": "programs/2020/2020r02o_db_pm1_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": "食料品スーパマーケットチェーンにおける商品配送業務"
+        },
+        {
+          "no": 2,
+          "theme": "レプリケーション機能を用いたチケット販売システム"
+        },
+        {
+          "no": 3,
+          "theme": "RDBMSに構築したデータウェアハウス"
+        }
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "2020r02o_db_pm2",
+      "year": 2020,
+      "era_label": "令和2年度",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-2",
+      "legacy_name": "午後Ⅱ",
+      "minutes": 120,
+      "answer_count": 1,
+      "files": {
+        "answer": "programs/2020/2020r02o_db_pm2_ans.pdf",
+        "comment": "programs/2020/2020r02o_db_pm2_cmnt.pdf",
+        "question": "programs/2020/2020r02o_db_pm2_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": "蓄積したデータを利用した情報提供サービス"
+        },
+        {
+          "no": 2,
+          "theme": "機械メーカの調達業務及び調達物流業務"
+        }
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "2019h31h_db_pm1",
+      "year": 2019,
+      "era_label": "平成31年度（令和元年度）",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-1",
+      "legacy_name": "午後Ⅰ",
+      "minutes": 90,
+      "answer_count": 2,
+      "files": {
+        "answer": "programs/2019/2019h31h_db_pm1_ans.pdf",
+        "comment": "programs/2019/2019h31h_db_pm1_cmnt.pdf",
+        "question": "programs/2019/2019h31h_db_pm1_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": "スポーツイベントの運営システム"
+        },
+        {
+          "no": 2,
+          "theme": "在庫管理データベース"
+        },
+        {
+          "no": 3,
+          "theme": "RDBMSに構築した単純な部品表"
+        }
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "2019h31h_db_pm2",
+      "year": 2019,
+      "era_label": "平成31年度（令和元年度）",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-2",
+      "legacy_name": "午後Ⅱ",
+      "minutes": 120,
+      "answer_count": 1,
+      "files": {
+        "answer": "programs/2019/2019h31h_db_pm2_ans.pdf",
+        "comment": "programs/2019/2019h31h_db_pm2_cmnt.pdf",
+        "question": "programs/2019/2019h31h_db_pm2_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": "金融機関のログ分析システム"
+        },
+        {
+          "no": 2,
+          "theme": "フルサービス型のホテルにおける製パン業務"
+        }
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "2018h30h_db_pm1",
+      "year": 2018,
+      "era_label": "平成30年度",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-1",
+      "legacy_name": "午後Ⅰ",
+      "minutes": 90,
+      "answer_count": 2,
+      "files": {
+        "answer": "programs/2018/2018h30h_db_pm1_ans.pdf",
+        "comment": "programs/2018/2018h30h_db_pm1_cmnt.pdf",
+        "question": "programs/2018/2018h30h_db_pm1_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": "コピー機の販売管理システムのデータベース設計"
+        },
+        {
+          "no": 2,
+          "theme": "人事情報を管理するデータベース"
+        },
+        {
+          "no": 3,
+          "theme": null
+        }
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "2018h30h_db_pm2",
+      "year": 2018,
+      "era_label": "平成30年度",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-2",
+      "legacy_name": "午後Ⅱ",
+      "minutes": 120,
+      "answer_count": 1,
+      "files": {
+        "answer": "programs/2018/2018h30h_db_pm2_ans.pdf",
+        "comment": "programs/2018/2018h30h_db_pm2_cmnt.pdf",
+        "question": "programs/2018/2018h30h_db_pm2_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": "経費精算システムのスケールアウト"
+        },
+        {
+          "no": 2,
+          "theme": "製菓ラインのメーカ"
+        }
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "2017h29h_db_pm1",
+      "year": 2017,
+      "era_label": "平成29年度",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-1",
+      "legacy_name": "午後Ⅰ",
+      "minutes": 90,
+      "answer_count": 2,
+      "files": {
+        "answer": "programs/2017/2017h29h_db_pm1_ans.pdf",
+        "comment": "programs/2017/2017h29h_db_pm1_cmnt.pdf",
+        "question": "programs/2017/2017h29h_db_pm1_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": "グループウェア製品の開発におけるデータベース設計"
+        },
+        {
+          "no": 2,
+          "theme": "在庫管理システム"
+        },
+        {
+          "no": 3,
+          "theme": "販売分析支援システム"
+        }
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "2017h29h_db_pm2",
+      "year": 2017,
+      "era_label": "平成29年度",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-2",
+      "legacy_name": "午後Ⅱ",
+      "minutes": 120,
+      "answer_count": 1,
+      "files": {
+        "answer": "programs/2017/2017h29h_db_pm2_ans.pdf",
+        "comment": "programs/2017/2017h29h_db_pm2_cmnt.pdf",
+        "question": "programs/2017/2017h29h_db_pm2_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": null
+        },
+        {
+          "no": 2,
+          "theme": "自動車用ケミカル製品メーカの販売物流業務"
+        }
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "2016h28h_db_pm1",
+      "year": 2016,
+      "era_label": "平成28年度",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-1",
+      "legacy_name": "午後Ⅰ",
+      "minutes": 90,
+      "answer_count": 2,
+      "files": {
+        "answer": "programs/2016/2016h28h_db_pm1_ans.pdf",
+        "comment": "programs/2016/2016h28h_db_pm1_cmnt.pdf",
+        "question": "programs/2016/2016h28h_db_pm1_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": "月極駐車場と時間貸駐車場を取り扱う駐車場管理業務におけるデータベース設計"
+        },
+        {
+          "no": 2,
+          "theme": null
+        },
+        {
+          "no": 3,
+          "theme": null
+        }
+      ],
+      "question_count": 3
+    },
+    {
+      "id": "2016h28h_db_pm2",
+      "year": 2016,
+      "era_label": "平成28年度",
+      "exam": "データベーススペシャリスト試験",
+      "subject": "B-2",
+      "legacy_name": "午後Ⅱ",
+      "minutes": 120,
+      "answer_count": 1,
+      "files": {
+        "answer": "programs/2016/2016h28h_db_pm2_ans.pdf",
+        "comment": "programs/2016/2016h28h_db_pm2_cmnt.pdf",
+        "question": "programs/2016/2016h28h_db_pm2_qs.pdf"
+      },
+      "questions": [
+        {
+          "no": 1,
+          "theme": null
+        },
+        {
+          "no": 2,
+          "theme": "アフタサービス業務"
+        }
+      ],
+      "question_count": 2
+    }
+  ]
+}

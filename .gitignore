@@ -1,0 +1,17 @@
+# CBTS チュートリアルのスクリーンショット（個人の参考用。リポジトリには含めない）
+docs/ui-reference/
+
+# macOS
+.DS_Store
+
+# IPA 過去問PDF（リポジトリには含めない）
+programs/
+
+# 演習の結果JSON（リポジトリには含めない）
+results/
+
+# 解答欄の定義の下書き（確定版の *.json だけを管理する）
+data/answer-sheets/*.draft.json
+
+# Python のキャッシュ
+__pycache__/
