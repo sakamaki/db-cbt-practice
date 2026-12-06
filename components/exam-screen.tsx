@@ -234,7 +234,7 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
     jumpTimer.current = setTimeout(() => {
       const box = document.getElementById(`item-${key}`);
       box?.scrollIntoView({ block: "start" });
-      box?.querySelector<HTMLElement>("input, textarea, [role=radio]")?.focus({ preventScroll: true });
+      box?.querySelector<HTMLElement>("input:not([data-search]), textarea, [role=radio]")?.focus({ preventScroll: true });
     }, 50);
   }, []);
 

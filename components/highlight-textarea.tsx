@@ -16,6 +16,8 @@ type Props = {
   /** 今の一致箇所（0始まり）。ほかの一致箇所より濃く強調する */
   current?: number;
   className?: string;
+  id?: string;
+  disabled?: boolean;
   "aria-label"?: string;
 };
 
@@ -25,7 +27,7 @@ type Props = {
  * 検索しても textarea にフォーカスを移さないので、検索欄で Enter を押し続けても本文は変わらない。
  */
 export const HighlightTextarea = forwardRef<HighlightTextareaHandle, Props>(function HighlightTextarea(
-  { value, onChange, query, current = -1, className, "aria-label": ariaLabel },
+  { value, onChange, query, current = -1, className, id, disabled, "aria-label": ariaLabel },
   ref,
 ) {
   const taRef = useRef<HTMLTextAreaElement>(null);
@@ -81,6 +83,8 @@ export const HighlightTextarea = forwardRef<HighlightTextareaHandle, Props>(func
           if (mirrorRef.current) mirrorRef.current.scrollTop = e.currentTarget.scrollTop;
         }}
         spellCheck={false}
+        id={id}
+        disabled={disabled}
         aria-label={ariaLabel}
         className={cn(shared, "absolute inset-0 h-full w-full resize-none bg-transparent outline-none")}
       />

@@ -2,7 +2,7 @@
 
 import { cn } from "cn";
 import { Bookmark } from "lucide-react";
-import { Textarea } from "@/components/ui/textarea";
+import { SearchableTextarea } from "@/components/searchable-textarea";
 import { KeyChips } from "@/components/key-notation";
 import { answerKey, countChars } from "@/lib/answers";
 import type { AnswerItem, AnswerSheetQuestion, AnswerValue, Answers } from "@/lib/types";
@@ -172,14 +172,17 @@ function AnswerField({
 
       {item.type === "textarea" && (
         <div>
-          <Textarea
-            id={inputId}
-            value={value.text}
-            disabled={disabled}
-            onChange={(e) => setText(e.target.value)}
-            spellCheck={false}
-            className="min-h-20 resize-y rounded bg-white text-sm shadow-none"
-          />
+          {/* 右下をドラッグして縦に広げられる（resize-y） */}
+          <div className="h-24 min-h-20 resize-y overflow-hidden rounded border bg-white focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+            <SearchableTextarea
+              id={inputId}
+              value={value.text}
+              onChange={setText}
+              disabled={disabled}
+              aria-label={item.label}
+              className="h-full"
+            />
+          </div>
           <div className="mt-0.5 text-right text-xs tabular-nums text-neutral-600">
             {countChars(value.text)}字
           </div>
