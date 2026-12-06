@@ -1,0 +1,348 @@
+{
+  "examId": "2016h28h_db_pm1",
+  "status": "reviewed",
+  "reviewNote": "解答例PDFからの下書きを、問題冊子の設問ページ（10, 11, 16, 17, 23ページ）を見て修正した。",
+  "questions": [
+    {
+      "no": 1,
+      "theme": "月極駐車場と時間貸駐車場を取り扱う駐車場管理業務におけるデータベース設計",
+      "items": [
+        {
+          "id": "1-1-候補キー",
+          "label": "設問1 (1) 候補キー",
+          "type": "textarea",
+          "note": "複数の属性から構成される場合は { } で括る"
+        },
+        {
+          "id": "1-1-部分関数従属性の有無",
+          "label": "設問1 (1) 部分関数従属性の有無",
+          "type": "choice",
+          "options": [
+            "あり",
+            "なし"
+          ]
+        },
+        {
+          "id": "1-1-部分関数従属性の例",
+          "label": "設問1 (1) 部分関数従属性の例",
+          "type": "text",
+          "note": "“あり”の場合。属性1→属性2 の形"
+        },
+        {
+          "id": "1-1-推移的関数従属性の有無",
+          "label": "設問1 (1) 推移的関数従属性の有無",
+          "type": "choice",
+          "options": [
+            "あり",
+            "なし"
+          ]
+        },
+        {
+          "id": "1-1-推移的関数従属性の例",
+          "label": "設問1 (1) 推移的関数従属性の例",
+          "type": "text",
+          "note": "“あり”の場合。属性1→属性2→属性3 の形"
+        },
+        {
+          "id": "1-2-正規形",
+          "label": "設問1 (2) 正規形",
+          "type": "choice",
+          "options": [
+            "第1正規形",
+            "第2正規形",
+            "第3正規形"
+          ]
+        },
+        {
+          "id": "1-2-第3正規形に分解した関係スキーマ",
+          "label": "設問1 (2) 第3正規形に分解した関係スキーマ",
+          "type": "textarea",
+          "keyNotation": true,
+          "note": "第3正規形でない場合だけ答える"
+        },
+        {
+          "id": "2-1-a",
+          "label": "設問2 (1) a",
+          "symbol": "a",
+          "type": "text",
+          "keyNotation": true,
+          "note": "主キーは実線の下線、外部キーは破線の下線"
+        },
+        {
+          "id": "2-1-b",
+          "label": "設問2 (1) b",
+          "symbol": "b",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-1-c",
+          "label": "設問2 (1) c",
+          "symbol": "c",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-1-d",
+          "label": "設問2 (1) d",
+          "symbol": "d",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-1-e",
+          "label": "設問2 (1) e",
+          "symbol": "e",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-2",
+          "label": "設問2 (2)",
+          "type": "diagram",
+          "figure": "図3"
+        },
+        {
+          "id": "3-1",
+          "label": "設問3 (1)",
+          "type": "textarea",
+          "hint": "50字以内"
+        },
+        {
+          "id": "3-2-a",
+          "label": "設問3 (2) (a)",
+          "type": "text"
+        },
+        {
+          "id": "3-2-b",
+          "label": "設問3 (2) (b)",
+          "type": "textarea",
+          "keyNotation": true,
+          "note": "表2の行(b)に入れる“ポイント消費”の属性名"
+        },
+        {
+          "id": "3-2-c",
+          "label": "設問3 (2) (c)",
+          "type": "textarea",
+          "note": "表2の行(c)。(b)の属性と同じ順に、1行に1件ずつ値を書く"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "theme": "卸売業者の受発注在庫管理システムのバックアップと回復",
+      "items": [
+        {
+          "id": "1-1",
+          "label": "設問1 (1)",
+          "type": "textarea",
+          "note": "契機（T1〜T5）ごとに、バックアップを取得するテーブル名を書く"
+        },
+        {
+          "id": "1-2-a",
+          "label": "設問1 (2) a",
+          "symbol": "a",
+          "type": "text"
+        },
+        {
+          "id": "1-2-b",
+          "label": "設問1 (2) b",
+          "symbol": "b",
+          "type": "text"
+        },
+        {
+          "id": "1-2-c",
+          "label": "設問1 (2) c",
+          "symbol": "c",
+          "type": "text"
+        },
+        {
+          "id": "1-2-d",
+          "label": "設問1 (2) d",
+          "symbol": "d",
+          "type": "text"
+        },
+        {
+          "id": "1-2-e",
+          "label": "設問1 (2) e",
+          "symbol": "e",
+          "type": "text"
+        },
+        {
+          "id": "1-2-f",
+          "label": "設問1 (2) f",
+          "symbol": "f",
+          "type": "text"
+        },
+        {
+          "id": "2-1-在庫-バックアップの種類",
+          "label": "設問2 (1) “在庫” バックアップの種類",
+          "type": "choice",
+          "options": [
+            "増分",
+            "差分"
+          ]
+        },
+        {
+          "id": "2-1-在庫-選択根拠",
+          "label": "設問2 (1) “在庫” 選択根拠",
+          "type": "choice",
+          "options": [
+            "容量",
+            "時間"
+          ]
+        },
+        {
+          "id": "2-1-在庫-理由",
+          "label": "設問2 (1) “在庫” 理由",
+          "type": "textarea",
+          "hint": "30字以内"
+        },
+        {
+          "id": "2-1-出荷-バックアップの種類",
+          "label": "設問2 (1) “出荷” バックアップの種類",
+          "type": "choice",
+          "options": [
+            "増分",
+            "差分"
+          ]
+        },
+        {
+          "id": "2-1-出荷-選択根拠",
+          "label": "設問2 (1) “出荷” 選択根拠",
+          "type": "choice",
+          "options": [
+            "容量",
+            "時間"
+          ]
+        },
+        {
+          "id": "2-1-出荷-理由",
+          "label": "設問2 (1) “出荷” 理由",
+          "type": "textarea",
+          "hint": "30字以内"
+        },
+        {
+          "id": "2-2",
+          "label": "設問2 (2)",
+          "type": "text"
+        },
+        {
+          "id": "2-3",
+          "label": "設問2 (3)",
+          "type": "textarea",
+          "hint": "40字以内"
+        },
+        {
+          "id": "3-1-ア",
+          "label": "設問3 (1) ア",
+          "symbol": "ア",
+          "type": "text"
+        },
+        {
+          "id": "3-1-イ",
+          "label": "設問3 (1) イ",
+          "symbol": "イ",
+          "type": "text"
+        },
+        {
+          "id": "3-1-ウ",
+          "label": "設問3 (1) ウ",
+          "symbol": "ウ",
+          "type": "text"
+        },
+        {
+          "id": "3-1-エ",
+          "label": "設問3 (1) エ",
+          "symbol": "エ",
+          "type": "text"
+        },
+        {
+          "id": "3-2",
+          "label": "設問3 (2)",
+          "type": "textarea",
+          "hint": "40字以内"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "theme": "保険会社の営業支援システムにおけるビューとロールによるセキュリティ",
+      "items": [
+        {
+          "id": "1-1-a",
+          "label": "設問1 (1) a",
+          "symbol": "a",
+          "type": "text"
+        },
+        {
+          "id": "1-1-b",
+          "label": "設問1 (1) b",
+          "symbol": "b",
+          "type": "text"
+        },
+        {
+          "id": "1-1-c",
+          "label": "設問1 (1) c",
+          "symbol": "c",
+          "type": "text"
+        },
+        {
+          "id": "1-2",
+          "label": "設問1 (2)",
+          "type": "text",
+          "note": "表2のア〜ケの正しい順（最後は ク→ケ）"
+        },
+        {
+          "id": "2-1-d",
+          "label": "設問2 (1) d",
+          "symbol": "d",
+          "type": "text"
+        },
+        {
+          "id": "2-1-e",
+          "label": "設問2 (1) e",
+          "symbol": "e",
+          "type": "text"
+        },
+        {
+          "id": "2-2",
+          "label": "設問2 (2)",
+          "type": "textarea",
+          "note": "SQL4のうち、そのままビューの定義に指定できない箇所（二重線で消す部分）を書く"
+        },
+        {
+          "id": "2-3",
+          "label": "設問2 (3)",
+          "type": "textarea",
+          "note": "SQL5を完成させる"
+        },
+        {
+          "id": "3-1",
+          "label": "設問3 (1)",
+          "type": "textarea",
+          "keyNotation": true,
+          "note": "“チームメンバ”テーブルの構造。主キーには実線の下線"
+        },
+        {
+          "id": "3-2-社員番号",
+          "label": "設問3 (2) 社員番号",
+          "type": "text",
+          "note": "全て答える"
+        },
+        {
+          "id": "3-2-行うべき行の操作",
+          "label": "設問3 (2) 行うべき行の操作",
+          "type": "textarea",
+          "hint": "30字以内"
+        },
+        {
+          "id": "3-3",
+          "label": "設問3 (3)",
+          "type": "textarea",
+          "hint": "40字以内"
+        }
+      ]
+    }
+  ]
+}

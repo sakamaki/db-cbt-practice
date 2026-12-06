@@ -1,0 +1,4 @@
+# このプロジェクトで使う道具（mise install で入れる）
+[tools]
+# pdftotext / pdftoppm：scripts/build_catalog.py と scripts/build_answer_sheet.py、問題冊子の設問ページの画像化に使う
+poppler = "26.11.0"

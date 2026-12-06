@@ -1,0 +1,386 @@
+{
+  "examId": "2022r04a_db_pm2",
+  "status": "reviewed",
+  "reviewNote": "解答例PDFからの下書きを、問題冊子の設問ページ（19, 20, 32〜35ページ）を見て修正した。",
+  "questions": [
+    {
+      "no": 1,
+      "theme": "宿泊施設の予約業務における分析データ抽出",
+      "items": [
+        {
+          "id": "1-1-a",
+          "label": "設問1 (1) a",
+          "symbol": "a",
+          "type": "choice",
+          "options": [
+            "○",
+            "×"
+          ]
+        },
+        {
+          "id": "1-1-b",
+          "label": "設問1 (1) b",
+          "symbol": "b",
+          "type": "choice",
+          "options": [
+            "○",
+            "×"
+          ]
+        },
+        {
+          "id": "1-1-c",
+          "label": "設問1 (1) c",
+          "symbol": "c",
+          "type": "choice",
+          "options": [
+            "○",
+            "×"
+          ]
+        },
+        {
+          "id": "1-1-d",
+          "label": "設問1 (1) d",
+          "symbol": "d",
+          "type": "choice",
+          "options": [
+            "○",
+            "×"
+          ]
+        },
+        {
+          "id": "1-1-e",
+          "label": "設問1 (1) e",
+          "symbol": "e",
+          "type": "choice",
+          "options": [
+            "○",
+            "×"
+          ]
+        },
+        {
+          "id": "1-1-f",
+          "label": "設問1 (1) f",
+          "symbol": "f",
+          "type": "choice",
+          "options": [
+            "○",
+            "×"
+          ]
+        },
+        {
+          "id": "1-1-ア",
+          "label": "設問1 (1) ア",
+          "symbol": "ア",
+          "type": "text"
+        },
+        {
+          "id": "1-1-イ",
+          "label": "設問1 (1) イ",
+          "symbol": "イ",
+          "type": "text"
+        },
+        {
+          "id": "1-2-ウ",
+          "label": "設問1 (2) ウ",
+          "symbol": "ウ",
+          "type": "text"
+        },
+        {
+          "id": "1-2-エ",
+          "label": "設問1 (2) エ",
+          "symbol": "エ",
+          "type": "text"
+        },
+        {
+          "id": "1-2-オ",
+          "label": "設問1 (2) オ",
+          "symbol": "オ",
+          "type": "text"
+        },
+        {
+          "id": "1-2-カ",
+          "label": "設問1 (2) カ",
+          "symbol": "カ",
+          "type": "text"
+        },
+        {
+          "id": "1-2-キ",
+          "label": "設問1 (2) キ",
+          "symbol": "キ",
+          "type": "text"
+        },
+        {
+          "id": "1-3",
+          "label": "設問1 (3)",
+          "type": "textarea",
+          "note": "表8の太枠内に入れる数値を、行ごとに書く"
+        },
+        {
+          "id": "2-1",
+          "label": "設問2 (1)",
+          "type": "textarea",
+          "hint": "50字以内"
+        },
+        {
+          "id": "2-2",
+          "label": "設問2 (2)",
+          "type": "textarea",
+          "hint": "50字以内"
+        },
+        {
+          "id": "2-3",
+          "label": "設問2 (3)",
+          "type": "text"
+        },
+        {
+          "id": "2-4-a",
+          "label": "設問2 (4) (a)",
+          "type": "textarea",
+          "hint": "40字以内"
+        },
+        {
+          "id": "2-4-b",
+          "label": "設問2 (4) (b)",
+          "type": "textarea",
+          "hint": "40字以内"
+        },
+        {
+          "id": "3-1-ク",
+          "label": "設問3 (1) ク",
+          "symbol": "ク",
+          "type": "text",
+          "keyNotation": true,
+          "note": "主キーを構成する列には実線の下線を付ける"
+        },
+        {
+          "id": "3-1-ケ",
+          "label": "設問3 (1) ケ",
+          "symbol": "ケ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-2-手順番号",
+          "label": "設問3 (2) 手順番号",
+          "type": "text"
+        },
+        {
+          "id": "3-2-理由",
+          "label": "設問3 (2) 理由",
+          "type": "textarea",
+          "hint": "40字以内"
+        },
+        {
+          "id": "3-3",
+          "label": "設問3 (3)",
+          "type": "textarea",
+          "hint": "50字以内"
+        },
+        {
+          "id": "3-4-問題",
+          "label": "設問3 (4) 問題",
+          "type": "textarea",
+          "hint": "20字以内"
+        },
+        {
+          "id": "3-4-コ",
+          "label": "設問3 (4) コ",
+          "symbol": "コ",
+          "type": "textarea",
+          "hint": "30字以内"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "theme": "フェリー会社の乗船予約システムの再構築におけるデータベース設計",
+      "items": [
+        {
+          "id": "1-1-ア",
+          "label": "設問1 (1) ア",
+          "symbol": "ア",
+          "type": "text",
+          "note": "図1中のマスター領域のエンティティタイプ名"
+        },
+        {
+          "id": "1-1-図",
+          "label": "設問1 (1) 図",
+          "type": "diagram",
+          "figure": "図1",
+          "note": "マスター領域の欠落しているリレーションシップを補う"
+        },
+        {
+          "id": "1-2-イ",
+          "label": "設問1 (2) イ",
+          "symbol": "イ",
+          "type": "text"
+        },
+        {
+          "id": "1-2-ウ",
+          "label": "設問1 (2) ウ",
+          "symbol": "ウ",
+          "type": "text"
+        },
+        {
+          "id": "1-2-エ",
+          "label": "設問1 (2) エ",
+          "symbol": "エ",
+          "type": "text"
+        },
+        {
+          "id": "1-2-オ",
+          "label": "設問1 (2) オ",
+          "symbol": "オ",
+          "type": "text"
+        },
+        {
+          "id": "1-2-図",
+          "label": "設問1 (2) 図",
+          "type": "diagram",
+          "figure": "図1",
+          "note": "トランザクション領域の欠落しているリレーションシップを2本補う"
+        },
+        {
+          "id": "1-3-カ",
+          "label": "設問1 (3) カ",
+          "symbol": "カ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-1-a-テーブル名",
+          "label": "設問2 (1) (a) テーブル名",
+          "type": "text"
+        },
+        {
+          "id": "2-1-a-列名",
+          "label": "設問2 (1) (a) 列名",
+          "type": "text",
+          "note": "更新する可能性のある列名を全て"
+        },
+        {
+          "id": "2-1-b-主キーの列名",
+          "label": "設問2 (1) (b) 主キーの列名",
+          "type": "text"
+        },
+        {
+          "id": "2-1-b-主キーの列値",
+          "label": "設問2 (1) (b) 主キーの列値",
+          "type": "textarea",
+          "note": "列名の順に、1行に一つずつ"
+        },
+        {
+          "id": "2-1-b-変更する列名",
+          "label": "設問2 (1) (b) 変更する列名",
+          "type": "text"
+        },
+        {
+          "id": "2-1-b-変更内容",
+          "label": "設問2 (1) (b) 変更内容",
+          "type": "text"
+        },
+        {
+          "id": "2-2-a",
+          "label": "設問2 (2) a",
+          "symbol": "a",
+          "type": "text"
+        },
+        {
+          "id": "2-2-b",
+          "label": "設問2 (2) b",
+          "symbol": "b",
+          "type": "text"
+        },
+        {
+          "id": "2-3",
+          "label": "設問2 (3)",
+          "type": "textarea",
+          "hint": "50字以内"
+        },
+        {
+          "id": "3-1-テーブル名1",
+          "label": "設問3 (1) テーブル名1",
+          "type": "text"
+        },
+        {
+          "id": "3-1-列名1",
+          "label": "設問3 (1) 列名1",
+          "type": "text"
+        },
+        {
+          "id": "3-1-テーブル名2",
+          "label": "設問3 (1) テーブル名2",
+          "type": "text"
+        },
+        {
+          "id": "3-1-列名2",
+          "label": "設問3 (1) 列名2",
+          "type": "text"
+        },
+        {
+          "id": "3-2-テーブル名",
+          "label": "設問3 (2) テーブル名",
+          "type": "text"
+        },
+        {
+          "id": "3-2-列名",
+          "label": "設問3 (2) 列名",
+          "type": "text"
+        },
+        {
+          "id": "3-3-a",
+          "label": "設問3 (3) (a)",
+          "type": "textarea",
+          "hint": "25字以内"
+        },
+        {
+          "id": "3-3-b-テーブル名",
+          "label": "設問3 (3) (b) テーブル名",
+          "type": "text"
+        },
+        {
+          "id": "3-3-b-実行契機",
+          "label": "設問3 (3) (b) 実行契機",
+          "type": "text"
+        },
+        {
+          "id": "3-4-テーブル名1",
+          "label": "設問3 (4) テーブル名1",
+          "type": "text"
+        },
+        {
+          "id": "3-4-列名1",
+          "label": "設問3 (4) 列名1",
+          "type": "text"
+        },
+        {
+          "id": "3-4-テーブル名2",
+          "label": "設問3 (4) テーブル名2",
+          "type": "text"
+        },
+        {
+          "id": "3-4-列名2",
+          "label": "設問3 (4) 列名2",
+          "type": "text"
+        },
+        {
+          "id": "3-5-まとめ精算",
+          "label": "設問3 (5) まとめ精算",
+          "type": "textarea",
+          "keyNotation": true,
+          "note": "“まとめ精算”テーブルの構造"
+        },
+        {
+          "id": "3-5-テーブル名",
+          "label": "設問3 (5) テーブル名",
+          "type": "text"
+        },
+        {
+          "id": "3-5-列名",
+          "label": "設問3 (5) 列名",
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}

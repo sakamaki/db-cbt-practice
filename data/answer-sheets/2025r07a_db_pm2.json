@@ -1,0 +1,373 @@
+{
+  "examId": "2025r07a_db_pm2",
+  "status": "reviewed",
+  "reviewNote": "解答例PDFからの下書きを、問題冊子の設問ページを見て修正した。",
+  "questions": [
+    {
+      "no": 1,
+      "theme": "コード決済事業者の決済業務",
+      "items": [
+        {
+          "id": "1-1-a",
+          "label": "設問1 (1) a",
+          "symbol": "a",
+          "type": "text"
+        },
+        {
+          "id": "1-1-b",
+          "label": "設問1 (1) b",
+          "symbol": "b",
+          "type": "text"
+        },
+        {
+          "id": "1-1-c",
+          "label": "設問1 (1) c",
+          "symbol": "c",
+          "type": "text"
+        },
+        {
+          "id": "1-1-d",
+          "label": "設問1 (1) d",
+          "symbol": "d",
+          "type": "text"
+        },
+        {
+          "id": "1-2-a",
+          "label": "設問1 (2) (a)",
+          "type": "textarea",
+          "hint": "30字以内"
+        },
+        {
+          "id": "1-2-b",
+          "label": "設問1 (2) (b)",
+          "type": "textarea",
+          "hint": "30字以内"
+        },
+        {
+          "id": "2-1-a",
+          "label": "設問2 (1) (a)",
+          "type": "text",
+          "note": "③〜⑬の番号を一つ答える"
+        },
+        {
+          "id": "2-1-b",
+          "label": "設問2 (1) (b)",
+          "type": "text"
+        },
+        {
+          "id": "2-1-c",
+          "label": "設問2 (1) (c)",
+          "type": "textarea",
+          "hint": "45字以内"
+        },
+        {
+          "id": "2-2-a-e",
+          "label": "設問2 (2) (a) e",
+          "symbol": "e",
+          "type": "choice",
+          "options": [
+            "コミット準備指示",
+            "コミット実行指示",
+            "ロールバック実行指示",
+            "トランザクションを終了"
+          ]
+        },
+        {
+          "id": "2-2-a-f",
+          "label": "設問2 (2) (a) f",
+          "symbol": "f",
+          "type": "choice",
+          "options": [
+            "コミット準備指示",
+            "コミット実行指示",
+            "ロールバック実行指示",
+            "トランザクションを終了"
+          ]
+        },
+        {
+          "id": "2-2-a-g",
+          "label": "設問2 (2) (a) g",
+          "symbol": "g",
+          "type": "choice",
+          "options": [
+            "コミット準備指示",
+            "コミット実行指示",
+            "ロールバック実行指示",
+            "トランザクションを終了"
+          ]
+        },
+        {
+          "id": "2-2-b",
+          "label": "設問2 (2) (b)",
+          "type": "textarea",
+          "hint": "30字以内"
+        },
+        {
+          "id": "2-2-c",
+          "label": "設問2 (2) (c)",
+          "type": "textarea",
+          "hint": "40字以内"
+        },
+        {
+          "id": "3-1-a-テーブル名",
+          "label": "設問3 (1) (a) テーブル名",
+          "type": "text"
+        },
+        {
+          "id": "3-1-a-列名",
+          "label": "設問3 (1) (a) 列名",
+          "type": "text"
+        },
+        {
+          "id": "3-1-a-処理概要",
+          "label": "設問3 (1) (a) 処理概要",
+          "type": "textarea",
+          "hint": "40字以内"
+        },
+        {
+          "id": "3-1-b-先頭に追加するステップ",
+          "label": "設問3 (1) (b) 先頭に追加するステップ",
+          "type": "textarea",
+          "hint": "60字以内"
+        },
+        {
+          "id": "3-1-b-末尾に追加するステップ",
+          "label": "設問3 (1) (b) 末尾に追加するステップ",
+          "type": "textarea",
+          "hint": "20字以内"
+        },
+        {
+          "id": "3-2-a-h",
+          "label": "設問3 (2) (a) h",
+          "symbol": "h",
+          "type": "textarea",
+          "hint": "40字以内"
+        },
+        {
+          "id": "3-2-a-i",
+          "label": "設問3 (2) (a) i",
+          "symbol": "i",
+          "type": "textarea",
+          "hint": "40字以内"
+        },
+        {
+          "id": "3-2-b-j",
+          "label": "設問3 (2) (b) j",
+          "symbol": "j",
+          "type": "text",
+          "keyNotation": true,
+          "note": "主キーの構成列には実線の下線を付ける"
+        },
+        {
+          "id": "3-3-事例",
+          "label": "設問3 (3) 事例",
+          "type": "choice",
+          "options": [
+            "事例5",
+            "事例6",
+            "事例7"
+          ]
+        },
+        {
+          "id": "3-3-不整合の内容",
+          "label": "設問3 (3) 不整合の内容",
+          "type": "textarea",
+          "hint": "50字以内"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "theme": "宅配ピザチェーンの店舗資材配送業務",
+      "items": [
+        {
+          "id": "1-1",
+          "label": "設問1 (1)",
+          "type": "diagram",
+          "figure": "図3"
+        },
+        {
+          "id": "1-2",
+          "label": "設問1 (2)",
+          "type": "diagram",
+          "figure": "図4"
+        },
+        {
+          "id": "1-3-ア",
+          "label": "設問1 (3) ア",
+          "symbol": "ア",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-3-イ",
+          "label": "設問1 (3) イ",
+          "symbol": "イ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-3-ウ",
+          "label": "設問1 (3) ウ",
+          "symbol": "ウ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-3-エ",
+          "label": "設問1 (3) エ",
+          "symbol": "エ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-3-オ",
+          "label": "設問1 (3) オ",
+          "symbol": "オ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-3-カ",
+          "label": "設問1 (3) カ",
+          "symbol": "カ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-3-キ",
+          "label": "設問1 (3) キ",
+          "symbol": "キ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-3-ク",
+          "label": "設問1 (3) ク",
+          "symbol": "ク",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-3-ケ",
+          "label": "設問1 (3) ケ",
+          "symbol": "ケ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-コ",
+          "label": "設問1 (4) コ",
+          "symbol": "コ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-サ",
+          "label": "設問1 (4) サ",
+          "symbol": "サ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-シ",
+          "label": "設問1 (4) シ",
+          "symbol": "シ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-ス",
+          "label": "設問1 (4) ス",
+          "symbol": "ス",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-セ",
+          "label": "設問1 (4) セ",
+          "symbol": "セ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-ソ",
+          "label": "設問1 (4) ソ",
+          "symbol": "ソ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-タ",
+          "label": "設問1 (4) タ",
+          "symbol": "タ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-チ",
+          "label": "設問1 (4) チ",
+          "symbol": "チ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-ツ",
+          "label": "設問1 (4) ツ",
+          "symbol": "ツ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-テ",
+          "label": "設問1 (4) テ",
+          "symbol": "テ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-ト",
+          "label": "設問1 (4) ト",
+          "symbol": "ト",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-ナ",
+          "label": "設問1 (4) ナ",
+          "symbol": "ナ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-1",
+          "label": "設問2 (1)",
+          "type": "diagram",
+          "figure": "図8",
+          "note": "欠落している四つのエンティティタイプと、関連するリレーションシップを補う"
+        },
+        {
+          "id": "2-2",
+          "label": "設問2 (2)",
+          "type": "textarea",
+          "keyNotation": true,
+          "note": "(1)で補った四つのエンティティタイプに対応する関係の関係スキーマ"
+        },
+        {
+          "id": "2-3-ニ",
+          "label": "設問2 (3) ニ",
+          "symbol": "ニ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-3-ヌ",
+          "label": "設問2 (3) ヌ",
+          "symbol": "ヌ",
+          "type": "text",
+          "keyNotation": true
+        }
+      ]
+    }
+  ]
+}

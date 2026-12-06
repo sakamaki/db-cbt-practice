@@ -17,7 +17,7 @@ import { QuestionWindow } from "@/components/question-window";
 import { Button } from "@/components/ui/button";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { ZoomSlider } from "@/components/zoom-slider";
-import { EMPTY_ANNOTATIONS, type Annotations, type LineKind, type Tool } from "@/lib/annotations";
+import { EMPTY_ANNOTATIONS, type Annotations, type LineKind, type Tool, reverseLine, toElbow } from "@/lib/annotations";
 import { answerKey, buildResultAnswers, formatDuration, isAnswered } from "@/lib/answers";
 import { fileUrl, saveResult } from "@/lib/data";
 import { type ExamProgress, deleteProgress, loadProgress, saveProgress } from "@/lib/progress-store";
@@ -123,8 +123,8 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
     const t = Date.now();
     setClock({ startedAt: t, resumedAt: t, elapsedBeforeMs: 0, resumeCount: 0 });
     setNow(t);
+    // 問題選択は自動で出さない。問題文を読んでから「問題選択」で選ぶ
     setPhase("running");
-    setSelectOpen(true);
   };
 
   /** 保存してある途中経過から再開する */
@@ -145,7 +145,6 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
     setMemo(saved.memo);
     setCurrentKey(saved.currentKey);
     setPhase("running");
-    if (saved.selected.length === 0) setSelectOpen(true);
   };
 
   /** 途中経過を捨てて、最初からやり直す */
@@ -420,9 +419,9 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
                   <LineEditBar
                     line={selectedLine}
                     onChangeKind={(kind: LineKind) => updateLine(selectedLine.id, (l) => ({ ...l, kind }))}
-                    onReverse={() =>
-                      updateLine(selectedLine.id, (l) => ({ ...l, x1: l.x2, y1: l.y2, x2: l.x1, y2: l.y1 }))
-                    }
+                    onReverse={() => updateLine(selectedLine.id, reverseLine)}
+                    onElbow={() => updateLine(selectedLine.id, toElbow)}
+                    onStraighten={() => updateLine(selectedLine.id, (l) => ({ ...l, points: undefined }))}
                     onDelete={() => deleteLine(selectedLine.id)}
                     onClose={() => setSelectedLineId(null)}
                   />
@@ -439,6 +438,9 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
             ) : selectedQuestions.length === 0 ? (
               <div className="p-4 text-sm text-neutral-700">
                 <p>解答する問題が選ばれていません。</p>
+                <p className="mt-1">
+                  問題冊子を読んで解答する問題を決めたら、「問題選択」で{exam.answer_count}問を選んでください。
+                </p>
                 <Button size="sm" className="mt-3" onClick={() => setSelectOpen(true)}>
                   問題選択
                 </Button>
@@ -607,13 +609,13 @@ function ReadyGuide({
         <li>左右の境界をドラッグして、問題と解答欄の幅を決めてください。</li>
         <li>拡大・縮小のスライダーで、問題の表示の大きさを決めてください。</li>
         <li>画面右上で、解像度とフルスクリーンを切り替えられます。</li>
-        <li>準備ができたら「開始」を押してください。タイマーが始まり、問題選択の画面が開きます。</li>
+        <li>準備ができたら「開始」を押してください。タイマーが始まります。問題を読んで解答する問題を決めたら、上の「問題選択」で選んでください。</li>
         <li>演習の途中経過はブラウザに自動で保存します。閉じても、もう一度この試験を開くと続きから再開できます（閉じていた間は時間を数えません）。</li>
       </ul>
       <h2 className="pt-2 text-base font-bold">解くための道具</h2>
       <ul className="list-disc space-y-1 pl-5">
         <li>問題の上の帯：マーカー（赤・青・黄、ドラッグで矩形）、消しゴム、クリア、リレーションシップの線（1対1、1対多、スーパータイプ／サブタイプ）。</li>
-        <li>線は「通常」でクリックすると選べ、種類の変更・向きの反転・削除ができます。Esc で通常に戻ります。</li>
+        <li>線は「通常」でクリックすると選べ、種類の変更・向きの反転・削除ができます。選んだ線は、端の丸で端点を動かし、線の途中の小さな丸をドラッグすると折り曲げられます。曲げた点はダブルクリックで消せます。Esc で通常に戻ります。</li>
         <li>画面の下の帯：解答状況、メモ、問題（別画面）、後で見直す、前の欄・次の欄。</li>
       </ul>
     </div>

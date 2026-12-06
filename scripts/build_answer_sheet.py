@@ -6,6 +6,7 @@
 - 問・設問・小問・枝（(a)(b)）・空欄記号の骨組みを、解答例PDFの文字から推定する。
 - 欄の種類は推定なので、問題冊子の設問ページを見て人が直す。直したものを
   data/answer-sheets/<試験ID>.json として保存する（下書きは上書きされても構わない）。
+- 下書きの各欄には、見直しの手がかりとして解答例の文字を answer に入れる。確定版には残さない。
 """
 import json, re, subprocess, sys, unicodedata
 from pathlib import Path
@@ -14,7 +15,10 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "data" / "catalog.json"
 OUT_DIR = ROOT / "data" / "answer-sheets"
 
-KANA = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン"
+KANA = (
+    "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン"
+    "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん"
+)
 LINE_RE = re.compile(
     r"^\s*(?:設問\s?(?P<q>\d+))?\s*(?:\((?P<sub>\d+)\))?\s*(?:\((?P<br>[a-z])\))?\s*"
     r"(?:(?P<sym>[" + KANA + r"]|[a-z])(?=\s))?\s*(?P<rest>.*)$"
@@ -44,7 +48,7 @@ def build_items(lines):
     pending = None  # 記号のない小問。続く行を見て種類を決める
 
     def label():
-        s = f"設問{q}"
+        s = f"設問{q}" if q else "設問"  # q == 0: 設問が一つだけで番号がない
         if sub: s += f" ({sub})"
         if br: s += f" ({br})"
         return s
@@ -60,6 +64,7 @@ def build_items(lines):
             else:
                 joined = "".join(body)
                 pending["item"]["type"] = "textarea" if len(joined) > 20 else "text"
+            pending["item"]["answer"] = " / ".join(body)
             items.append(pending["item"])
             pending = None
 
@@ -76,9 +81,18 @@ def build_items(lines):
             if g["br"]:
                 br = g["br"]
             if q is None:
-                continue
+                # 設問が一つだけの問では「設問N」が書かれず「(1)」から始まる
+                if not g["sub"]:
+                    continue
+                q = 0
             if g["sym"]:
-                items.append({"id": "", "label": f"{label()} {g['sym']}", "symbol": g["sym"], "type": "text"})
+                ans = g["rest"].strip()
+                item = {"id": "", "label": f"{label()} {g['sym']}", "symbol": g["sym"], "type": "text"}
+                # 属性名をカンマで並べた解答は関係スキーマの空欄 → 主キー・外部キーの印を付ける
+                if "," in ans and "。" not in ans:
+                    item["keyNotation"] = True
+                item["answer"] = ans
+                items.append(item)
                 continue
             item = {"id": "", "label": label(), "type": None}
             pending = {"item": item, "body": [t for t in re.split(r"\s{2,}", g["rest"].strip()) if t]}

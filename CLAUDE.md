@@ -37,7 +37,8 @@
 | パス | 内容 | Git |
 | --- | --- | --- |
 | `data/catalog.json` | 問題選択画面の試験一覧（20試験） | 管理する |
-| `data/answer-sheets/<試験ID>.json` | 解答欄の定義（確定版）。今は `2025r07a_db_pm1` だけ | 管理する |
+| `data/answer-sheets/<試験ID>.json` | 解答欄の定義（確定版）。20試験すべてある | 管理する |
+| `mise.toml` | 開発に使う道具（poppler） | 管理する |
 | `data/answer-sheets/*.draft.json` | 解答欄の定義の下書き | 除外 |
 | `app/`、`components/`、`lib/` | Next.js のアプリ（`components/ui/` は shadcn/ui）。API は `docs/api.md`、データの形は `docs/db.md` | 管理する |
 | `scripts/build_catalog.py` | `programs/` から `data/catalog.json` を作る | 管理する |
@@ -57,14 +58,17 @@ npm run dev
 npm_config_before=2026-11-20 npm install <パッケージ>
 npm_config_before=2026-11-20 npx shadcn@latest add <部品>
 
+# Python スクリプトが使う poppler（pdftotext・pdftoppm）を入れる（mise.toml）
+mise install
+
 # カタログを作り直す（過去問PDFを追加したとき）
-python3 scripts/build_catalog.py
+mise exec -- python3 scripts/build_catalog.py
 
 # 解答欄の定義の下書きを作る（このあと問題冊子の設問ページを見て直し、<試験ID>.json として保存する）
-python3 scripts/build_answer_sheet.py 2025r07a_db_pm1
+mise exec -- python3 scripts/build_answer_sheet.py 2025r07a_db_pm1
 ```
 
-Python スクリプトは `pdftotext`（poppler）を使う。
+Python スクリプトは `pdftotext`（poppler）を使う。poppler は Homebrew ではなく mise で入れる（`mise.toml`）。
 
 ## 作業のルール
 

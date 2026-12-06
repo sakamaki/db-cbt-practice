@@ -1,0 +1,449 @@
+{
+  "examId": "2023r05a_db_pm2",
+  "status": "reviewed",
+  "reviewNote": "解答例PDFからの下書きを、問題冊子の設問ページ（18, 19, 28ページ）を見て修正した。",
+  "questions": [
+    {
+      "no": 1,
+      "theme": "生活用品メーカーの在庫管理業務",
+      "items": [
+        {
+          "id": "1-1-a",
+          "label": "設問1 (1) a",
+          "symbol": "a",
+          "type": "textarea",
+          "hint": "25字以内"
+        },
+        {
+          "id": "1-2-b",
+          "label": "設問1 (2) b",
+          "symbol": "b",
+          "type": "text",
+          "note": "①〜④から全て答える"
+        },
+        {
+          "id": "1-2-c",
+          "label": "設問1 (2) c",
+          "symbol": "c",
+          "type": "text"
+        },
+        {
+          "id": "1-2-d",
+          "label": "設問1 (2) d",
+          "symbol": "d",
+          "type": "text"
+        },
+        {
+          "id": "1-2-e",
+          "label": "設問1 (2) e",
+          "symbol": "e",
+          "type": "text"
+        },
+        {
+          "id": "1-2-f",
+          "label": "設問1 (2) f",
+          "symbol": "f",
+          "type": "text"
+        },
+        {
+          "id": "2-1-累計出荷数量",
+          "label": "設問2 (1) 累計出荷数量",
+          "type": "textarea",
+          "hint": "30字以内"
+        },
+        {
+          "id": "2-1-移動累計出荷数量",
+          "label": "設問2 (1) 移動累計出荷数量",
+          "type": "textarea",
+          "hint": "30字以内"
+        },
+        {
+          "id": "2-2-ア",
+          "label": "設問2 (2) ア",
+          "symbol": "ア",
+          "type": "text"
+        },
+        {
+          "id": "2-2-イ",
+          "label": "設問2 (2) イ",
+          "symbol": "イ",
+          "type": "text"
+        },
+        {
+          "id": "2-2-ウ",
+          "label": "設問2 (2) ウ",
+          "symbol": "ウ",
+          "type": "text"
+        },
+        {
+          "id": "2-2-エ",
+          "label": "設問2 (2) エ",
+          "symbol": "エ",
+          "type": "text"
+        },
+        {
+          "id": "2-2-オ",
+          "label": "設問2 (2) オ",
+          "symbol": "オ",
+          "type": "text",
+          "note": "最初の行、n行前の行、現在の行、n行後の行、最後の行 から選ぶ（nは数値に置き換える）"
+        },
+        {
+          "id": "2-2-カ",
+          "label": "設問2 (2) カ",
+          "symbol": "カ",
+          "type": "text"
+        },
+        {
+          "id": "2-3-キ",
+          "label": "設問2 (3) キ",
+          "symbol": "キ",
+          "type": "text"
+        },
+        {
+          "id": "2-3-ク",
+          "label": "設問2 (3) ク",
+          "symbol": "ク",
+          "type": "text"
+        },
+        {
+          "id": "2-3-ケ",
+          "label": "設問2 (3) ケ",
+          "symbol": "ケ",
+          "type": "text"
+        },
+        {
+          "id": "2-3-コ",
+          "label": "設問2 (3) コ",
+          "symbol": "コ",
+          "type": "text"
+        },
+        {
+          "id": "2-4",
+          "label": "設問2 (4)",
+          "type": "text",
+          "note": "入替えを行う棚の棚#の組"
+        },
+        {
+          "id": "2-5-テーブル名1",
+          "label": "設問2 (5) テーブル名1",
+          "type": "text"
+        },
+        {
+          "id": "2-5-操作1",
+          "label": "設問2 (5) 操作1",
+          "type": "choice",
+          "options": [
+            "行の挿入",
+            "行の更新"
+          ]
+        },
+        {
+          "id": "2-5-テーブル名2",
+          "label": "設問2 (5) テーブル名2",
+          "type": "text"
+        },
+        {
+          "id": "2-5-操作2",
+          "label": "設問2 (5) 操作2",
+          "type": "choice",
+          "options": [
+            "行の挿入",
+            "行の更新"
+          ]
+        },
+        {
+          "id": "3-1-g",
+          "label": "設問3 (1) g",
+          "symbol": "g",
+          "type": "text"
+        },
+        {
+          "id": "3-1-h",
+          "label": "設問3 (1) h",
+          "symbol": "h",
+          "type": "text"
+        },
+        {
+          "id": "3-1-i",
+          "label": "設問3 (1) i",
+          "symbol": "i",
+          "type": "text"
+        },
+        {
+          "id": "3-1-j",
+          "label": "設問3 (1) j",
+          "symbol": "j",
+          "type": "text"
+        },
+        {
+          "id": "3-1-k",
+          "label": "設問3 (1) k",
+          "symbol": "k",
+          "type": "text"
+        },
+        {
+          "id": "3-1-l",
+          "label": "設問3 (1) l",
+          "symbol": "l",
+          "type": "text"
+        },
+        {
+          "id": "3-2-a",
+          "label": "設問3 (2) (a)",
+          "type": "textarea",
+          "hint": "35字以内"
+        },
+        {
+          "id": "3-2-b",
+          "label": "設問3 (2) (b)",
+          "type": "textarea",
+          "hint": "35字以内"
+        },
+        {
+          "id": "3-3",
+          "label": "設問3 (3)",
+          "type": "textarea",
+          "hint": "60字以内"
+        },
+        {
+          "id": "3-4-m",
+          "label": "設問3 (4) m",
+          "symbol": "m",
+          "type": "text"
+        },
+        {
+          "id": "3-4-n",
+          "label": "設問3 (4) n",
+          "symbol": "n",
+          "type": "text"
+        },
+        {
+          "id": "3-4-o",
+          "label": "設問3 (4) o",
+          "symbol": "o",
+          "type": "text"
+        },
+        {
+          "id": "3-5-受払残高",
+          "label": "設問3 (5) 受払残高",
+          "type": "textarea",
+          "note": "表9の太枠内。外部キーの属性名と参照先エンティティタイプ名を1行に一組ずつ書く"
+        },
+        {
+          "id": "3-5-残高集計",
+          "label": "設問3 (5) 残高集計",
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "theme": "ドラッグストアチェーンの商品物流業務",
+      "items": [
+        {
+          "id": "1-a",
+          "label": "設問 (1) a",
+          "symbol": "a",
+          "type": "text",
+          "keyNotation": true,
+          "note": "図1中のエンティティタイプ名"
+        },
+        {
+          "id": "1-b",
+          "label": "設問 (1) b",
+          "symbol": "b",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2",
+          "label": "設問 (2)",
+          "type": "diagram",
+          "figure": "図1"
+        },
+        {
+          "id": "3",
+          "label": "設問 (3)",
+          "type": "diagram",
+          "figure": "図2"
+        },
+        {
+          "id": "4-ア",
+          "label": "設問 (4) ア",
+          "symbol": "ア",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-イ",
+          "label": "設問 (4) イ",
+          "symbol": "イ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-ウ",
+          "label": "設問 (4) ウ",
+          "symbol": "ウ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-エ",
+          "label": "設問 (4) エ",
+          "symbol": "エ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-オ",
+          "label": "設問 (4) オ",
+          "symbol": "オ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-カ",
+          "label": "設問 (4) カ",
+          "symbol": "カ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-キ",
+          "label": "設問 (4) キ",
+          "symbol": "キ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-ク",
+          "label": "設問 (4) ク",
+          "symbol": "ク",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-ケ",
+          "label": "設問 (4) ケ",
+          "symbol": "ケ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-コ",
+          "label": "設問 (4) コ",
+          "symbol": "コ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-サ",
+          "label": "設問 (4) サ",
+          "symbol": "サ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-シ",
+          "label": "設問 (4) シ",
+          "symbol": "シ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-ス",
+          "label": "設問 (4) ス",
+          "symbol": "ス",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-セ",
+          "label": "設問 (4) セ",
+          "symbol": "セ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-ソ",
+          "label": "設問 (4) ソ",
+          "symbol": "ソ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-タ",
+          "label": "設問 (4) タ",
+          "symbol": "タ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-チ",
+          "label": "設問 (4) チ",
+          "symbol": "チ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-ツ",
+          "label": "設問 (4) ツ",
+          "symbol": "ツ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-テ",
+          "label": "設問 (4) テ",
+          "symbol": "テ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-ト",
+          "label": "設問 (4) ト",
+          "symbol": "ト",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-ナ",
+          "label": "設問 (4) ナ",
+          "symbol": "ナ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-ニ",
+          "label": "設問 (4) ニ",
+          "symbol": "ニ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-ヌ",
+          "label": "設問 (4) ヌ",
+          "symbol": "ヌ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-ネ",
+          "label": "設問 (4) ネ",
+          "symbol": "ネ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "4-ノ",
+          "label": "設問 (4) ノ",
+          "symbol": "ノ",
+          "type": "text",
+          "keyNotation": true
+        }
+      ]
+    }
+  ]
+}

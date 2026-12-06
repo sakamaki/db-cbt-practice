@@ -13,6 +13,15 @@ PROGRAMS = ROOT / "programs"
 OUT = ROOT / "data" / "catalog.json"
 
 ERA = {"h": "平成", "r": "令和"}
+
+# 解答例の出題趣旨に題材が書かれていない問は、問題冊子の冒頭を読んで題材を手で補う（2026-12-06）
+THEME_OVERRIDES = {
+    ("2016h28h_db_pm1", 2): "卸売業者の受発注在庫管理システムのバックアップと回復",
+    ("2016h28h_db_pm1", 3): "保険会社の営業支援システムにおけるビューとロールによるセキュリティ",
+    ("2016h28h_db_pm2", 1): "銀行の顧客情報管理システムの物理設計とデータ移行",
+    ("2017h29h_db_pm2", 1): "家具・日用雑貨小売業の店舗販売とオンライン販売の情報統合",
+    ("2018h30h_db_pm1", 3): "日帰り温泉施設の会員管理システムの物理データベース設計及び実装",
+}
 SUBJECT = {
     "pm1": {"subject": "B-1", "legacy_name": "午後Ⅰ", "minutes": 90, "answer_count": 2},
     "pm2": {"subject": "B-2", "legacy_name": "午後Ⅱ", "minutes": 120, "answer_count": 1},
@@ -69,6 +78,8 @@ def main():
         ans = e["files"].get("answer")
         if ans:
             e["questions"] = parse_questions(pdf_text(ROOT / ans))
+            for q in e["questions"]:
+                q["theme"] = q["theme"] or THEME_OVERRIDES.get((e["id"], q["no"]))
         e["question_count"] = len(e["questions"])
 
     catalog = {

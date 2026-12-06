@@ -1,0 +1,404 @@
+{
+  "examId": "2016h28h_db_pm2",
+  "status": "reviewed",
+  "reviewNote": "解答例PDFからの下書きを、問題冊子の設問ページ（17, 18, 28ページ）を見て修正した。",
+  "questions": [
+    {
+      "no": 1,
+      "theme": "銀行の顧客情報管理システムの物理設計とデータ移行",
+      "items": [
+        {
+          "id": "1-1",
+          "label": "設問1 (1)",
+          "type": "textarea",
+          "note": "表4の太枠内。列ごとに、データ型・格納長・NOT NULL・索引の種類と構成列を1行で書く"
+        },
+        {
+          "id": "1-1-a",
+          "label": "設問1 (1) a",
+          "symbol": "a",
+          "type": "text"
+        },
+        {
+          "id": "1-1-b",
+          "label": "設問1 (1) b",
+          "symbol": "b",
+          "type": "text"
+        },
+        {
+          "id": "1-1-c",
+          "label": "設問1 (1) c",
+          "symbol": "c",
+          "type": "text"
+        },
+        {
+          "id": "1-2-d",
+          "label": "設問1 (2) d",
+          "symbol": "d",
+          "type": "text"
+        },
+        {
+          "id": "1-2-e",
+          "label": "設問1 (2) e",
+          "symbol": "e",
+          "type": "text"
+        },
+        {
+          "id": "1-2-f",
+          "label": "設問1 (2) f",
+          "symbol": "f",
+          "type": "text"
+        },
+        {
+          "id": "1-2-g",
+          "label": "設問1 (2) g",
+          "symbol": "g",
+          "type": "text"
+        },
+        {
+          "id": "1-3-h",
+          "label": "設問1 (3) h",
+          "symbol": "h",
+          "type": "choice",
+          "options": [
+            "○",
+            "×"
+          ]
+        },
+        {
+          "id": "1-3-i",
+          "label": "設問1 (3) i",
+          "symbol": "i",
+          "type": "choice",
+          "options": [
+            "○",
+            "×"
+          ]
+        },
+        {
+          "id": "1-3-セキュリティ事故Cで有効でない場合",
+          "label": "設問1 (3) セキュリティ事故Cで有効でない場合",
+          "type": "textarea",
+          "hint": "20字以内"
+        },
+        {
+          "id": "1-3-トレードオフとして懸念される事象",
+          "label": "設問1 (3) トレードオフとして懸念される事象",
+          "type": "textarea",
+          "hint": "35字以内"
+        },
+        {
+          "id": "2-1-j",
+          "label": "設問2 (1) j",
+          "symbol": "j",
+          "type": "text",
+          "note": "テーブル名を、記入済みの例に倣って全て"
+        },
+        {
+          "id": "2-1-k",
+          "label": "設問2 (1) k",
+          "symbol": "k",
+          "type": "text"
+        },
+        {
+          "id": "2-1-l",
+          "label": "設問2 (1) l",
+          "symbol": "l",
+          "type": "text"
+        },
+        {
+          "id": "2-1-m",
+          "label": "設問2 (1) m",
+          "symbol": "m",
+          "type": "text"
+        },
+        {
+          "id": "2-1-n",
+          "label": "設問2 (1) n",
+          "symbol": "n",
+          "type": "text"
+        },
+        {
+          "id": "2-2-o",
+          "label": "設問2 (2) o",
+          "symbol": "o",
+          "type": "text"
+        },
+        {
+          "id": "2-2-p",
+          "label": "設問2 (2) p",
+          "symbol": "p",
+          "type": "text"
+        },
+        {
+          "id": "2-2-q",
+          "label": "設問2 (2) q",
+          "symbol": "q",
+          "type": "text"
+        },
+        {
+          "id": "2-2-r",
+          "label": "設問2 (2) r",
+          "symbol": "r",
+          "type": "text"
+        },
+        {
+          "id": "2-2-s",
+          "label": "設問2 (2) s",
+          "symbol": "s",
+          "type": "text"
+        },
+        {
+          "id": "2-3-t",
+          "label": "設問2 (3) t",
+          "symbol": "t",
+          "type": "textarea",
+          "hint": "20字以内"
+        },
+        {
+          "id": "2-3-u",
+          "label": "設問2 (3) u",
+          "symbol": "u",
+          "type": "textarea",
+          "hint": "20字以内"
+        },
+        {
+          "id": "2-3-v",
+          "label": "設問2 (3) v",
+          "symbol": "v",
+          "type": "text"
+        },
+        {
+          "id": "2-3-w",
+          "label": "設問2 (3) w",
+          "symbol": "w",
+          "type": "text"
+        },
+        {
+          "id": "3-1-x",
+          "label": "設問3 (1) x",
+          "symbol": "x",
+          "type": "text"
+        },
+        {
+          "id": "3-1-y",
+          "label": "設問3 (1) y",
+          "symbol": "y",
+          "type": "text"
+        },
+        {
+          "id": "3-1-z",
+          "label": "設問3 (1) z",
+          "symbol": "z",
+          "type": "text"
+        },
+        {
+          "id": "3-2-要因1",
+          "label": "設問3 (2) 要因1",
+          "type": "textarea",
+          "hint": "20字以内"
+        },
+        {
+          "id": "3-2-修正内容1",
+          "label": "設問3 (2) 修正内容1",
+          "type": "textarea",
+          "hint": "60字以内"
+        },
+        {
+          "id": "3-2-要因2",
+          "label": "設問3 (2) 要因2",
+          "type": "textarea",
+          "hint": "20字以内"
+        },
+        {
+          "id": "3-2-修正内容2",
+          "label": "設問3 (2) 修正内容2",
+          "type": "textarea",
+          "hint": "60字以内"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "theme": "アフタサービス業務",
+      "items": [
+        {
+          "id": "1-ア",
+          "label": "設問 (1) ア",
+          "symbol": "ア",
+          "type": "text"
+        },
+        {
+          "id": "1-イ",
+          "label": "設問 (1) イ",
+          "symbol": "イ",
+          "type": "text"
+        },
+        {
+          "id": "2-あ",
+          "label": "設問 (2) あ",
+          "symbol": "あ",
+          "type": "text"
+        },
+        {
+          "id": "2-い",
+          "label": "設問 (2) い",
+          "symbol": "い",
+          "type": "text"
+        },
+        {
+          "id": "2-う",
+          "label": "設問 (2) う",
+          "symbol": "う",
+          "type": "text"
+        },
+        {
+          "id": "2-え",
+          "label": "設問 (2) え",
+          "symbol": "え",
+          "type": "text"
+        },
+        {
+          "id": "2-お",
+          "label": "設問 (2) お",
+          "symbol": "お",
+          "type": "text"
+        },
+        {
+          "id": "2-図",
+          "label": "設問 (2) 図",
+          "type": "diagram",
+          "figure": "図1",
+          "note": "欠落しているリレーションシップを補う"
+        },
+        {
+          "id": "3-a",
+          "label": "設問 (3) a",
+          "symbol": "a",
+          "type": "text",
+          "keyNotation": true,
+          "note": "主キーは実線の下線、外部キーは破線の下線"
+        },
+        {
+          "id": "3-b",
+          "label": "設問 (3) b",
+          "symbol": "b",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-c",
+          "label": "設問 (3) c",
+          "symbol": "c",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-d",
+          "label": "設問 (3) d",
+          "symbol": "d",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-e",
+          "label": "設問 (3) e",
+          "symbol": "e",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-f",
+          "label": "設問 (3) f",
+          "symbol": "f",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-g",
+          "label": "設問 (3) g",
+          "symbol": "g",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-h",
+          "label": "設問 (3) h",
+          "symbol": "h",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-i",
+          "label": "設問 (3) i",
+          "symbol": "i",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-j",
+          "label": "設問 (3) j",
+          "symbol": "j",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-k",
+          "label": "設問 (3) k",
+          "symbol": "k",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-l",
+          "label": "設問 (3) l",
+          "symbol": "l",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-m",
+          "label": "設問 (3) m",
+          "symbol": "m",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-n",
+          "label": "設問 (3) n",
+          "symbol": "n",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-o",
+          "label": "設問 (3) o",
+          "symbol": "o",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-p",
+          "label": "設問 (3) p",
+          "symbol": "p",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-q",
+          "label": "設問 (3) q",
+          "symbol": "q",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-r",
+          "label": "設問 (3) r",
+          "symbol": "r",
+          "type": "text",
+          "keyNotation": true
+        }
+      ]
+    }
+  ]
+}

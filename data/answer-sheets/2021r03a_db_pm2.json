@@ -1,0 +1,566 @@
+{
+  "examId": "2021r03a_db_pm2",
+  "status": "reviewed",
+  "reviewNote": "解答例PDFからの下書きを、問題冊子の設問ページ（19, 20, 33ページ）を見て修正した。",
+  "questions": [
+    {
+      "no": 1,
+      "theme": "不動産販売会社の商談管理システム",
+      "items": [
+        {
+          "id": "1-1-ア",
+          "label": "設問1 (1) ア",
+          "symbol": "ア",
+          "type": "text"
+        },
+        {
+          "id": "1-1-イ",
+          "label": "設問1 (1) イ",
+          "symbol": "イ",
+          "type": "text"
+        },
+        {
+          "id": "1-1-ウ",
+          "label": "設問1 (1) ウ",
+          "symbol": "ウ",
+          "type": "text"
+        },
+        {
+          "id": "1-1-エ",
+          "label": "設問1 (1) エ",
+          "symbol": "エ",
+          "type": "choice",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        {
+          "id": "1-1-オ",
+          "label": "設問1 (1) オ",
+          "symbol": "オ",
+          "type": "choice",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        {
+          "id": "1-2-カ",
+          "label": "設問1 (2) カ",
+          "symbol": "カ",
+          "type": "text",
+          "note": "一つ又は複数のテーブル名"
+        },
+        {
+          "id": "1-2-キ",
+          "label": "設問1 (2) キ",
+          "symbol": "キ",
+          "type": "text"
+        },
+        {
+          "id": "1-2-ク",
+          "label": "設問1 (2) ク",
+          "symbol": "ク",
+          "type": "text"
+        },
+        {
+          "id": "1-3-ケ",
+          "label": "設問1 (3) ケ",
+          "symbol": "ケ",
+          "type": "textarea",
+          "hint": "40字以内"
+        },
+        {
+          "id": "1-3-コ",
+          "label": "設問1 (3) コ",
+          "symbol": "コ",
+          "type": "textarea",
+          "hint": "60字以内"
+        },
+        {
+          "id": "1-4-処置1",
+          "label": "設問1 (4) 処置1",
+          "type": "textarea",
+          "hint": "25字以内"
+        },
+        {
+          "id": "1-4-処置2",
+          "label": "設問1 (4) 処置2",
+          "type": "textarea",
+          "hint": "25字以内"
+        },
+        {
+          "id": "2-1-理由",
+          "label": "設問2 (1) 理由",
+          "type": "textarea",
+          "hint": "40字以内"
+        },
+        {
+          "id": "2-1-サ",
+          "label": "設問2 (1) サ",
+          "symbol": "サ",
+          "type": "text",
+          "note": "入れる演算の内容"
+        },
+        {
+          "id": "2-2-シ",
+          "label": "設問2 (2) シ",
+          "symbol": "シ",
+          "type": "text"
+        },
+        {
+          "id": "2-2-ス",
+          "label": "設問2 (2) ス",
+          "symbol": "ス",
+          "type": "text"
+        },
+        {
+          "id": "2-2-セ",
+          "label": "設問2 (2) セ",
+          "symbol": "セ",
+          "type": "text"
+        },
+        {
+          "id": "2-2-ソ",
+          "label": "設問2 (2) ソ",
+          "symbol": "ソ",
+          "type": "text"
+        },
+        {
+          "id": "3-1-a-a",
+          "label": "設問3 (1) (a) a",
+          "symbol": "a",
+          "type": "text"
+        },
+        {
+          "id": "3-1-a-b",
+          "label": "設問3 (1) (a) b",
+          "symbol": "b",
+          "type": "text"
+        },
+        {
+          "id": "3-1-a-c",
+          "label": "設問3 (1) (a) c",
+          "symbol": "c",
+          "type": "text"
+        },
+        {
+          "id": "3-1-a-d",
+          "label": "設問3 (1) (a) d",
+          "symbol": "d",
+          "type": "text"
+        },
+        {
+          "id": "3-1-a-e",
+          "label": "設問3 (1) (a) e",
+          "symbol": "e",
+          "type": "text"
+        },
+        {
+          "id": "3-1-a-f",
+          "label": "設問3 (1) (a) f",
+          "symbol": "f",
+          "type": "text"
+        },
+        {
+          "id": "3-1-b",
+          "label": "設問3 (1) (b)",
+          "type": "textarea",
+          "hint": "30字以内"
+        },
+        {
+          "id": "3-2-a",
+          "label": "設問3 (2) (a)",
+          "type": "textarea",
+          "hint": "60字以内"
+        },
+        {
+          "id": "3-2-b-g",
+          "label": "設問3 (2) (b) g",
+          "symbol": "g",
+          "type": "text"
+        },
+        {
+          "id": "3-2-b-h",
+          "label": "設問3 (2) (b) h",
+          "symbol": "h",
+          "type": "text"
+        },
+        {
+          "id": "3-2-b-i",
+          "label": "設問3 (2) (b) i",
+          "symbol": "i",
+          "type": "text"
+        },
+        {
+          "id": "3-2-b-j",
+          "label": "設問3 (2) (b) j",
+          "symbol": "j",
+          "type": "text"
+        },
+        {
+          "id": "3-3-手順3-k",
+          "label": "設問3 (3) 手順3 k",
+          "symbol": "k",
+          "type": "text",
+          "note": "RDBMSの機能名を一つ"
+        },
+        {
+          "id": "3-3-手順3-l",
+          "label": "設問3 (3) 手順3 l",
+          "symbol": "l",
+          "type": "choice",
+          "options": [
+            "作業用DB",
+            "本番DB"
+          ]
+        },
+        {
+          "id": "3-3-手順3-m",
+          "label": "設問3 (3) 手順3 m",
+          "symbol": "m",
+          "type": "textarea",
+          "hint": "40字以内"
+        },
+        {
+          "id": "3-3-手順4-n",
+          "label": "設問3 (3) 手順4 n",
+          "symbol": "n",
+          "type": "text",
+          "note": "RDBMSの機能名を一つ"
+        },
+        {
+          "id": "3-3-手順4-o",
+          "label": "設問3 (3) 手順4 o",
+          "symbol": "o",
+          "type": "choice",
+          "options": [
+            "作業用DB",
+            "本番DB"
+          ]
+        },
+        {
+          "id": "3-3-手順4-p",
+          "label": "設問3 (3) 手順4 p",
+          "symbol": "p",
+          "type": "textarea",
+          "hint": "40字以内"
+        },
+        {
+          "id": "3-3-手順5-q",
+          "label": "設問3 (3) 手順5 q",
+          "symbol": "q",
+          "type": "text",
+          "note": "RDBMSの機能名を一つ"
+        },
+        {
+          "id": "3-3-手順5-r",
+          "label": "設問3 (3) 手順5 r",
+          "symbol": "r",
+          "type": "choice",
+          "options": [
+            "作業用DB",
+            "本番DB"
+          ]
+        },
+        {
+          "id": "3-3-手順5-s",
+          "label": "設問3 (3) 手順5 s",
+          "symbol": "s",
+          "type": "textarea",
+          "hint": "40字以内"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "theme": "中堅市販薬メーカの製品物流業務",
+      "items": [
+        {
+          "id": "1-1-ア",
+          "label": "設問1 (1) ア",
+          "symbol": "ア",
+          "type": "text",
+          "note": "図2中のエンティティタイプ名"
+        },
+        {
+          "id": "1-1-図",
+          "label": "設問1 (1) 図",
+          "type": "diagram",
+          "figure": "図2"
+        },
+        {
+          "id": "1-2-イ",
+          "label": "設問1 (2) イ",
+          "symbol": "イ",
+          "type": "text",
+          "note": "図3中のエンティティタイプ名"
+        },
+        {
+          "id": "1-2-図",
+          "label": "設問1 (2) 図",
+          "type": "diagram",
+          "figure": "図3"
+        },
+        {
+          "id": "1-3-a",
+          "label": "設問1 (3) a",
+          "symbol": "a",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-3-b",
+          "label": "設問1 (3) b",
+          "symbol": "b",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-3-c",
+          "label": "設問1 (3) c",
+          "symbol": "c",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-3-d",
+          "label": "設問1 (3) d",
+          "symbol": "d",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-3-e",
+          "label": "設問1 (3) e",
+          "symbol": "e",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-3-f",
+          "label": "設問1 (3) f",
+          "symbol": "f",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-g",
+          "label": "設問1 (4) g",
+          "symbol": "g",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-h",
+          "label": "設問1 (4) h",
+          "symbol": "h",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-i",
+          "label": "設問1 (4) i",
+          "symbol": "i",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-j",
+          "label": "設問1 (4) j",
+          "symbol": "j",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-k",
+          "label": "設問1 (4) k",
+          "symbol": "k",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-l",
+          "label": "設問1 (4) l",
+          "symbol": "l",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-m",
+          "label": "設問1 (4) m",
+          "symbol": "m",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-n",
+          "label": "設問1 (4) n",
+          "symbol": "n",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-o",
+          "label": "設問1 (4) o",
+          "symbol": "o",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-p",
+          "label": "設問1 (4) p",
+          "symbol": "p",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-q",
+          "label": "設問1 (4) q",
+          "symbol": "q",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-r",
+          "label": "設問1 (4) r",
+          "symbol": "r",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-s",
+          "label": "設問1 (4) s",
+          "symbol": "s",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-t",
+          "label": "設問1 (4) t",
+          "symbol": "t",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-u",
+          "label": "設問1 (4) u",
+          "symbol": "u",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-4-v",
+          "label": "設問1 (4) v",
+          "symbol": "v",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-1",
+          "label": "設問2 (1)",
+          "type": "diagram",
+          "figure": "図6"
+        },
+        {
+          "id": "2-2-あ",
+          "label": "設問2 (2) あ",
+          "symbol": "あ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-2-い",
+          "label": "設問2 (2) い",
+          "symbol": "い",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-2-う",
+          "label": "設問2 (2) う",
+          "symbol": "う",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-2-え",
+          "label": "設問2 (2) え",
+          "symbol": "え",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-2-お",
+          "label": "設問2 (2) お",
+          "symbol": "お",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-2-か",
+          "label": "設問2 (2) か",
+          "symbol": "か",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-2-き",
+          "label": "設問2 (2) き",
+          "symbol": "き",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-2-く",
+          "label": "設問2 (2) く",
+          "symbol": "く",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-3-①-変更前のエンティティタイプ",
+          "label": "設問2 (3) ① 変更前のエンティティタイプ",
+          "type": "text",
+          "note": "設計変更前にチェーンDCを参照していたエンティティタイプと、設計変更後の参照先エンティティタイプ"
+        },
+        {
+          "id": "2-3-①-変更後の参照先",
+          "label": "設問2 (3) ① 変更後の参照先",
+          "type": "text"
+        },
+        {
+          "id": "2-3-②-変更前のエンティティタイプ",
+          "label": "設問2 (3) ② 変更前のエンティティタイプ",
+          "type": "text"
+        },
+        {
+          "id": "2-3-②-変更後の参照先",
+          "label": "設問2 (3) ② 変更後の参照先",
+          "type": "text"
+        },
+        {
+          "id": "2-3-③-変更前のエンティティタイプ",
+          "label": "設問2 (3) ③ 変更前のエンティティタイプ",
+          "type": "text"
+        },
+        {
+          "id": "2-3-③-変更後の参照先",
+          "label": "設問2 (3) ③ 変更後の参照先",
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}

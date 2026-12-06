@@ -1,0 +1,437 @@
+{
+  "examId": "2021r03a_db_pm1",
+  "status": "reviewed",
+  "reviewNote": "解答例PDFからの下書きを、問題冊子の設問ページ（11, 12, 19, 25ページ）を見て修正した。",
+  "questions": [
+    {
+      "no": 1,
+      "theme": "共通ポイントサービスのデータベース設計",
+      "items": [
+        {
+          "id": "1-1-a",
+          "label": "設問1 (1) a",
+          "symbol": "a",
+          "type": "text",
+          "keyNotation": true,
+          "note": "主キーを構成する属性は実線の下線、外部キーを構成する属性は破線の下線"
+        },
+        {
+          "id": "1-1-b",
+          "label": "設問1 (1) b",
+          "symbol": "b",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-1-c",
+          "label": "設問1 (1) c",
+          "symbol": "c",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-1-d",
+          "label": "設問1 (1) d",
+          "symbol": "d",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-1-e",
+          "label": "設問1 (1) e",
+          "symbol": "e",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-1-f",
+          "label": "設問1 (1) f",
+          "symbol": "f",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-1-g",
+          "label": "設問1 (1) g",
+          "symbol": "g",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-1-h",
+          "label": "設問1 (1) h",
+          "symbol": "h",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-1-i",
+          "label": "設問1 (1) i",
+          "symbol": "i",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-1-j",
+          "label": "設問1 (1) j",
+          "symbol": "j",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-1-k",
+          "label": "設問1 (1) k",
+          "symbol": "k",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2",
+          "label": "設問1 (2)",
+          "type": "diagram",
+          "figure": "図1"
+        },
+        {
+          "id": "2-1-候補キー",
+          "label": "設問2 (1) 候補キー",
+          "type": "textarea",
+          "note": "複数の属性から構成される場合は { } で括る"
+        },
+        {
+          "id": "2-1-部分関数従属性の有無",
+          "label": "設問2 (1) 部分関数従属性の有無",
+          "type": "choice",
+          "options": [
+            "あり",
+            "なし"
+          ]
+        },
+        {
+          "id": "2-1-部分関数従属性の例",
+          "label": "設問2 (1) 部分関数従属性の例",
+          "type": "text",
+          "note": "“あり”の場合。属性1→属性2 の形"
+        },
+        {
+          "id": "2-1-推移的関数従属性の有無",
+          "label": "設問2 (1) 推移的関数従属性の有無",
+          "type": "choice",
+          "options": [
+            "あり",
+            "なし"
+          ]
+        },
+        {
+          "id": "2-1-推移的関数従属性の例",
+          "label": "設問2 (1) 推移的関数従属性の例",
+          "type": "text",
+          "note": "“あり”の場合。属性3→属性4→属性5 の形"
+        },
+        {
+          "id": "2-2-採用できない候補キー",
+          "label": "設問2 (2) 採用できない候補キー",
+          "type": "text"
+        },
+        {
+          "id": "2-2-理由",
+          "label": "設問2 (2) 理由",
+          "type": "textarea",
+          "hint": "45字以内"
+        },
+        {
+          "id": "2-3-正規形",
+          "label": "設問2 (3) 正規形",
+          "type": "choice",
+          "options": [
+            "第1正規形",
+            "第2正規形",
+            "第3正規形"
+          ]
+        },
+        {
+          "id": "2-3-第3正規形に分解した関係スキーマ",
+          "label": "設問2 (3) 第3正規形に分解した関係スキーマ",
+          "type": "textarea",
+          "keyNotation": true,
+          "note": "第3正規形でない場合だけ答える"
+        },
+        {
+          "id": "3-1",
+          "label": "設問3 (1)",
+          "type": "textarea",
+          "hint": "30字以内"
+        },
+        {
+          "id": "3-2",
+          "label": "設問3 (2)",
+          "type": "textarea",
+          "hint": "30字以内"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "theme": "クレジットカード会社におけるオーソリ業務",
+      "items": [
+        {
+          "id": "1-1-a",
+          "label": "設問1 (1) a",
+          "symbol": "a",
+          "type": "text"
+        },
+        {
+          "id": "1-1-b",
+          "label": "設問1 (1) b",
+          "symbol": "b",
+          "type": "text"
+        },
+        {
+          "id": "1-1-c",
+          "label": "設問1 (1) c",
+          "symbol": "c",
+          "type": "text"
+        },
+        {
+          "id": "1-1-d",
+          "label": "設問1 (1) d",
+          "symbol": "d",
+          "type": "text"
+        },
+        {
+          "id": "1-1-e",
+          "label": "設問1 (1) e",
+          "symbol": "e",
+          "type": "text"
+        },
+        {
+          "id": "1-1-f",
+          "label": "設問1 (1) f",
+          "symbol": "f",
+          "type": "text"
+        },
+        {
+          "id": "1-1-g",
+          "label": "設問1 (1) g",
+          "symbol": "g",
+          "type": "text"
+        },
+        {
+          "id": "1-1-h",
+          "label": "設問1 (1) h",
+          "symbol": "h",
+          "type": "text"
+        },
+        {
+          "id": "1-2-加盟店",
+          "label": "設問1 (2) 加盟店",
+          "type": "textarea",
+          "hint": "25字以内"
+        },
+        {
+          "id": "1-2-オーソリ履歴",
+          "label": "設問1 (2) オーソリ履歴",
+          "type": "textarea",
+          "hint": "25字以内"
+        },
+        {
+          "id": "1-3",
+          "label": "設問1 (3)",
+          "type": "textarea",
+          "hint": "25字以内"
+        },
+        {
+          "id": "2-1",
+          "label": "設問2 (1)",
+          "type": "textarea",
+          "hint": "25字以内"
+        },
+        {
+          "id": "2-2-イ",
+          "label": "設問2 (2) イ",
+          "symbol": "イ",
+          "type": "text"
+        },
+        {
+          "id": "2-2-ロ",
+          "label": "設問2 (2) ロ",
+          "symbol": "ロ",
+          "type": "text"
+        },
+        {
+          "id": "2-3",
+          "label": "設問2 (3)",
+          "type": "textarea",
+          "hint": "30字以内"
+        },
+        {
+          "id": "2-4",
+          "label": "設問2 (4)",
+          "type": "textarea",
+          "hint": "20字以内"
+        },
+        {
+          "id": "3-1",
+          "label": "設問3 (1)",
+          "type": "textarea",
+          "hint": "30字以内"
+        },
+        {
+          "id": "3-2",
+          "label": "設問3 (2)",
+          "type": "textarea",
+          "hint": "25字以内"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "theme": "RDBMSを用いた不動産賃貸仲介業の検索システム",
+      "items": [
+        {
+          "id": "1-1-イ",
+          "label": "設問1 (1) イ",
+          "symbol": "イ",
+          "type": "text"
+        },
+        {
+          "id": "1-1-ロ",
+          "label": "設問1 (1) ロ",
+          "symbol": "ロ",
+          "type": "text"
+        },
+        {
+          "id": "1-1-ハ",
+          "label": "設問1 (1) ハ",
+          "symbol": "ハ",
+          "type": "text"
+        },
+        {
+          "id": "1-1-ニ",
+          "label": "設問1 (1) ニ",
+          "symbol": "ニ",
+          "type": "text"
+        },
+        {
+          "id": "1-1-ホ",
+          "label": "設問1 (1) ホ",
+          "symbol": "ホ",
+          "type": "text"
+        },
+        {
+          "id": "1-2",
+          "label": "設問1 (2)",
+          "type": "textarea",
+          "hint": "25字以内"
+        },
+        {
+          "id": "1-3-a",
+          "label": "設問1 (3) a",
+          "symbol": "a",
+          "type": "text"
+        },
+        {
+          "id": "1-3-b",
+          "label": "設問1 (3) b",
+          "symbol": "b",
+          "type": "text"
+        },
+        {
+          "id": "1-3-c",
+          "label": "設問1 (3) c",
+          "symbol": "c",
+          "type": "text"
+        },
+        {
+          "id": "1-3-d",
+          "label": "設問1 (3) d",
+          "symbol": "d",
+          "type": "text"
+        },
+        {
+          "id": "1-3-e",
+          "label": "設問1 (3) e",
+          "symbol": "e",
+          "type": "text"
+        },
+        {
+          "id": "1-4-あ",
+          "label": "設問1 (4) あ",
+          "symbol": "あ",
+          "type": "text"
+        },
+        {
+          "id": "1-4-い",
+          "label": "設問1 (4) い",
+          "symbol": "い",
+          "type": "text"
+        },
+        {
+          "id": "2-1-f",
+          "label": "設問2 (1) f",
+          "symbol": "f",
+          "type": "text"
+        },
+        {
+          "id": "2-1-g",
+          "label": "設問2 (1) g",
+          "symbol": "g",
+          "type": "text"
+        },
+        {
+          "id": "2-1-h",
+          "label": "設問2 (1) h",
+          "symbol": "h",
+          "type": "text"
+        },
+        {
+          "id": "2-1-i",
+          "label": "設問2 (1) i",
+          "symbol": "i",
+          "type": "text"
+        },
+        {
+          "id": "2-1-j",
+          "label": "設問2 (1) j",
+          "symbol": "j",
+          "type": "text"
+        },
+        {
+          "id": "2-2",
+          "label": "設問2 (2)",
+          "type": "textarea",
+          "hint": "30字以内"
+        },
+        {
+          "id": "2-3-k",
+          "label": "設問2 (3) k",
+          "symbol": "k",
+          "type": "text"
+        },
+        {
+          "id": "2-3-l",
+          "label": "設問2 (3) l",
+          "symbol": "l",
+          "type": "text"
+        },
+        {
+          "id": "2-3-m",
+          "label": "設問2 (3) m",
+          "symbol": "m",
+          "type": "text"
+        },
+        {
+          "id": "2-3-n",
+          "label": "設問2 (3) n",
+          "symbol": "n",
+          "type": "text"
+        },
+        {
+          "id": "2-3-o",
+          "label": "設問2 (3) o",
+          "symbol": "o",
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}

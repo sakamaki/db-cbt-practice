@@ -1,0 +1,365 @@
+{
+  "examId": "2020r02o_db_pm2",
+  "status": "reviewed",
+  "reviewNote": "解答例PDFからの下書きを、問題冊子の設問ページ（18, 31ページ）を見て修正した。",
+  "questions": [
+    {
+      "no": 1,
+      "theme": "蓄積したデータを利用した情報提供サービス",
+      "items": [
+        {
+          "id": "1-1",
+          "label": "設問1 (1)",
+          "type": "text",
+          "note": "索引を構成する列名を定義順に"
+        },
+        {
+          "id": "1-2-a",
+          "label": "設問1 (2) a",
+          "symbol": "a",
+          "type": "text"
+        },
+        {
+          "id": "1-2-b",
+          "label": "設問1 (2) b",
+          "symbol": "b",
+          "type": "text"
+        },
+        {
+          "id": "1-2-c",
+          "label": "設問1 (2) c",
+          "symbol": "c",
+          "type": "text"
+        },
+        {
+          "id": "1-2-d",
+          "label": "設問1 (2) d",
+          "symbol": "d",
+          "type": "text"
+        },
+        {
+          "id": "1-2-e",
+          "label": "設問1 (2) e",
+          "symbol": "e",
+          "type": "text"
+        },
+        {
+          "id": "1-2-f",
+          "label": "設問1 (2) f",
+          "symbol": "f",
+          "type": "text"
+        },
+        {
+          "id": "1-2-②-テーブル構造",
+          "label": "設問1 (2) ② テーブル構造",
+          "type": "textarea",
+          "keyNotation": true,
+          "note": "追加するテーブルのテーブル構造"
+        },
+        {
+          "id": "1-2-③-最小読込みページ数",
+          "label": "設問1 (2) ③ 最小読込みページ数",
+          "type": "text"
+        },
+        {
+          "id": "1-2-③-最大読込みページ数",
+          "label": "設問1 (2) ③ 最大読込みページ数",
+          "type": "text"
+        },
+        {
+          "id": "2-1-g",
+          "label": "設問2 (1) g",
+          "symbol": "g",
+          "type": "text"
+        },
+        {
+          "id": "2-1-h",
+          "label": "設問2 (1) h",
+          "symbol": "h",
+          "type": "text"
+        },
+        {
+          "id": "2-1-i",
+          "label": "設問2 (1) i",
+          "symbol": "i",
+          "type": "text"
+        },
+        {
+          "id": "2-1-j",
+          "label": "設問2 (1) j",
+          "symbol": "j",
+          "type": "text"
+        },
+        {
+          "id": "2-1-k",
+          "label": "設問2 (1) k",
+          "symbol": "k",
+          "type": "text"
+        },
+        {
+          "id": "2-2-l",
+          "label": "設問2 (2) l",
+          "symbol": "l",
+          "type": "text"
+        },
+        {
+          "id": "2-2-m",
+          "label": "設問2 (2) m",
+          "symbol": "m",
+          "type": "text"
+        },
+        {
+          "id": "2-2-n",
+          "label": "設問2 (2) n",
+          "symbol": "n",
+          "type": "text"
+        },
+        {
+          "id": "2-2-o",
+          "label": "設問2 (2) o",
+          "symbol": "o",
+          "type": "text"
+        },
+        {
+          "id": "2-2-p",
+          "label": "設問2 (2) p",
+          "symbol": "p",
+          "type": "text"
+        },
+        {
+          "id": "3-1-①",
+          "label": "設問3 (1) ①",
+          "type": "textarea",
+          "hint": "50字以内"
+        },
+        {
+          "id": "3-1-②",
+          "label": "設問3 (1) ②",
+          "type": "textarea",
+          "hint": "50字以内"
+        },
+        {
+          "id": "3-2-差異1",
+          "label": "設問3 (2) 差異1",
+          "type": "textarea",
+          "hint": "50字以内"
+        },
+        {
+          "id": "3-2-差異2",
+          "label": "設問3 (2) 差異2",
+          "type": "textarea",
+          "hint": "50字以内"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "theme": "機械メーカの調達業務及び調達物流業務",
+      "items": [
+        {
+          "id": "1-1",
+          "label": "設問1 (1)",
+          "type": "diagram",
+          "figure": "図3"
+        },
+        {
+          "id": "1-2-ア",
+          "label": "設問1 (2) ア",
+          "symbol": "ア",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2-イ",
+          "label": "設問1 (2) イ",
+          "symbol": "イ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2-ウ",
+          "label": "設問1 (2) ウ",
+          "symbol": "ウ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2-エ",
+          "label": "設問1 (2) エ",
+          "symbol": "エ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2-オ",
+          "label": "設問1 (2) オ",
+          "symbol": "オ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2-カ",
+          "label": "設問1 (2) カ",
+          "symbol": "カ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2-キ",
+          "label": "設問1 (2) キ",
+          "symbol": "キ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2-ク",
+          "label": "設問1 (2) ク",
+          "symbol": "ク",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2-ケ",
+          "label": "設問1 (2) ケ",
+          "symbol": "ケ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2-コ",
+          "label": "設問1 (2) コ",
+          "symbol": "コ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-1",
+          "label": "設問2 (1)",
+          "type": "diagram",
+          "figure": "図4"
+        },
+        {
+          "id": "2-2-サ",
+          "label": "設問2 (2) サ",
+          "symbol": "サ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-2-シ",
+          "label": "設問2 (2) シ",
+          "symbol": "シ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-2-ス",
+          "label": "設問2 (2) ス",
+          "symbol": "ス",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-2-セ",
+          "label": "設問2 (2) セ",
+          "symbol": "セ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-2-ソ",
+          "label": "設問2 (2) ソ",
+          "symbol": "ソ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-2-タ",
+          "label": "設問2 (2) タ",
+          "symbol": "タ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-1-a",
+          "label": "設問3 (1) a",
+          "symbol": "a",
+          "type": "text"
+        },
+        {
+          "id": "3-1-b",
+          "label": "設問3 (1) b",
+          "symbol": "b",
+          "type": "text"
+        },
+        {
+          "id": "3-1-c",
+          "label": "設問3 (1) c",
+          "symbol": "c",
+          "type": "text"
+        },
+        {
+          "id": "3-1-d",
+          "label": "設問3 (1) d",
+          "symbol": "d",
+          "type": "text"
+        },
+        {
+          "id": "3-1-e",
+          "label": "設問3 (1) e",
+          "symbol": "e",
+          "type": "text"
+        },
+        {
+          "id": "3-1-f",
+          "label": "設問3 (1) f",
+          "symbol": "f",
+          "type": "text"
+        },
+        {
+          "id": "3-1-g",
+          "label": "設問3 (1) g",
+          "symbol": "g",
+          "type": "text"
+        },
+        {
+          "id": "3-1-h",
+          "label": "設問3 (1) h",
+          "symbol": "h",
+          "type": "text"
+        },
+        {
+          "id": "3-1-i",
+          "label": "設問3 (1) i",
+          "symbol": "i",
+          "type": "text"
+        },
+        {
+          "id": "3-1-j",
+          "label": "設問3 (1) j",
+          "symbol": "j",
+          "type": "text"
+        },
+        {
+          "id": "3-1-k",
+          "label": "設問3 (1) k",
+          "symbol": "k",
+          "type": "text"
+        },
+        {
+          "id": "3-2",
+          "label": "設問3 (2)",
+          "type": "diagram",
+          "figure": "図9"
+        },
+        {
+          "id": "3-3",
+          "label": "設問3 (3)",
+          "type": "textarea",
+          "keyNotation": true,
+          "note": "“確定輸送指示”の関係スキーマ"
+        }
+      ]
+    }
+  ]
+}

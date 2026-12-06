@@ -1,0 +1,419 @@
+{
+  "examId": "2018h30h_db_pm1",
+  "status": "reviewed",
+  "reviewNote": "解答例PDFからの下書きを、問題冊子の設問ページ（10, 11, 16, 17, 23ページ）を見て修正した。",
+  "questions": [
+    {
+      "no": 1,
+      "theme": "コピー機の販売管理システムのデータベース設計",
+      "items": [
+        {
+          "id": "1-1-a",
+          "label": "設問1 (1) a",
+          "symbol": "a",
+          "type": "text",
+          "keyNotation": true,
+          "note": "組織コードは営業所組織コード、SC組織コードを区別する"
+        },
+        {
+          "id": "1-1-b",
+          "label": "設問1 (1) b",
+          "symbol": "b",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-1-c",
+          "label": "設問1 (1) c",
+          "symbol": "c",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-1-d",
+          "label": "設問1 (1) d",
+          "symbol": "d",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-1-e",
+          "label": "設問1 (1) e",
+          "symbol": "e",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-1-f",
+          "label": "設問1 (1) f",
+          "symbol": "f",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-1-g",
+          "label": "設問1 (1) g",
+          "symbol": "g",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-1-h",
+          "label": "設問1 (1) h",
+          "symbol": "h",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-1-i",
+          "label": "設問1 (1) i",
+          "symbol": "i",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-1-j",
+          "label": "設問1 (1) j",
+          "symbol": "j",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-1-k",
+          "label": "設問1 (1) k",
+          "symbol": "k",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2",
+          "label": "設問1 (2)",
+          "type": "diagram",
+          "figure": "図1"
+        },
+        {
+          "id": "2-1",
+          "label": "設問2 (1)",
+          "type": "textarea",
+          "note": "表1の太枠内。属性名ごとに、○を付けるエンティティタイプ名を書く"
+        },
+        {
+          "id": "2-2",
+          "label": "設問2 (2)",
+          "type": "diagram",
+          "figure": "図3",
+          "note": "太枠内に入れるエンティティタイプ名は、図の中に書き込む"
+        },
+        {
+          "id": "3-1-追加する関係の関係スキーマ",
+          "label": "設問3 (1) 追加する関係の関係スキーマ",
+          "type": "textarea",
+          "keyNotation": true
+        },
+        {
+          "id": "3-1-属性を追加する関係名",
+          "label": "設問3 (1) 属性を追加する関係名",
+          "type": "text"
+        },
+        {
+          "id": "3-1-追加する属性名",
+          "label": "設問3 (1) 追加する属性名",
+          "type": "text"
+        },
+        {
+          "id": "3-2-一つ目",
+          "label": "設問3 (2) 一つ目",
+          "type": "textarea",
+          "hint": "15字以内"
+        },
+        {
+          "id": "3-2-二つ目",
+          "label": "設問3 (2) 二つ目",
+          "type": "textarea",
+          "hint": "15字以内"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "theme": "人事情報を管理するデータベース",
+      "items": [
+        {
+          "id": "1-1-a",
+          "label": "設問1 (1) a",
+          "symbol": "a",
+          "type": "text"
+        },
+        {
+          "id": "1-1-b",
+          "label": "設問1 (1) b",
+          "symbol": "b",
+          "type": "text"
+        },
+        {
+          "id": "1-1-c",
+          "label": "設問1 (1) c",
+          "symbol": "c",
+          "type": "text"
+        },
+        {
+          "id": "1-2-d",
+          "label": "設問1 (2) d",
+          "symbol": "d",
+          "type": "text"
+        },
+        {
+          "id": "1-2-e",
+          "label": "設問1 (2) e",
+          "symbol": "e",
+          "type": "text"
+        },
+        {
+          "id": "1-2-f",
+          "label": "設問1 (2) f",
+          "symbol": "f",
+          "type": "text"
+        },
+        {
+          "id": "2-1-a-結果",
+          "label": "設問2 (1) (a) 結果",
+          "type": "choice",
+          "options": [
+            "正常終了",
+            "エラー"
+          ]
+        },
+        {
+          "id": "2-1-a-理由",
+          "label": "設問2 (1) (a) 理由",
+          "type": "textarea",
+          "hint": "40字以内",
+          "note": "エラーとなる場合だけ"
+        },
+        {
+          "id": "2-1-b-結果",
+          "label": "設問2 (1) (b) 結果",
+          "type": "choice",
+          "options": [
+            "正常終了",
+            "エラー"
+          ]
+        },
+        {
+          "id": "2-1-b-理由",
+          "label": "設問2 (1) (b) 理由",
+          "type": "textarea",
+          "hint": "40字以内",
+          "note": "エラーとなる場合だけ"
+        },
+        {
+          "id": "2-2-テーブル名",
+          "label": "設問2 (2) テーブル名",
+          "type": "text",
+          "note": "新たに定義するトリガ"
+        },
+        {
+          "id": "2-2-実行タイミング",
+          "label": "設問2 (2) 実行タイミング",
+          "type": "text"
+        },
+        {
+          "id": "2-2-処理内容",
+          "label": "設問2 (2) 処理内容",
+          "type": "textarea"
+        },
+        {
+          "id": "3-1-契機",
+          "label": "設問3 (1) 契機",
+          "type": "choice",
+          "options": [
+            "①",
+            "②",
+            "③",
+            "④",
+            "⑤",
+            "⑥"
+          ]
+        },
+        {
+          "id": "3-1-不具合の内容",
+          "label": "設問3 (1) 不具合の内容",
+          "type": "textarea",
+          "hint": "40字以内"
+        },
+        {
+          "id": "3-2",
+          "label": "設問3 (2)",
+          "type": "text",
+          "note": "①、③、⑤の変更後の順序"
+        },
+        {
+          "id": "3-3-a",
+          "label": "設問3 (3) (a)",
+          "type": "textarea",
+          "hint": "55字以内"
+        },
+        {
+          "id": "3-3-b",
+          "label": "設問3 (3) (b)",
+          "type": "textarea",
+          "hint": "50字以内"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "theme": "日帰り温泉施設の会員管理システムの物理データベース設計及び実装",
+      "items": [
+        {
+          "id": "1-1-店舗",
+          "label": "設問1 (1) 店舗",
+          "type": "text",
+          "note": "UNIQUE制約を定義する列の構成。ない場合は“なし”"
+        },
+        {
+          "id": "1-1-精算",
+          "label": "設問1 (1) 精算",
+          "type": "text"
+        },
+        {
+          "id": "1-2-a",
+          "label": "設問1 (2) a",
+          "symbol": "a",
+          "type": "text"
+        },
+        {
+          "id": "1-2-b",
+          "label": "設問1 (2) b",
+          "symbol": "b",
+          "type": "text"
+        },
+        {
+          "id": "1-2-c",
+          "label": "設問1 (2) c",
+          "symbol": "c",
+          "type": "text"
+        },
+        {
+          "id": "1-2-d",
+          "label": "設問1 (2) d",
+          "symbol": "d",
+          "type": "text"
+        },
+        {
+          "id": "1-3-①-索引1",
+          "label": "設問1 (3) ① 索引1",
+          "type": "choice",
+          "options": [
+            "ユニーク索引",
+            "非ユニーク索引"
+          ]
+        },
+        {
+          "id": "1-3-②-索引2が高クラスタな理由",
+          "label": "設問1 (3) ② 索引2が高クラスタな理由",
+          "type": "textarea",
+          "hint": "35字以内"
+        },
+        {
+          "id": "1-4-ア",
+          "label": "設問1 (4) ア",
+          "symbol": "ア",
+          "type": "text"
+        },
+        {
+          "id": "1-4-イ",
+          "label": "設問1 (4) イ",
+          "symbol": "イ",
+          "type": "text"
+        },
+        {
+          "id": "1-4-ウ",
+          "label": "設問1 (4) ウ",
+          "symbol": "ウ",
+          "type": "text"
+        },
+        {
+          "id": "1-4-エ",
+          "label": "設問1 (4) エ",
+          "symbol": "エ",
+          "type": "text"
+        },
+        {
+          "id": "1-4-オ",
+          "label": "設問1 (4) オ",
+          "symbol": "オ",
+          "type": "text"
+        },
+        {
+          "id": "1-4-カ",
+          "label": "設問1 (4) カ",
+          "symbol": "カ",
+          "type": "text"
+        },
+        {
+          "id": "1-4-キ",
+          "label": "設問1 (4) キ",
+          "symbol": "キ",
+          "type": "text"
+        },
+        {
+          "id": "1-5-ク",
+          "label": "設問1 (5) ク",
+          "symbol": "ク",
+          "type": "text"
+        },
+        {
+          "id": "1-5-ケ",
+          "label": "設問1 (5) ケ",
+          "symbol": "ケ",
+          "type": "text"
+        },
+        {
+          "id": "1-5-コ",
+          "label": "設問1 (5) コ",
+          "symbol": "コ",
+          "type": "text"
+        },
+        {
+          "id": "2-1-W3-直前の作業ID",
+          "label": "設問2 (1) W3 直前の作業ID",
+          "type": "text"
+        },
+        {
+          "id": "2-1-W3-直後の作業ID",
+          "label": "設問2 (1) W3 直後の作業ID",
+          "type": "text"
+        },
+        {
+          "id": "2-1-W9-直前の作業ID",
+          "label": "設問2 (1) W9 直前の作業ID",
+          "type": "text"
+        },
+        {
+          "id": "2-1-W9-直後の作業ID",
+          "label": "設問2 (1) W9 直後の作業ID",
+          "type": "text"
+        },
+        {
+          "id": "2-2-DML",
+          "label": "設問2 (2) DML",
+          "type": "text",
+          "note": "表探索に決められるDMLを全て"
+        },
+        {
+          "id": "2-2-理由",
+          "label": "設問2 (2) 理由",
+          "type": "textarea",
+          "hint": "40字以内"
+        },
+        {
+          "id": "2-3-あ",
+          "label": "設問2 (3) あ",
+          "symbol": "あ",
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}

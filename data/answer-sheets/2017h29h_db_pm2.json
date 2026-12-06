@@ -1,0 +1,357 @@
+{
+  "examId": "2017h29h_db_pm2",
+  "status": "reviewed",
+  "reviewNote": "解答例PDFからの下書きを、問題冊子の設問ページ（18, 19, 31〜33ページ）を見て修正した。",
+  "questions": [
+    {
+      "no": 1,
+      "theme": "家具・日用雑貨小売業の店舗販売とオンライン販売の情報統合",
+      "items": [
+        {
+          "id": "1-1-①-双方向の同期が必要となる場合",
+          "label": "設問1 (1) ① 双方向の同期が必要となる場合",
+          "type": "textarea",
+          "hint": "30字以内"
+        },
+        {
+          "id": "1-1-②-処理名",
+          "label": "設問1 (1) ② 処理名",
+          "type": "text",
+          "note": "該当する処理名を表2の中から全て"
+        },
+        {
+          "id": "1-2-a",
+          "label": "設問1 (2) a",
+          "symbol": "a",
+          "type": "choice",
+          "options": [
+            "配置方法1",
+            "配置方法2",
+            "配置方法3",
+            "配置方法4",
+            "配置方法5"
+          ]
+        },
+        {
+          "id": "1-2-b",
+          "label": "設問1 (2) b",
+          "symbol": "b",
+          "type": "choice",
+          "options": [
+            "配置方法1",
+            "配置方法2",
+            "配置方法3",
+            "配置方法4",
+            "配置方法5"
+          ]
+        },
+        {
+          "id": "1-2-c",
+          "label": "設問1 (2) c",
+          "symbol": "c",
+          "type": "choice",
+          "options": [
+            "配置方法1",
+            "配置方法2",
+            "配置方法3",
+            "配置方法4",
+            "配置方法5"
+          ]
+        },
+        {
+          "id": "1-2-d",
+          "label": "設問1 (2) d",
+          "symbol": "d",
+          "type": "choice",
+          "options": [
+            "配置方法1",
+            "配置方法2",
+            "配置方法3",
+            "配置方法4",
+            "配置方法5"
+          ]
+        },
+        {
+          "id": "1-2-e",
+          "label": "設問1 (2) e",
+          "symbol": "e",
+          "type": "choice",
+          "options": [
+            "配置方法1",
+            "配置方法2",
+            "配置方法3",
+            "配置方法4",
+            "配置方法5"
+          ]
+        },
+        {
+          "id": "2-1-f-追加する列名と列値の内容",
+          "label": "設問2 (1) f 追加する列名と列値の内容",
+          "symbol": "f",
+          "type": "textarea",
+          "note": "表7の空欄。列名と列値の内容を1行に一組ずつ書く"
+        },
+        {
+          "id": "2-1-検査制約",
+          "label": "設問2 (1) 検査制約",
+          "type": "textarea",
+          "hint": "40字以内"
+        },
+        {
+          "id": "2-2-会員V1の権限の付与先",
+          "label": "設問2 (2) 会員V1の権限の付与先",
+          "type": "text"
+        },
+        {
+          "id": "2-2-会員V2の権限の付与先",
+          "label": "設問2 (2) 会員V2の権限の付与先",
+          "type": "text"
+        },
+        {
+          "id": "2-2-g",
+          "label": "設問2 (2) g",
+          "symbol": "g",
+          "type": "text"
+        },
+        {
+          "id": "2-2-h",
+          "label": "設問2 (2) h",
+          "symbol": "h",
+          "type": "text"
+        },
+        {
+          "id": "2-2-i",
+          "label": "設問2 (2) i",
+          "symbol": "i",
+          "type": "text"
+        },
+        {
+          "id": "2-2-j",
+          "label": "設問2 (2) j",
+          "symbol": "j",
+          "type": "text"
+        },
+        {
+          "id": "2-3-日締処理で行う操作",
+          "label": "設問2 (3) 日締処理で行う操作",
+          "type": "textarea",
+          "hint": "60字以内"
+        },
+        {
+          "id": "2-3-トリガ-①-実行の契機となる操作",
+          "label": "設問2 (3) トリガ ① 実行の契機となる操作",
+          "type": "text"
+        },
+        {
+          "id": "2-3-トリガ-②-実行条件",
+          "label": "設問2 (3) トリガ ② 実行条件",
+          "type": "textarea"
+        },
+        {
+          "id": "2-3-トリガ-③-実行する処理の内容",
+          "label": "設問2 (3) トリガ ③ 実行する処理の内容",
+          "type": "textarea"
+        },
+        {
+          "id": "3-1-追加するテーブル",
+          "label": "設問3 (1) 追加するテーブル",
+          "type": "textarea",
+          "keyNotation": true,
+          "note": "テーブル名とテーブル構造"
+        },
+        {
+          "id": "3-1-k",
+          "label": "設問3 (1) k",
+          "symbol": "k",
+          "type": "text"
+        },
+        {
+          "id": "3-1-l",
+          "label": "設問3 (1) l",
+          "symbol": "l",
+          "type": "text"
+        },
+        {
+          "id": "3-1-m",
+          "label": "設問3 (1) m",
+          "symbol": "m",
+          "type": "text"
+        },
+        {
+          "id": "3-2-ア",
+          "label": "設問3 (2) ア",
+          "symbol": "ア",
+          "type": "text"
+        },
+        {
+          "id": "3-2-イ",
+          "label": "設問3 (2) イ",
+          "symbol": "イ",
+          "type": "textarea"
+        },
+        {
+          "id": "3-2-ウ",
+          "label": "設問3 (2) ウ",
+          "symbol": "ウ",
+          "type": "text"
+        },
+        {
+          "id": "3-2-エ",
+          "label": "設問3 (2) エ",
+          "symbol": "エ",
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "theme": "自動車用ケミカル製品メーカの販売物流業務",
+      "items": [
+        {
+          "id": "1-1",
+          "label": "設問1 (1)",
+          "type": "diagram",
+          "figure": "図3"
+        },
+        {
+          "id": "1-2-a",
+          "label": "設問1 (2) a",
+          "symbol": "a",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2-b",
+          "label": "設問1 (2) b",
+          "symbol": "b",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2-c",
+          "label": "設問1 (2) c",
+          "symbol": "c",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2-d",
+          "label": "設問1 (2) d",
+          "symbol": "d",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2-e",
+          "label": "設問1 (2) e",
+          "symbol": "e",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2-f",
+          "label": "設問1 (2) f",
+          "symbol": "f",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2-g",
+          "label": "設問1 (2) g",
+          "symbol": "g",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2-h",
+          "label": "設問1 (2) h",
+          "symbol": "h",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2-i",
+          "label": "設問1 (2) i",
+          "symbol": "i",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2-j",
+          "label": "設問1 (2) j",
+          "symbol": "j",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "1-2-k",
+          "label": "設問1 (2) k",
+          "symbol": "k",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "2-1",
+          "label": "設問2 (1)",
+          "type": "textarea",
+          "note": "表1の太枠部分を、太枠外の例に倣って埋める"
+        },
+        {
+          "id": "2-2",
+          "label": "設問2 (2)",
+          "type": "diagram",
+          "figure": "図5"
+        },
+        {
+          "id": "3-1",
+          "label": "設問3 (1)",
+          "type": "textarea",
+          "note": "表2で“○”を付ける欄を、統合前のエンティティタイプごとに書く"
+        },
+        {
+          "id": "3-2-ア",
+          "label": "設問3 (2) ア",
+          "symbol": "ア",
+          "type": "text",
+          "keyNotation": true,
+          "note": "外部キーを構成する属性には破線の下線"
+        },
+        {
+          "id": "3-2-イ",
+          "label": "設問3 (2) イ",
+          "symbol": "イ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-2-ウ",
+          "label": "設問3 (2) ウ",
+          "symbol": "ウ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-2-エ",
+          "label": "設問3 (2) エ",
+          "symbol": "エ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-2-オ",
+          "label": "設問3 (2) オ",
+          "symbol": "オ",
+          "type": "text",
+          "keyNotation": true
+        },
+        {
+          "id": "3-2-カ",
+          "label": "設問3 (2) カ",
+          "symbol": "カ",
+          "type": "text",
+          "keyNotation": true
+        }
+      ]
+    }
+  ]
+}

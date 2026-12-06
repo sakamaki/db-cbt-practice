@@ -125,6 +125,7 @@ type Answers = Record<string /* <大問番号>:<欄のid> */, AnswerValue>;
 
 - `color`：`red`／`blue`／`yellow`。
 - `kind`：`one-to-one`／`one-to-many`／`supertype`。`one-to-many` は (x2, y2) の側が「多」、`supertype` は (x2, y2) の側がスーパータイプ。
+- `points`：折り曲げ点の配列 `[{ "x": 0.63, "y": 0.30 }, …]`（始点側から順に）。直線のときは持たない（2026-12-06 追加。以前の結果JSON・途中経過はそのまま読める）。
 
 ## 途中経過（IndexedDB、`lib/progress-store.ts`）
 
