@@ -13,6 +13,8 @@ export type FrameState = {
   sizeKey: FrameSizeKey;
   setSizeKey: (key: FrameSizeKey) => void;
   scale: number;
+  /** 枠を使わず、ウィンドウいっぱいに描いている（結果の振り返り画面） */
+  fill: boolean;
   isFullscreen: boolean;
   toggleFullscreen: () => void;
   /** Dialog や Select のポータルの描画先（枠の中に置き、枠と一緒に縮小させる） */

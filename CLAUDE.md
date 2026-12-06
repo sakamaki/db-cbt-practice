@@ -21,7 +21,7 @@
 - PDF の表示は **PDF.js**。クライアント側だけで動かす（SSR はしない）。
 - 過去問PDF・カタログ・解答欄の定義は **Route Handler**（`app/files/[...path]/route.ts`）で配信する。`/files/programs/...`、`/files/data/...` の形で取る。
 - 問題冊子PDFは**全ページが画像だけ**で文字情報がない。マーカーは**矩形方式**（ページ番号＋相対座標で保存）。OCR はしない。
-- 画面は **1366×768 の固定サイズの枠**に描画し、ウィンドウに合わせて `transform: scale()` で縮小する。枠の中では、浮かせて出す部品（Radix の Select・Popover・Tooltip）は位置がずれるので使わない。選択肢はブラウザ標準の `<select>`（`components/native-select.tsx`）にする。
+- 画面は **1366×768 の固定サイズの枠**に描画し、ウィンドウに合わせて `transform: scale()` で縮小する。枠の中では、浮かせて出す部品（Radix の Select・Popover・Tooltip）は位置がずれるので使わない。選択肢はブラウザ標準の `<select>`（`components/native-select.tsx`）にする。結果の振り返り画面（`/results/<名前>`）だけは枠を使わず、ウィンドウいっぱいに出す。
 - 演習の結果は **1回につき1つのJSON** を `results/` に保存する（Route Handler で保存・一覧・取得）。途中経過は IndexedDB。
 - 字数は**カウンタだけ**で、上限は設けない。
 - 主キー・外部キーの下線は、属性ごとのチップに切り替えボタンを付けた**専用の入力欄**で付ける。
