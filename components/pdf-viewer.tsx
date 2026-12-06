@@ -16,8 +16,8 @@ type Props = {
   /** 開始前など、内容を読めないようにぼかす */
   blurred?: boolean;
   onPageChange?: (page: number, pageCount: number) => void;
-  /** ページの上に重ねる層（マーカーなど）。pageIndex は0始まり */
-  renderOverlay?: (pageIndex: number) => React.ReactNode;
+  /** ページの上に重ねる層（マーカーなど）。page は1始まり、大きさは表示上のピクセル */
+  renderOverlay?: (page: number, size: { width: number; height: number }) => React.ReactNode;
 };
 
 export function PdfViewer({ url, zoom, blurred, onPageChange, renderOverlay }: Props) {
@@ -126,7 +126,7 @@ export function PdfViewer({ url, zoom, blurred, onPageChange, renderOverlay }: P
               renderWidth={renderWidth || pageWidth}
               root={scrollRef}
             >
-              {renderOverlay?.(i)}
+              {renderOverlay?.(i + 1, { width: pageWidth, height: heights[i] })}
             </PdfPage>
           ))}
         </div>

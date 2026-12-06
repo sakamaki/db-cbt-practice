@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "cn";
+import { Bookmark } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { KeyChips } from "@/components/key-notation";
 import { answerKey, countChars } from "@/lib/answers";
@@ -11,9 +12,27 @@ type Props = {
   answers: Answers;
   onChange: (key: string, value: AnswerValue) => void;
   disabled?: boolean;
+  /** 後で見直すの印が付いた欄のキー */
+  reviewKeys: string[];
+  onToggleReview: (key: string) => void;
+  /** 解答中の欄のキー */
+  currentKey: string | null;
+  onFocusItem: (key: string) => void;
+  /** diagram の欄に出す、描いた線の本数 */
+  lineCount: number;
 };
 
-export function AnswerPanel({ questions, answers, onChange, disabled }: Props) {
+export function AnswerPanel({
+  questions,
+  answers,
+  onChange,
+  disabled,
+  reviewKeys,
+  onToggleReview,
+  currentKey,
+  onFocusItem,
+  lineCount,
+}: Props) {
   return (
     <div className="space-y-6">
       {questions.map((q) => (
@@ -33,6 +52,11 @@ export function AnswerPanel({ questions, answers, onChange, disabled }: Props) {
                   value={answers[key] ?? { text: "" }}
                   onChange={(v) => onChange(key, v)}
                   disabled={disabled}
+                  review={reviewKeys.includes(key)}
+                  onToggleReview={() => onToggleReview(key)}
+                  current={currentKey === key}
+                  onFocus={() => onFocusItem(key)}
+                  lineCount={lineCount}
                 />
               );
             })}
@@ -49,19 +73,49 @@ function AnswerField({
   value,
   onChange,
   disabled,
+  review,
+  onToggleReview,
+  current,
+  onFocus,
+  lineCount,
 }: {
   fieldId: string;
   item: AnswerItem;
   value: AnswerValue;
   onChange: (v: AnswerValue) => void;
   disabled?: boolean;
+  review: boolean;
+  onToggleReview: () => void;
+  current: boolean;
+  onFocus: () => void;
+  lineCount: number;
 }) {
   const inputId = `answer-${fieldId}`;
   const setText = (text: string) => onChange({ ...value, text });
 
   return (
-    <div id={`item-${fieldId}`} className="scroll-mt-10">
+    <div
+      id={`item-${fieldId}`}
+      className={cn(
+        "-ml-3 scroll-mt-10 border-l-4 pl-2",
+        current ? "border-blue-600" : review ? "border-amber-400" : "border-transparent",
+      )}
+      onFocusCapture={onFocus}
+      onPointerDownCapture={onFocus}
+    >
       <div className="mb-1 flex items-baseline gap-2">
+        <button
+          type="button"
+          onClick={onToggleReview}
+          aria-pressed={review}
+          title={review ? "後で見直すの印を外す" : "後で見直す"}
+          className={cn(
+            "self-center rounded p-0.5",
+            review ? "text-amber-500" : "text-neutral-300 hover:text-neutral-500",
+          )}
+        >
+          <Bookmark className="size-3.5" fill={review ? "currentColor" : "none"} />
+        </button>
         <label htmlFor={inputId} className="text-sm font-medium">
           {item.label}
         </label>
@@ -74,7 +128,8 @@ function AnswerField({
 
       {item.type === "diagram" && (
         <p className="rounded border border-dashed bg-neutral-50 px-3 py-2 text-sm text-neutral-700">
-          問題冊子の{item.figure ?? "図"}に、欠落しているリレーションシップを描いて答えます（線ツールは後で作ります）。
+          問題冊子の{item.figure ?? "図"}に、線ツールでリレーションシップを描いて答えます。
+          <span className="ml-1 text-neutral-500">（描いた線：全体で{lineCount}本）</span>
         </p>
       )}
 

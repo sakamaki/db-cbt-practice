@@ -1,3 +1,5 @@
+import type { Annotations } from "./annotations";
+
 // カタログ（data/catalog.json）
 export type CatalogQuestion = { no: number; theme: string | null };
 
@@ -83,6 +85,12 @@ export type ExamResult = {
   elapsedSeconds: number;
   finishedBy: "user" | "timeout";
   answers: ResultAnswer[];
+  /** 問題冊子に付けたマーカーと、描いたリレーションシップの線（ステップ5で追加） */
+  annotations?: Annotations;
+  /** 後で見直すの印が付いた欄（`<大問番号>:<欄のid>`） */
+  reviewKeys?: string[];
+  /** メモ */
+  memo?: string;
 };
 
 /** 結果の一覧に出す要約 */

@@ -3,13 +3,16 @@
 import Link from "next/link";
 import { useState } from "react";
 import { cn } from "cn";
+import { Bookmark } from "lucide-react";
+import { AnnotationLayer } from "@/components/annotation-layer";
 import { AppHeader } from "@/components/app-header";
 import { KeyLinesView } from "@/components/key-notation";
 import { PdfViewer } from "@/components/pdf-viewer";
 import { Button } from "@/components/ui/button";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { ZoomSlider } from "@/components/zoom-slider";
-import { formatDuration } from "@/lib/answers";
+import { EMPTY_ANNOTATIONS } from "@/lib/annotations";
+import { answerKey, formatDuration } from "@/lib/answers";
 import { fileUrl } from "@/lib/data";
 import type { CatalogExam, ExamResult, ResultAnswer } from "@/lib/types";
 
@@ -24,6 +27,8 @@ type DocKey = (typeof DOCS)[number]["key"];
 export function ResultReview({ result, exam }: { result: ExamResult; exam: CatalogExam }) {
   const [doc, setDoc] = useState<DocKey>("answer");
   const [zoom, setZoom] = useState(100);
+  const annotations = result.annotations ?? EMPTY_ANNOTATIONS;
+  const reviewKeys = result.reviewKeys ?? [];
 
   const byQuestion = result.selectedQuestions.map((no) => ({
     no,
@@ -70,9 +75,25 @@ export function ResultReview({ result, exam }: { result: ExamResult; exam: Catal
                 ))}
               </div>
               <ZoomSlider value={zoom} onChange={setZoom} />
+              {doc === "question" && (
+                <span className="text-xs text-neutral-600">
+                  マーカー{annotations.markers.length}個・線{annotations.lines.length}本を重ねて表示
+                </span>
+              )}
             </div>
             <div className="min-h-0 flex-1">
-              <PdfViewer key={doc} url={fileUrl(exam.files[doc])} zoom={zoom} />
+              <PdfViewer
+                key={doc}
+                url={fileUrl(exam.files[doc])}
+                zoom={zoom}
+                renderOverlay={
+                  doc === "question"
+                    ? (p, size) => (
+                        <AnnotationLayer page={p} width={size.width} height={size.height} annotations={annotations} />
+                      )
+                    : undefined
+                }
+              />
             </div>
           </div>
         </ResizablePanel>
@@ -94,11 +115,22 @@ export function ResultReview({ result, exam }: { result: ExamResult; exam: Catal
                 </h2>
                 <dl className="divide-y">
                   {q.answers.map((a) => (
-                    <ReviewItem key={a.itemId} answer={a} />
+                    <ReviewItem
+                      key={a.itemId}
+                      answer={a}
+                      review={reviewKeys.includes(answerKey(a.questionNo, a.itemId))}
+                      lineCount={annotations.lines.length}
+                    />
                   ))}
                 </dl>
               </section>
             ))}
+            {result.memo && (
+              <section>
+                <h2 className="sticky top-0 z-10 border-b bg-neutral-100 px-3 py-1.5 text-sm font-bold">メモ</h2>
+                <p className="whitespace-pre-wrap break-words px-3 py-2 text-sm">{result.memo}</p>
+              </section>
+            )}
           </div>
         </ResizablePanel>
       </ResizablePanelGroup>
@@ -106,17 +138,20 @@ export function ResultReview({ result, exam }: { result: ExamResult; exam: Catal
   );
 }
 
-function ReviewItem({ answer: a }: { answer: ResultAnswer }) {
+function ReviewItem({ answer: a, review, lineCount }: { answer: ResultAnswer; review: boolean; lineCount: number }) {
   const empty = a.text.trim() === "";
   return (
-    <div className="px-3 py-2">
+    <div className={cn("border-l-4 px-3 py-2", review ? "border-amber-400 bg-amber-50/60" : "border-transparent")}>
       <dt className="flex items-baseline gap-2 text-xs text-neutral-600">
+        {review && <Bookmark className="size-3 self-center text-amber-500" fill="currentColor" aria-label="後で見直す" />}
         <span className="font-medium text-neutral-800">{a.label}</span>
         {a.type === "textarea" && <span className="tabular-nums">{a.charCount}字</span>}
       </dt>
       <dd className="mt-0.5 text-sm">
         {a.type === "diagram" ? (
-          <span className="text-neutral-500">図に描く設問（線ツールは未実装）</span>
+          <span className="text-neutral-700">
+            図に描く設問。描いた線は全体で{lineCount}本（左を「問題冊子」にすると重ねて見られます）
+          </span>
         ) : empty ? (
           <span className="rounded bg-red-50 px-1.5 text-red-700">未解答</span>
         ) : a.keys && a.keys.some((l) => l.attributes.some((x) => x.pk || x.fk)) ? (

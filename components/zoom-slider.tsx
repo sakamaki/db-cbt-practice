@@ -8,9 +8,9 @@ export const ZOOM_MAX = 200;
 export function ZoomSlider({ value, onChange }: { value: number; onChange: (v: number) => void }) {
   return (
     <div className="flex items-center gap-3 text-xs">
-      <span className="shrink-0 text-neutral-600">拡大・縮小</span>
+      <span className="shrink-0 whitespace-nowrap text-neutral-600">拡大・縮小</span>
       <Slider
-        className="w-48"
+        className="w-32"
         min={ZOOM_MIN}
         max={ZOOM_MAX}
         step={10}
@@ -18,7 +18,7 @@ export function ZoomSlider({ value, onChange }: { value: number; onChange: (v: n
         onValueChange={([v]) => onChange(v)}
         aria-label="拡大・縮小"
       />
-      <span className="w-10 tabular-nums">{value}%</span>
+      <span className="w-10 shrink-0 tabular-nums">{value}%</span>
     </div>
   );
 }

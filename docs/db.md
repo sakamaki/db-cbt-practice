@@ -107,7 +107,24 @@ type Answers = Record<string /* <大問番号>:<欄のid> */, AnswerValue>;
 - `answers` には、選んだ大問の**すべての欄**を入れる（未解答は `text` が空文字）。選ばなかった大問の解答は保存しない。
 - `charCount` は改行と空白も1字と数える（`\r\n` は1字）。
 - `keys` は `keyNotation` の欄だけ。
-- 後で、描いたリレーションシップ（ステップ5）と後で見直すの印（ステップ5）を足す予定。足すときは `version` を上げるか、省略可能な項目として足す。
+- ステップ5で、次の3つを省略可能な項目として足した（`version` は1のまま。ステップ4で保存した結果にはない）。
+  - `annotations`：`{ markers, lines }`。マーカーと線（下の「マーカーと線」）。
+  - `reviewKeys`：後で見直すの印が付いた欄のキー（`<大問番号>:<欄のid>`）。選んだ大問の欄だけ。
+  - `memo`：メモの文字列。
+
+## マーカーと線（`lib/annotations.ts`）
+
+座標はページの幅・高さに対する相対値（0〜1）。ページ番号は1始まり。拡大率や画面の幅が変わっても、同じ位置に出る。
+
+```json
+{
+  "markers": [{ "id": "…", "page": 1, "x": 0.228, "y": 0.094, "w": 0.542, "h": 0.086, "color": "red" }],
+  "lines": [{ "id": "…", "page": 12, "x1": 0.27, "y1": 0.42, "x2": 0.63, "y2": 0.42, "kind": "one-to-many" }]
+}
+```
+
+- `color`：`red`／`blue`／`yellow`。
+- `kind`：`one-to-one`／`one-to-many`／`supertype`。`one-to-many` は (x2, y2) の側が「多」、`supertype` は (x2, y2) の側がスーパータイプ。
 
 ## 画面の設定（localStorage）
 
