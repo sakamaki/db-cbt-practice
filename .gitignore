@@ -15,3 +15,11 @@ data/answer-sheets/*.draft.json
 
 # Python のキャッシュ
 __pycache__/
+
+# Node.js / Next.js
+/node_modules
+/.next/
+/out/
+*.tsbuildinfo
+next-env.d.ts
+.env*

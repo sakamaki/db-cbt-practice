@@ -9,7 +9,8 @@
 | `docs/concept.md` | 構想。目的、作るもの・作らないもの、技術構成、未決定のこと |
 | `docs/usecase.md` | ユースケース（UC-00〜UC-13。UC-09 は欠番、UC-11 は UC-13 に統合） |
 | `docs/plan.md` | 実装計画とチェックリスト。**作業はここから始める** |
-| `docs/spike.md` | 技術検証の結果（PDF.js で過去問PDFを表示できることを確認済み） |
+| `docs/spike.md` | 技術検証の結果（PDF.js で過去問PDFを表示できること、Route Handler で配信できることを確認済み） |
+| `docs/api.md`、`docs/db.md` | Route Handler の一覧と、結果JSON・解答欄の定義などのデータの形 |
 
 `docs/ui-reference/` には本番チュートリアルのスクリーンショットがある（Git管理外、手元にだけある）。画面を作るときの参考にする。
 
@@ -18,8 +19,9 @@
 - **Next.js だけで作る**（App Router、TypeScript）。別のバックエンドやデータベースは作らない。
 - UI は **Tailwind CSS ＋ shadcn/ui**（必要な部品だけ）。MUI などは使わない。見た目は素朴な業務アプリ風にする。
 - PDF の表示は **PDF.js**。クライアント側だけで動かす（SSR はしない）。
+- 過去問PDF・カタログ・解答欄の定義は **Route Handler**（`app/files/[...path]/route.ts`）で配信する。`/files/programs/...`、`/files/data/...` の形で取る。
 - 問題冊子PDFは**全ページが画像だけ**で文字情報がない。マーカーは**矩形方式**（ページ番号＋相対座標で保存）。OCR はしない。
-- 画面は **1366×768 の固定サイズの枠**に描画し、ウィンドウに合わせて `transform: scale()` で縮小する。
+- 画面は **1366×768 の固定サイズの枠**に描画し、ウィンドウに合わせて `transform: scale()` で縮小する。枠の中では、浮かせて出す部品（Radix の Select・Popover・Tooltip）は位置がずれるので使わない。選択肢はブラウザ標準の `<select>`（`components/native-select.tsx`）にする。
 - 演習の結果は **1回につき1つのJSON** を `results/` に保存する（Route Handler で保存・一覧・取得）。途中経過は IndexedDB。
 - 字数は**カウンタだけ**で、上限は設けない。
 - 主キー・外部キーの下線は、属性ごとのチップに切り替えボタンを付けた**専用の入力欄**で付ける。
@@ -28,7 +30,6 @@
 
 ## 未確定のこと
 
-- **PDFの配信方法**：Route Handler（例：`app/files/[...path]/route.ts` で `programs/` 配下だけを返す）を第一候補にしている。`concept.md` にはシンボリックリンク方式（`public/` → `programs/`）の記述が残っている。plan.md のステップ1で動作を確かめてから決め、concept.md を直す。
 - 本番CBTでのリレーションシップの描き方、主キー・外部キーの下線の入力方法（後期試験の操作説明が出たら確認する）。
 
 ## ディレクトリ
@@ -38,6 +39,7 @@
 | `data/catalog.json` | 問題選択画面の試験一覧（20試験） | 管理する |
 | `data/answer-sheets/<試験ID>.json` | 解答欄の定義（確定版）。今は `2025r07a_db_pm1` だけ | 管理する |
 | `data/answer-sheets/*.draft.json` | 解答欄の定義の下書き | 除外 |
+| `app/`、`components/`、`lib/` | Next.js のアプリ（`components/ui/` は shadcn/ui）。API は `docs/api.md`、データの形は `docs/db.md` | 管理する |
 | `scripts/build_catalog.py` | `programs/` から `data/catalog.json` を作る | 管理する |
 | `scripts/build_answer_sheet.py` | 解答例PDFから解答欄の定義の下書きを作る | 管理する |
 | `spike/` | 技術検証のスクリプトと結果 | 管理する |
@@ -48,6 +50,13 @@
 ## コマンド
 
 ```sh
+# 開発サーバー（http://localhost:3000）
+npm run dev
+
+# npm パッケージを追加するとき。safe-chain が公開から日の浅い版を止めるので、日付で版を絞る
+npm_config_before=2026-11-20 npm install <パッケージ>
+npm_config_before=2026-11-20 npx shadcn@latest add <部品>
+
 # カタログを作り直す（過去問PDFを追加したとき）
 python3 scripts/build_catalog.py
 
@@ -64,4 +73,3 @@ Python スクリプトは `pdftotext`（poppler）を使う。
 - `programs/`、`results/`、`docs/ui-reference/`、`*.draft.json` はコミットしない（`.gitignore` 済み）。
 - 過去問PDFはIPAのもの。IPAは使用に許諾・使用料は不要としているが、外部に公開・再配布はしない。CBTSのチュートリアルのコードやデザインはコピーしない。
 - 方針を変えたら、`docs/concept.md`、`docs/usecase.md`、`docs/plan.md` も合わせて直す。決めたことには日付を付ける。
-- まだ一度もコミットしていない（すべて未追跡の状態）。

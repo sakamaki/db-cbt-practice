@@ -1,0 +1,117 @@
+# データの形
+
+2026-12-06 作成。データベースは使わず、JSONファイルとブラウザの localStorage に置く。型の定義は `lib/types.ts`。
+
+## 置き場所の一覧
+
+| データ | 置き場所 | 作り方 |
+| --- | --- | --- |
+| カタログ | `data/catalog.json` | `scripts/build_catalog.py` |
+| 解答欄の定義 | `data/answer-sheets/<試験ID>.json` | `scripts/build_answer_sheet.py` の下書きを手で直す（UC-01） |
+| 演習の結果 | `results/<試験ID>_<YYYYMMDD-HHmm>.json` | 演習の終了時にアプリが書き出す（Git管理外） |
+| 画面の設定 | ブラウザの localStorage | アプリ |
+| 途中経過 | ブラウザの IndexedDB | ステップ6で作る（未実装） |
+
+## カタログ（`data/catalog.json`）
+
+`{ version, description, exams: CatalogExam[] }`。`CatalogExam` の項目は concept.md の「技術構成」を参照（`id`、`year`、`era_label`、`subject`、`legacy_name`、`minutes`、`answer_count`、`files`、`questions`、`question_count`）。
+
+## 解答欄の定義（`data/answer-sheets/<試験ID>.json`）
+
+```json
+{
+  "examId": "2025r07a_db_pm1",
+  "status": "reviewed",
+  "reviewNote": "…",
+  "questions": [
+    {
+      "no": 1,
+      "theme": "大学の講義受講管理システム",
+      "items": [
+        { "id": "1-1-a", "label": "設問1 (1) a", "symbol": "a", "type": "text" },
+        { "id": "1-3-ア", "label": "設問1 (3) ア", "symbol": "ア", "type": "text", "keyNotation": true }
+      ]
+    }
+  ]
+}
+```
+
+欄（`items`）の項目：
+
+| 項目 | 内容 |
+| --- | --- |
+| `id` | 欄のID。**大問の中でだけ一意**（問1と問2に同じ `1-1` がある）。アプリでは `<大問番号>:<id>` を欄のキーにする |
+| `label` | 表示名（例：設問1 (3) ア） |
+| `symbol` | 空欄記号（あれば） |
+| `type` | `text`（1行）／`textarea`（複数行、字数カウンタ付き）／`choice`（`options` から1つ選ぶ）／`diagram`（図に描く。今は案内だけ） |
+| `options` | `choice` の選択肢 |
+| `hint` | 字数の目安（例：70字以内）。超えても入力は止めない |
+| `figure` | `diagram` で描く図（例：図1） |
+| `keyNotation` | `true` なら主キー・外部キーの下線を付ける入力欄にする |
+| `note` | 補足（例：第3正規形でない場合だけ答える） |
+
+## 演習中の解答（画面の中だけ）
+
+```ts
+type AnswerValue = { text: string; keys?: Record<string, { pk: boolean; fk: boolean }> };
+type Answers = Record<string /* <大問番号>:<欄のid> */, AnswerValue>;
+```
+
+- `choice` は選んだ選択肢の文字列を `text` に入れる（未選択は空文字）。
+- `keyNotation` の欄は、`text` を行ごとに分け、「関係名（属性，属性）」の形なら括弧の前を関係名、中を属性とする。括弧がなければ行全体を「，」「,」「、」で区切って属性とする（`lib/answers.ts` の `parseKeyLines`）。
+- 下線の印 `keys` のキーは `<行番号>:<属性名>`。属性を書き換えると、その属性の印は外れる。
+
+## 結果JSON（`results/*.json`）
+
+```json
+{
+  "version": 1,
+  "examId": "2025r07a_db_pm1",
+  "year": 2025,
+  "eraLabel": "令和7年度",
+  "subject": "B-1",
+  "legacyName": "午後Ⅰ",
+  "selectedQuestions": [1, 2],
+  "requiredCount": 2,
+  "startedAt": "2026-12-06T10:09:55.369Z",
+  "finishedAt": "2026-12-06T10:10:59.338Z",
+  "timeLimitSeconds": 5400,
+  "elapsedSeconds": 64,
+  "finishedBy": "user",
+  "answers": [
+    {
+      "questionNo": 2,
+      "itemId": "1-2-b-根拠",
+      "label": "設問1 (2) (b) 根拠",
+      "type": "textarea",
+      "text": "受注番号→顧客コード という部分関数従属がある\nため。",
+      "charCount": 27
+    },
+    {
+      "questionNo": 2,
+      "itemId": "1-2-b-関係スキーマ",
+      "label": "設問1 (2) (b) 第3正規形に分解した関係スキーマ",
+      "type": "textarea",
+      "text": "受注（受注番号，顧客コード）\n受注明細（受注番号，明細番号，数量）",
+      "charCount": 33,
+      "keys": [
+        { "relation": "受注", "attributes": [{ "name": "受注番号", "pk": true, "fk": false }, { "name": "顧客コード", "pk": false, "fk": false }] }
+      ]
+    }
+  ]
+}
+```
+
+- 時刻は ISO 8601（UTC）。
+- `finishedBy`：`user`（「終了」→「OK」）か `timeout`（時間切れの自動終了）。
+- `answers` には、選んだ大問の**すべての欄**を入れる（未解答は `text` が空文字）。選ばなかった大問の解答は保存しない。
+- `charCount` は改行と空白も1字と数える（`\r\n` は1字）。
+- `keys` は `keyNotation` の欄だけ。
+- 後で、描いたリレーションシップ（ステップ5）と後で見直すの印（ステップ5）を足す予定。足すときは `version` を上げるか、省略可能な項目として足す。
+
+## 画面の設定（localStorage）
+
+| キー | 内容 |
+| --- | --- |
+| `frameSize` | 枠の解像度（`1366x768` か `1920x1080`） |
+| `examLayout` | 演習画面の左右の幅（`react-resizable-panels` のレイアウト。例：`{"question":62,"answer":38}`） |

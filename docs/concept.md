@@ -71,15 +71,17 @@
 
 - Next.js（App Router、TypeScript）で作る（2026-12-06 決定）。別のバックエンドやデータベースは用意せず、Next.js だけで完結させる。
   - 自分のPCで `next dev`（または `next build` ＋ `next start`）で動かす。デプロイはしない。
-  - 画面は3つ：問題選択（UC-00）、演習（UC-02〜UC-10）、結果一覧（UC-13）。
+  - 画面は3つ：問題選択（UC-00、`/`）、演習（UC-02〜UC-10、`/exam/<試験ID>`）、結果一覧（UC-13、`/results` と `/results/<ファイル名>`）。
   - PDFの表示、マーカーと線の重ね描き、タイマーなど、画面の処理はすべてクライアントコンポーネントで行う。SSRは使わない。
 - UIは Tailwind CSS と shadcn/ui で作る（2026-12-06 決定）。デザインシステムや MUI などの本格的なUIライブラリは使わない。
   - 見た目は素朴にして、本番の業務アプリ風の画面に寄せる。
-  - shadcn/ui からは、必要な部品だけを取り込む：Dialog、Slider、Checkbox、Select、Button、Textarea、Resizable（左右の分割。中身は `react-resizable-panels`）。
+  - shadcn/ui からは、必要な部品だけを取り込む：Dialog、Slider、Checkbox、Button、Textarea、Resizable（左右の分割。中身は `react-resizable-panels`）。
+  - Select は使わず、ブラウザ標準の `<select>` にする（2026-12-06 決定）。Radix の Select、Popover、Tooltip のような、画面上の座標で位置を決めて浮かせる部品は、`transform: scale()` で縮小した枠の中では位置がずれるため。Dialog は枠の中央に出すだけなので、そのまま使える。
+  - Dialog のポータルは `body` ではなく枠の中に描く（`lib/frame.ts` の `useFramePortalContainer`）。こうしないと、ダイアログが枠と一緒に縮小されない。
   - PDFの表示、マーカーと線の重ね描きの層、画面サイズを固定する枠は自作する。
 - PDFの表示には PDF.js を使う（`react-pdf` を使うかは実装時に決める）。サーバー側で読み込まれないよう、dynamic import（`ssr: false`）で読み込む。
 - ファイルの読み書き
-  - 過去問PDFとカタログは静的ファイルとして配信する。`public/` の下に `programs/` へのシンボリックリンクを置き、カタログ（`data/catalog.json`）も同じように配信する。
+  - 過去問PDF、カタログ、解答欄の定義は、Route Handler（`app/files/[...path]/route.ts`）で配信する（2026-12-06 決定。[spike.md](spike.md) の2）。`programs/` と `data/` の下の PDF・JSON だけを返し、それ以外のパスと下書き（`*.draft.json`）は404にする。URLの例：`/files/programs/2025/2025r07a_db_pm1_qs.pdf`、`/files/data/catalog.json`
   - 演習の結果JSONは、Route Handler（例：`app/api/results/route.ts`）で `results/` に保存する。同じ Route Handler で、保存済みの結果の一覧と中身も返す。
   - 演習中の途中経過（解答、マーカー、線、メモ、残り時間）は、ブラウザの IndexedDB に保存する。中断から再開（UC-12）に使う。
 - カタログの生成は、今のPythonスクリプト（`scripts/build_catalog.py`）のまま使う。過去問PDFを追加したときに手で実行する。
