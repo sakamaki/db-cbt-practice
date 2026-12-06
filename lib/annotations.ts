@@ -48,6 +48,15 @@ export type RelationLine = {
 };
 
 /** 始点・折り曲げ点・終点を順に並べたもの */
+/** 図の範囲（ページと相対座標の矩形）に、点が一つでも入っている線 */
+export function linesInArea(
+  lines: RelationLine[],
+  area: { page: number; x: number; y: number; w: number; h: number },
+): RelationLine[] {
+  const inside = (p: Point) => p.x >= area.x && p.x <= area.x + area.w && p.y >= area.y && p.y <= area.y + area.h;
+  return lines.filter((l) => l.page === area.page && linePoints(l).some(inside));
+}
+
 export function linePoints(l: RelationLine): Point[] {
   return [{ x: l.x1, y: l.y1 }, ...(l.points ?? []), { x: l.x2, y: l.y2 }];
 }

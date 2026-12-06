@@ -96,7 +96,7 @@
 - 過去問PDFは `programs/` に置き、リポジトリには含めない（`.gitignore` で除外）。2016〜2025年度の午後Ⅰ・午後Ⅱの問題冊子・解答例・採点講評を、年度ごとのフォルダに置いている。
 - 解答欄の定義は、試験ごとに `data/answer-sheets/<試験ID>.json` に置く（2026-12-06 決定）。
   - `scripts/build_answer_sheet.py` で解答例PDFから下書き（`*.draft.json`、Git管理外）を作り、問題冊子の設問ページを見て直して確定版にする。
-  - 欄の項目：`id`、`label`（例：設問1 (3) ア）、`symbol`（空欄記号）、`type`（text／textarea／choice／diagram）、`options`（選択肢）、`hint`（字数の目安）、`figure`（図の番号）、`keyNotation`（主キー・外部キーの下線が必要か）、`note`。
+  - 欄の項目：`id`、`label`（例：設問1 (3) ア）、`symbol`（空欄記号）、`type`（text／textarea／choice／diagram）、`options`（選択肢）、`hint`（字数の目安）、`figure`（図の番号）、`figureArea`（解答欄に切り出す図の範囲）、`keyNotation`（主キー・外部キーの下線が必要か）、`note`。
   - 主キー・外部キーの下線は、専用の入力欄で付ける（2026-12-06 決定）。属性ごとのチップに、主キー・外部キーを切り替えるボタンを付ける。
 - 問題選択画面のデータは `data/catalog.json` に置く（2026-12-06 作成）。`scripts/build_catalog.py` で `programs/` から生成する。
   - 1件が1つの試験（年度×科目）。項目は `id`、`year`、`era_label`、`subject`（B-1／B-2）、`legacy_name`（午後Ⅰ／午後Ⅱ）、`minutes`、`answer_count`、`files`（question／answer／comment のパス）、`questions`（大問の `no` と `theme`）、`question_count`。

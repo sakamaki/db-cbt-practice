@@ -7,14 +7,15 @@ import { Bookmark } from "lucide-react";
 import { AnnotationLayer } from "@/components/annotation-layer";
 import { AppHeader } from "@/components/app-header";
 import { KeyLinesView } from "@/components/key-notation";
+import { PdfFigure } from "@/components/pdf-figure";
 import { PdfViewer } from "@/components/pdf-viewer";
 import { Button } from "@/components/ui/button";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { ZoomSlider } from "@/components/zoom-slider";
-import { EMPTY_ANNOTATIONS } from "@/lib/annotations";
+import { type Annotations, EMPTY_ANNOTATIONS, linesInArea } from "@/lib/annotations";
 import { answerKey, formatDuration } from "@/lib/answers";
 import { fileUrl } from "@/lib/data";
-import type { CatalogExam, ExamResult, ResultAnswer } from "@/lib/types";
+import type { AnswerSheet, CatalogExam, ExamResult, FigureArea, ResultAnswer } from "@/lib/types";
 
 const DOCS = [
   { key: "answer", label: "解答例" },
@@ -32,7 +33,15 @@ const SIDES = [
 
 type SideKey = (typeof SIDES)[number]["key"];
 
-export function ResultReview({ result, exam }: { result: ExamResult; exam: CatalogExam }) {
+export function ResultReview({
+  result,
+  exam,
+  sheet,
+}: {
+  result: ExamResult;
+  exam: CatalogExam;
+  sheet: AnswerSheet | null;
+}) {
   const [doc, setDoc] = useState<DocKey>("answer");
   const [zoom, setZoom] = useState(100);
   const [side, setSide] = useState<SideKey>("answers");
@@ -193,7 +202,12 @@ export function ResultReview({ result, exam }: { result: ExamResult; exam: Catal
                           key={a.itemId}
                           answer={a}
                           review={reviewKeys.includes(answerKey(a.questionNo, a.itemId))}
-                          lineCount={annotations.lines.length}
+                          annotations={annotations}
+                      questionUrl={fileUrl(exam.files.question)}
+                      figureArea={
+                        sheet?.questions.find((sq) => sq.no === a.questionNo)?.items.find((i) => i.id === a.itemId)
+                          ?.figureArea
+                      }
                           onShowDrawing={() => openSide("drawing")}
                         />
                       ))}
@@ -218,12 +232,16 @@ export function ResultReview({ result, exam }: { result: ExamResult; exam: Catal
 function ReviewItem({
   answer: a,
   review,
-  lineCount,
+  annotations,
+  questionUrl,
+  figureArea,
   onShowDrawing,
 }: {
   answer: ResultAnswer;
   review: boolean;
-  lineCount: number;
+  annotations: Annotations;
+  questionUrl: string;
+  figureArea?: FigureArea;
   onShowDrawing: () => void;
 }) {
   const empty = a.text.trim() === "";
@@ -235,9 +253,26 @@ function ReviewItem({
         {a.type === "textarea" && <span className="tabular-nums">{a.charCount}字</span>}
       </dt>
       <dd className="mt-0.5 text-sm">
-        {a.type === "diagram" ? (
+        {a.type === "diagram" && figureArea ? (
+          <div>
+            <p className="mb-1 text-xs text-neutral-700">
+              この図の線：{linesInArea(annotations.lines, figureArea).length}本{" "}
+              <button type="button" onClick={onShowDrawing} className="text-blue-700 underline">
+                問題冊子で見る
+              </button>
+            </p>
+            <PdfFigure
+              url={questionUrl}
+              area={figureArea}
+              zoom={100}
+              renderOverlay={(p, size) => (
+                <AnnotationLayer page={p} width={size.width} height={size.height} annotations={annotations} />
+              )}
+            />
+          </div>
+        ) : a.type === "diagram" ? (
           <span className="text-neutral-700">
-            図に描く設問。描いた線は全体で{lineCount}本。{" "}
+            図に描く設問。描いた線は全体で{annotations.lines.length}本。{" "}
             <button type="button" onClick={onShowDrawing} className="text-blue-700 underline">
               描いた図を見る
             </button>

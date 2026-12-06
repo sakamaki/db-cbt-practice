@@ -22,6 +22,9 @@ export type Catalog = { version: number; exams: CatalogExam[] };
 // 解答欄の定義（data/answer-sheets/<試験ID>.json）
 export type AnswerItemType = "text" | "textarea" | "choice" | "diagram";
 
+/** 問題冊子の中の図の範囲。page は1始まり、x・y・w・h はページに対する相対値（0〜1） */
+export type FigureArea = { page: number; x: number; y: number; w: number; h: number };
+
 export type AnswerItem = {
   id: string;
   label: string;
@@ -30,6 +33,8 @@ export type AnswerItem = {
   options?: string[];
   hint?: string;
   figure?: string;
+  /** diagram の欄に切り出して出す、図の範囲 */
+  figureArea?: FigureArea;
   keyNotation?: boolean;
   note?: string;
 };

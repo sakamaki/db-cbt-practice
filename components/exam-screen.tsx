@@ -8,6 +8,7 @@ import { AnnotationToolbar } from "@/components/annotation-toolbar";
 import { AnswerPanel } from "@/components/answer-panel";
 import { AnswerStatusDialog, type ItemStatus } from "@/components/answer-status-dialog";
 import { AppHeader } from "@/components/app-header";
+import { FigureAnswer } from "@/components/figure-answer";
 import { FinishDialog } from "@/components/finish-dialog";
 import type { WindowRect } from "@/components/floating-window";
 import { MemoWindow } from "@/components/memo-window";
@@ -17,11 +18,19 @@ import { QuestionWindow } from "@/components/question-window";
 import { Button } from "@/components/ui/button";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
 import { ZoomSlider } from "@/components/zoom-slider";
-import { EMPTY_ANNOTATIONS, type Annotations, type LineKind, type Tool, reverseLine, toElbow } from "@/lib/annotations";
+import {
+  EMPTY_ANNOTATIONS,
+  type Annotations,
+  type LineKind,
+  type Tool,
+  linesInArea,
+  reverseLine,
+  toElbow,
+} from "@/lib/annotations";
 import { answerKey, buildResultAnswers, formatDuration, isAnswered } from "@/lib/answers";
 import { fileUrl, saveResult } from "@/lib/data";
 import { type ExamProgress, deleteProgress, loadProgress, saveProgress } from "@/lib/progress-store";
-import type { AnswerSheet, AnswerValue, Answers, CatalogExam, ExamResult } from "@/lib/types";
+import type { AnswerItem, AnswerSheet, AnswerValue, Answers, CatalogExam, ExamResult } from "@/lib/types";
 
 const LAYOUT_KEY = "examLayout";
 
@@ -53,6 +62,8 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
   const [tool, setTool] = useState<Tool>({ mode: "normal" });
   const [annotations, setAnnotations] = useState<Annotations>(EMPTY_ANNOTATIONS);
   const [selectedLineId, setSelectedLineId] = useState<string | null>(null);
+  /** 線を選んだ場所。"booklet"（問題冊子）か、解答欄の図のキー。編集バーをそこに出す */
+  const [selectedIn, setSelectedIn] = useState<string>("booklet");
   const [reviewKeys, setReviewKeys] = useState<string[]>([]);
   const [currentKey, setCurrentKey] = useState<string | null>(null);
   const [statusOpen, setStatusOpen] = useState(false);
@@ -292,18 +303,63 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
     return () => window.removeEventListener("keydown", onKey);
   }, [running, selectedLineId, deleteLine]);
 
-  const renderOverlay = (p: number, size: { width: number; height: number }) => (
-    <AnnotationLayer
-      page={p}
-      width={size.width}
-      height={size.height}
-      annotations={annotations}
-      onChange={running ? setAnnotations : undefined}
-      tool={running ? tool : { mode: "normal" }}
-      selectedLineId={selectedLineId}
-      onSelectLine={setSelectedLineId}
+  // 重ね描きの層。origin は線を選んだ場所（編集バーを出す場所）
+  const overlayFor = (origin: string) =>
+    function Overlay(p: number, size: { width: number; height: number }) {
+      return (
+        <AnnotationLayer
+          page={p}
+          width={size.width}
+          height={size.height}
+          annotations={annotations}
+          onChange={running ? setAnnotations : undefined}
+          tool={running ? tool : { mode: "normal" }}
+          selectedLineId={selectedLineId}
+          onSelectLine={(id) => {
+            setSelectedLineId(id);
+            setSelectedIn(origin);
+          }}
+        />
+      );
+    };
+  const renderOverlay = overlayFor("booklet");
+
+  const lineEditBar = selectedLine && running && (
+    <LineEditBar
+      line={selectedLine}
+      onChangeKind={(kind: LineKind) => updateLine(selectedLine.id, (l) => ({ ...l, kind }))}
+      onReverse={() => updateLine(selectedLine.id, reverseLine)}
+      onElbow={() => updateLine(selectedLine.id, toElbow)}
+      onStraighten={() => updateLine(selectedLine.id, (l) => ({ ...l, points: undefined }))}
+      onDelete={() => deleteLine(selectedLine.id)}
+      onClose={() => setSelectedLineId(null)}
     />
   );
+
+  const onToolChange = (t: Tool) => {
+    setTool(t);
+    if (t.mode !== "line" && t.mode !== "normal") setSelectedLineId(null);
+  };
+
+  // 図の範囲が分かる欄は、その図の中の線だけを数える
+  const lineCountOf = useCallback(
+    (item: AnswerItem) =>
+      item.figureArea ? linesInArea(annotations.lines, item.figureArea).length : annotations.lines.length,
+    [annotations.lines],
+  );
+
+  const renderFigure = (item: AnswerItem, key: string) =>
+    item.figureArea && (
+      <FigureAnswer
+        url={fileUrl(exam.files.question)}
+        area={item.figureArea}
+        tool={running ? tool : { mode: "normal" }}
+        onToolChange={onToolChange}
+        renderOverlay={overlayFor(key)}
+        editBar={selectedIn === key ? lineEditBar : null}
+        disabled={!running}
+      />
+    );
 
   // 解答状況と移動
   const statusOf = useCallback(
@@ -311,12 +367,12 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
       const entry = itemList.find((i) => i.key === key);
       const answered = entry
         ? entry.item.type === "diagram"
-          ? annotations.lines.length > 0
+          ? lineCountOf(entry.item) > 0
           : isAnswered(entry.item, answers[key])
         : false;
       return { answered, review: reviewKeys.includes(key), current: key === currentKey };
     },
-    [itemList, annotations.lines.length, answers, reviewKeys, currentKey],
+    [itemList, lineCountOf, answers, reviewKeys, currentKey],
   );
 
   const jumpTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -395,10 +451,7 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
               <ZoomSlider value={zoom} onChange={setZoom} />
               <AnnotationToolbar
                 tool={tool}
-                onToolChange={(t) => {
-                  setTool(t);
-                  if (t.mode !== "line" && t.mode !== "normal") setSelectedLineId(null);
-                }}
+                onToolChange={onToolChange}
                 onClearMarkers={clearMarkers}
                 disabled={!running}
               />
@@ -414,18 +467,8 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
                 onPageChange={(p, count) => setPage({ page: p, count })}
                 renderOverlay={renderOverlay}
               />
-              {selectedLine && running && (
-                <div className="absolute left-1/2 top-2 z-20 -translate-x-1/2">
-                  <LineEditBar
-                    line={selectedLine}
-                    onChangeKind={(kind: LineKind) => updateLine(selectedLine.id, (l) => ({ ...l, kind }))}
-                    onReverse={() => updateLine(selectedLine.id, reverseLine)}
-                    onElbow={() => updateLine(selectedLine.id, toElbow)}
-                    onStraighten={() => updateLine(selectedLine.id, (l) => ({ ...l, points: undefined }))}
-                    onDelete={() => deleteLine(selectedLine.id)}
-                    onClose={() => setSelectedLineId(null)}
-                  />
-                </div>
+              {lineEditBar && selectedIn === "booklet" && (
+                <div className="absolute left-1/2 top-2 z-20 w-max -translate-x-1/2">{lineEditBar}</div>
               )}
             </div>
           </div>
@@ -455,7 +498,8 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
                 onToggleReview={toggleReview}
                 currentKey={currentKey}
                 onFocusItem={setCurrentKey}
-                lineCount={annotations.lines.length}
+                lineCountOf={lineCountOf}
+                renderFigure={renderFigure}
               />
             )}
           </div>

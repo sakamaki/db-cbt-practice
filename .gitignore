@@ -8,7 +8,7 @@ docs/ui-reference/
 programs/
 
 # 演習の結果JSON（リポジトリには含めない）
-results/
+/results/
 
 # 解答欄の定義の下書き（確定版の *.json だけを管理する）
 data/answer-sheets/*.draft.json

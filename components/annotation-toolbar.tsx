@@ -7,19 +7,22 @@ import { LINE_KINDS, type LineKind, MARKER_COLORS, type MarkerColor, type Tool }
 type Props = {
   tool: Tool;
   onToolChange: (tool: Tool) => void;
-  onClearMarkers: () => void;
+  /** 省略すると「クリア」を出さない */
+  onClearMarkers?: () => void;
   disabled?: boolean;
+  /** 解答欄の図に出すとき。マーカーを出さず、通常・消しゴム・線だけにする */
+  linesOnly?: boolean;
 };
 
 /** 通常・マーカー（3色）・消しゴム・線（3種類）・クリア */
-export function AnnotationToolbar({ tool, onToolChange, onClearMarkers, disabled }: Props) {
+export function AnnotationToolbar({ tool, onToolChange, onClearMarkers, disabled, linesOnly }: Props) {
   return (
     <div className={cn("flex items-center gap-1", disabled && "pointer-events-none opacity-40")}>
       <ToolButton active={tool.mode === "normal"} onClick={() => onToolChange({ mode: "normal" })} title="通常（スクロール・線の選択）">
         <MousePointer2 className="size-3.5" />
       </ToolButton>
       <Divider />
-      {(Object.keys(MARKER_COLORS) as MarkerColor[]).map((c) => (
+      {!linesOnly && (Object.keys(MARKER_COLORS) as MarkerColor[]).map((c) => (
         <ToolButton
           key={c}
           active={tool.mode === "marker" && tool.color === c}
@@ -32,6 +35,7 @@ export function AnnotationToolbar({ tool, onToolChange, onClearMarkers, disabled
       <ToolButton active={tool.mode === "eraser"} onClick={() => onToolChange({ mode: "eraser" })} title="消しゴム（マーカーや線をクリックで消す）">
         <Eraser className="size-3.5" />
       </ToolButton>
+      {onClearMarkers && !linesOnly && (
       <button
         type="button"
         onClick={onClearMarkers}
@@ -40,6 +44,7 @@ export function AnnotationToolbar({ tool, onToolChange, onClearMarkers, disabled
       >
         クリア
       </button>
+      )}
       <Divider />
       {(Object.keys(LINE_KINDS) as LineKind[]).map((k) => (
         <ToolButton

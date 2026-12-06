@@ -412,7 +412,7 @@ export function LineEditBar({
   onClose: () => void;
 }) {
   return (
-    <div className="flex items-center gap-1 whitespace-nowrap rounded border border-red-300 bg-white px-2 py-1 text-xs shadow">
+    <div className="flex flex-wrap items-center gap-1 whitespace-nowrap rounded border border-red-300 bg-white px-2 py-1 text-xs shadow">
       <span className="mr-1 text-neutral-600">選んだ線：</span>
       {(Object.keys(LINE_KINDS) as LineKind[]).map((k) => (
         <button

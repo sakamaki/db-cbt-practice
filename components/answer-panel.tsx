@@ -6,6 +6,7 @@ import { SearchableTextarea } from "@/components/searchable-textarea";
 import { KeyChips } from "@/components/key-notation";
 import { answerKey, countChars } from "@/lib/answers";
 import type { AnswerItem, AnswerSheetQuestion, AnswerValue, Answers } from "@/lib/types";
+import type { ReactNode } from "react";
 
 type Props = {
   questions: AnswerSheetQuestion[];
@@ -18,8 +19,10 @@ type Props = {
   /** 解答中の欄のキー */
   currentKey: string | null;
   onFocusItem: (key: string) => void;
-  /** diagram の欄に出す、描いた線の本数 */
-  lineCount: number;
+  /** diagram の欄に出す、描いた線の本数（図の範囲が分かる欄はその図の中の線だけ） */
+  lineCountOf: (item: AnswerItem) => number;
+  /** diagram の欄に、問題冊子から切り出した図を出す（figureArea がある欄だけ） */
+  renderFigure?: (item: AnswerItem, key: string) => ReactNode;
 };
 
 export function AnswerPanel({
@@ -31,7 +34,8 @@ export function AnswerPanel({
   onToggleReview,
   currentKey,
   onFocusItem,
-  lineCount,
+  lineCountOf,
+  renderFigure,
 }: Props) {
   return (
     <div className="space-y-6">
@@ -56,7 +60,8 @@ export function AnswerPanel({
                   onToggleReview={() => onToggleReview(key)}
                   current={currentKey === key}
                   onFocus={() => onFocusItem(key)}
-                  lineCount={lineCount}
+                  lineCount={lineCountOf(item)}
+                  figure={item.figureArea && renderFigure ? renderFigure(item, key) : null}
                 />
               );
             })}
@@ -78,6 +83,7 @@ function AnswerField({
   current,
   onFocus,
   lineCount,
+  figure,
 }: {
   fieldId: string;
   item: AnswerItem;
@@ -89,6 +95,7 @@ function AnswerField({
   current: boolean;
   onFocus: () => void;
   lineCount: number;
+  figure: ReactNode;
 }) {
   const inputId = `answer-${fieldId}`;
   const setText = (text: string) => onChange({ ...value, text });
@@ -126,12 +133,21 @@ function AnswerField({
       </div>
       {item.note && <p className="mb-1 text-xs text-neutral-600">※ {item.note}</p>}
 
-      {item.type === "diagram" && (
-        <p className="rounded border border-dashed bg-neutral-50 px-3 py-2 text-sm text-neutral-700">
-          問題冊子の{item.figure ?? "図"}に、線ツールでリレーションシップを描いて答えます。
-          <span className="ml-1 text-neutral-500">（描いた線：全体で{lineCount}本）</span>
-        </p>
-      )}
+      {item.type === "diagram" &&
+        (figure ? (
+          <div>
+            <p className="mb-1 text-xs text-neutral-600">
+              {item.figure ?? "図"}を問題冊子から切り出して表示しています。ここで描いた線は問題冊子にも出ます。
+              <span className="ml-1">（この図の線：{lineCount}本）</span>
+            </p>
+            {figure}
+          </div>
+        ) : (
+          <p className="rounded border border-dashed bg-neutral-50 px-3 py-2 text-sm text-neutral-700">
+            問題冊子の{item.figure ?? "図"}に、線ツールでリレーションシップを描いて答えます。
+            <span className="ml-1 text-neutral-500">（描いた線：全体で{lineCount}本）</span>
+          </p>
+        ))}
 
       {item.type === "choice" && (
         <div className="flex flex-wrap gap-2" role="radiogroup" aria-labelledby={inputId}>
