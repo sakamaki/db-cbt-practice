@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { AppHeader } from "@/components/app-header";
 import { Button } from "@/components/ui/button";
 import { formatDuration } from "@/lib/answers";
-import { fetchResults } from "@/lib/data";
+import { deleteResult, fetchResults } from "@/lib/data";
 import type { ResultSummary } from "@/lib/types";
 
 export default function ResultsPage() {
@@ -15,6 +15,17 @@ export default function ResultsPage() {
   useEffect(() => {
     fetchResults().then(setResults, (e) => setError(String(e)));
   }, []);
+
+  const remove = async (r: ResultSummary) => {
+    const label = `${new Date(r.finishedAt).toLocaleString("ja-JP")} 終了の ${r.eraLabel} ${r.subject}（${r.legacyName}）`;
+    if (!window.confirm(`${label} の結果を削除します。よろしいですか。\n（ファイルは results/deleted/ に移すので、手で戻せます）`)) return;
+    try {
+      await deleteResult(r.name);
+      setResults((rs) => rs?.filter((x) => x.name !== r.name) ?? null);
+    } catch (e) {
+      setError(String(e));
+    }
+  };
 
   return (
     <div className="flex h-full flex-col">
@@ -52,9 +63,17 @@ export default function ResultsPage() {
                     {r.selectedQuestions.length > 0 ? r.selectedQuestions.map((n) => `問${n}`).join("・") : "なし"}
                   </td>
                   <td className="px-2 py-2 tabular-nums">{formatDuration(r.elapsedSeconds)}</td>
-                  <td className="px-4 py-2 text-right">
+                  <td className="px-4 py-2 text-right whitespace-nowrap">
                     <Button asChild size="sm">
                       <Link href={`/results/${encodeURIComponent(r.name)}`}>振り返る</Link>
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="ml-2 text-red-700 hover:text-red-800"
+                      onClick={() => void remove(r)}
+                    >
+                      削除
                     </Button>
                   </td>
                 </tr>

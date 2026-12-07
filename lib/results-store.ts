@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { ExamResult, ResultSummary } from "./types";
 
@@ -46,6 +46,24 @@ export async function readResultFile(name: string): Promise<ExamResult | null> {
     return JSON.parse(await readFile(path.join(RESULTS_DIR, name), "utf8")) as ExamResult;
   } catch {
     return null;
+  }
+}
+
+/** 削除した結果の置き場所。消さずにここへ移すので、手で戻せる（一覧には出ない） */
+export const DELETED_DIR = path.join(RESULTS_DIR, "deleted");
+
+/** 結果を削除する（results/deleted/ へ移す）。なければ false */
+export async function deleteResultFile(name: string): Promise<boolean> {
+  if (!isValidResultName(name)) return false;
+  await mkdir(DELETED_DIR, { recursive: true });
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\..*$/, "");
+  try {
+    // 同じ名前を何度消しても上書きしないよう、移した時刻を付ける
+    await rename(path.join(RESULTS_DIR, name), path.join(DELETED_DIR, `${name.replace(/\.json$/, "")}_deleted-${stamp}.json`));
+    return true;
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return false;
+    throw e;
   }
 }
 

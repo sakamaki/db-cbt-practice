@@ -62,3 +62,7 @@
 ### `GET /api/results/<ファイル名>`
 
 `app/api/results/[name]/route.ts`。結果JSONを1つ返す。ファイル名は英数字・`_`・`-` と `.json` だけを受け付け、それ以外やないファイルは404。
+
+### `DELETE /api/results/<ファイル名>`
+
+`app/api/results/[name]/route.ts`。結果を削除する（2026-12-07 追加）。ファイルは消さず、`results/deleted/<元の名前>_deleted-<UTCの日時>.json` へ移す。一覧には出なくなるが、手で `results/` に戻せば元に戻る。成功は 204、ファイル名が正しくないかないファイルは404。

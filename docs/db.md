@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | カタログ | `data/catalog.json` | `scripts/build_catalog.py` |
 | 解答欄の定義 | `data/answer-sheets/<試験ID>.json` | `scripts/build_answer_sheet.py` の下書きを手で直す（UC-01） |
-| 演習の結果 | `results/<試験ID>_<YYYYMMDD-HHmm>.json` | 演習の終了時にアプリが書き出す（Git管理外） |
+| 演習の結果 | `results/<試験ID>_<YYYYMMDD-HHmm>.json` | 演習の終了時にアプリが書き出す（Git管理外）。削除したものは `results/deleted/` へ移す |
 | 画面の設定 | ブラウザの localStorage | アプリ |
 | 途中経過 | ブラウザの IndexedDB（データベース `db-cbt-practice`、ストア `progress`） | 演習中にアプリが保存する |
 

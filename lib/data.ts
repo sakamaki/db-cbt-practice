@@ -26,6 +26,12 @@ export const fetchResults = () => getJson<ResultSummary[]>("/api/results");
 export const fetchResult = (name: string) =>
   getJson<ExamResult>(`/api/results/${encodeURIComponent(name)}`);
 
+/** 結果を削除する（サーバー側では results/deleted/ へ移す） */
+export async function deleteResult(name: string): Promise<void> {
+  const res = await fetch(`/api/results/${encodeURIComponent(name)}`, { method: "DELETE" });
+  if (!res.ok) throw new Error(`結果を削除できない（${res.status}）`);
+}
+
 export async function saveResult(result: ExamResult): Promise<string> {
   const res = await fetch("/api/results", {
     method: "POST",
