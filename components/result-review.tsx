@@ -71,6 +71,7 @@ export function ResultReview({
         title={`結果：${result.eraLabel} 科目${result.subject}（${result.legacyName}）`}
       >
         <span className="text-xs text-slate-300">
+          {result.requiredCount}問・{Math.round(result.timeLimitSeconds / 60)}分 ／{" "}
           {new Date(result.finishedAt).toLocaleString("ja-JP")} 終了 ／ かかった時間{" "}
           {formatDuration(result.elapsedSeconds)}
           {result.finishedBy === "timeout" && "（時間切れ）"}

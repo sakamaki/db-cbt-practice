@@ -32,6 +32,7 @@ export default function ResultsPage() {
               <tr>
                 <th className="px-4 py-2 font-medium">終了した日時</th>
                 <th className="px-2 py-2 font-medium">試験</th>
+                <th className="px-2 py-2 font-medium">形式</th>
                 <th className="px-2 py-2 font-medium">選んだ問題</th>
                 <th className="px-2 py-2 font-medium">かかった時間</th>
                 <th className="px-4 py-2" />
@@ -43,6 +44,9 @@ export default function ResultsPage() {
                   <td className="px-4 py-2 tabular-nums">{new Date(r.finishedAt).toLocaleString("ja-JP")}</td>
                   <td className="px-2 py-2">
                     {r.eraLabel} {r.subject}（{r.legacyName}）
+                  </td>
+                  <td className="px-2 py-2 tabular-nums">
+                    {r.requiredCount}問・{Math.round(r.timeLimitSeconds / 60)}分
                   </td>
                   <td className="px-2 py-2">
                     {r.selectedQuestions.length > 0 ? r.selectedQuestions.map((n) => `問${n}`).join("・") : "なし"}

@@ -17,6 +17,8 @@ export type ExamProgress = {
   elapsedMs: number;
   /** 再開した回数 */
   resumeCount: number;
+  /** 解答する問題の数。省略は本番どおり（カタログの解答数）。2026-12-07 追加 */
+  requiredCount?: number;
   selected: number[];
   answers: Answers;
   annotations: Annotations;

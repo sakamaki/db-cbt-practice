@@ -67,6 +67,8 @@ export async function listResults(): Promise<ResultSummary[]> {
       subject: r.subject,
       legacyName: r.legacyName,
       selectedQuestions: r.selectedQuestions,
+      requiredCount: r.requiredCount,
+      timeLimitSeconds: r.timeLimitSeconds,
       finishedAt: r.finishedAt,
       elapsedSeconds: r.elapsedSeconds,
     });

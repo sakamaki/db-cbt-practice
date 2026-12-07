@@ -104,6 +104,7 @@ type Answers = Record<string /* <大問番号>:<欄のid> */, AnswerValue>;
 ```
 
 - 時刻は ISO 8601（UTC）。
+- `requiredCount`・`timeLimitSeconds`：解答する問題の数と制限時間。B-1 を「1問だけ」で解いたときは `1` と `2700`（45分）になる（2026-12-07 追加。以前の結果は本番どおりの値）。
 - `finishedBy`：`user`（「終了」→「OK」）か `timeout`（時間切れの自動終了）。
 - `answers` には、選んだ大問の**すべての欄**を入れる（未解答は `text` が空文字）。選ばなかった大問の解答は保存しない。
 - `charCount` は改行と空白も1字と数える（`\r\n` は1字）。
@@ -140,6 +141,7 @@ type ExamProgress = {
   savedAt: string;      // 最後に保存した時刻
   elapsedMs: number;    // これまでに使った時間。閉じている間は増えない
   resumeCount: number;  // 再開した回数
+  requiredCount?: number; // 解答する問題の数。省略は本番どおり（2026-12-07 追加）
   selected: number[];
   answers: Answers;
   annotations: Annotations;

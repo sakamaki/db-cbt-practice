@@ -90,3 +90,11 @@ export function formatDuration(seconds: number): string {
   const ss = String(sec).padStart(2, "0");
   return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
+
+/**
+ * 解答する問題数に応じた制限時間（秒）。本番の時間配分（試験時間 ÷ 解答数）に合わせる。
+ * 例：B-1 は90分で2問なので、1問だけなら45分。
+ */
+export function timeLimitFor(exam: { minutes: number; answer_count: number }, count: number): number {
+  return Math.round((exam.minutes * 60 * count) / exam.answer_count);
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import { Bookmark, ChevronLeft, ChevronRight, ListChecks, NotebookPen, PanelTop } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -27,7 +28,7 @@ import {
   reverseLine,
   toElbow,
 } from "@/lib/annotations";
-import { answerKey, buildResultAnswers, formatDuration, isAnswered } from "@/lib/answers";
+import { answerKey, buildResultAnswers, formatDuration, isAnswered, timeLimitFor } from "@/lib/answers";
 import { fileUrl, saveResult } from "@/lib/data";
 import { type ExamProgress, deleteProgress, loadProgress, saveProgress } from "@/lib/progress-store";
 import type { AnswerItem, AnswerSheet, AnswerValue, Answers, CatalogExam, ExamResult } from "@/lib/types";
@@ -70,15 +71,17 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
   const [memo, setMemo] = useState("");
   const [memoRect, setMemoRect] = useState<WindowRect | null>(null);
   const [questionRect, setQuestionRect] = useState<WindowRect | null>(null);
+  /** 解答する問題の数。本番どおり（カタログの解答数）か、1問だけ（B-1 の短い演習）。開始前に選ぶ */
+  const [requiredCount, setRequiredCount] = useState(exam.answer_count);
+  const shortForm = requiredCount < exam.answer_count;
 
-  const limitSeconds = exam.minutes * 60;
+  const limitSeconds = timeLimitFor(exam, requiredCount);
   // 再開する前は、保存してある使った時間を出す
   const elapsedMs = clock
     ? clock.elapsedBeforeMs + Math.max(0, now - clock.resumedAt)
     : (saved?.elapsedMs ?? 0);
   const elapsed = Math.floor(elapsedMs / 1000);
   const remaining = Math.max(0, limitSeconds - elapsed);
-  const requiredCount = exam.answer_count;
   const running = phase === "running";
 
   const selectedQuestions = useMemo(
@@ -122,13 +125,18 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
   useEffect(() => {
     let cancelled = false;
     loadProgress(exam.id).then(
-      (p) => !cancelled && setSaved(p),
+      (p) => {
+        if (cancelled) return;
+        setSaved(p);
+        // 中断した演習があれば、その形式（問題数と時間）で表示する
+        if (p) setRequiredCount(p.requiredCount ?? exam.answer_count);
+      },
       () => !cancelled && setSaved(null), // IndexedDB が使えなければ、再開なしで続ける
     );
     return () => {
       cancelled = true;
     };
-  }, [exam.id]);
+  }, [exam.id, exam.answer_count]);
 
   const start = () => {
     const t = Date.now();
@@ -149,6 +157,7 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
       resumeCount: saved.resumeCount + 1,
     });
     setNow(t);
+    setRequiredCount(saved.requiredCount ?? exam.answer_count);
     setSelected(saved.selected);
     setAnswers(saved.answers);
     setAnnotations(saved.annotations);
@@ -177,6 +186,7 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
       savedAt: new Date().toISOString(),
       elapsedMs: clock.elapsedBeforeMs + Math.max(0, Date.now() - clock.resumedAt),
       resumeCount: clock.resumeCount,
+      requiredCount,
       selected,
       answers,
       annotations,
@@ -187,7 +197,7 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
     progressRef.current = progress;
     const t = setTimeout(() => void saveProgress(progress).catch(() => {}), 300);
     return () => clearTimeout(t);
-  }, [phase, clock, exam.id, selected, answers, annotations, reviewKeys, memo, currentKey, elapsedBucket]);
+  }, [phase, clock, exam.id, requiredCount, selected, answers, annotations, reviewKeys, memo, currentKey, elapsedBucket]);
 
   // ページを閉じる・隠れるときにも保存する（間に合わないこともあるので、上の保存と併せて使う）
   useEffect(() => {
@@ -396,7 +406,9 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
     jumpTo(itemList[next].key);
   };
 
-  const title = `${exam.era_label} ${exam.exam} 科目${exam.subject}（${exam.legacy_name}）`;
+  const title =
+    `${exam.era_label} ${exam.exam} 科目${exam.subject}（${exam.legacy_name}）` +
+    (shortForm ? `　${requiredCount}問・${Math.round(limitSeconds / 60)}分` : "");
 
   return (
     <div className="relative flex h-full flex-col">
@@ -477,12 +489,19 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
         <ResizablePanel id="answer" defaultSize="38" minSize="20">
           <div className="h-full overflow-y-auto pb-24">
             {phase === "ready" ? (
-              <ReadyGuide exam={exam} saved={saved ?? null} onResume={resume} onDiscard={() => void discard()} />
+              <ReadyGuide
+                exam={exam}
+                saved={saved ?? null}
+                onResume={resume}
+                onDiscard={() => void discard()}
+                requiredCount={requiredCount}
+                onRequiredCountChange={setRequiredCount}
+              />
             ) : selectedQuestions.length === 0 ? (
               <div className="p-4 text-sm text-neutral-700">
                 <p>解答する問題が選ばれていません。</p>
                 <p className="mt-1">
-                  問題冊子を読んで解答する問題を決めたら、「問題選択」で{exam.answer_count}問を選んでください。
+                  問題冊子を読んで解答する問題を決めたら、「問題選択」で{requiredCount}問を選んでください。
                 </p>
                 <Button size="sm" className="mt-3" onClick={() => setSelectOpen(true)}>
                   問題選択
@@ -614,12 +633,19 @@ function ReadyGuide({
   saved,
   onResume,
   onDiscard,
+  requiredCount,
+  onRequiredCountChange,
 }: {
   exam: CatalogExam;
   saved: ExamProgress | null;
   onResume: () => void;
   onDiscard: () => void;
+  requiredCount: number;
+  onRequiredCountChange: (count: number) => void;
 }) {
+  // 解答数が2問以上の試験（B-1）は、1問だけ・短い時間でも解ける
+  const forms = exam.answer_count > 1 ? [exam.answer_count, 1] : [];
+  const savedCount = saved?.requiredCount ?? exam.answer_count;
   return (
     <div className="space-y-3 p-4 text-sm leading-relaxed text-neutral-800">
       {saved && (
@@ -629,7 +655,12 @@ function ReadyGuide({
             <dt className="text-neutral-600">中断した日時</dt>
             <dd>{new Date(saved.savedAt).toLocaleString("ja-JP")}</dd>
             <dt className="text-neutral-600">残り時間</dt>
-            <dd className="tabular-nums">{formatDuration(exam.minutes * 60 - saved.elapsedMs / 1000)}</dd>
+            <dd className="tabular-nums">{formatDuration(timeLimitFor(exam, savedCount) - saved.elapsedMs / 1000)}</dd>
+            <dt className="text-neutral-600">形式</dt>
+            <dd>
+              {savedCount}問・{Math.round(timeLimitFor(exam, savedCount) / 60)}分
+              {savedCount < exam.answer_count && "（1問だけ）"}
+            </dd>
             <dt className="text-neutral-600">選んだ問題</dt>
             <dd>{saved.selected.length > 0 ? saved.selected.map((n) => `問${n}`).join("・") : "なし"}</dd>
             <dt className="text-neutral-600">入力した欄</dt>
@@ -645,10 +676,41 @@ function ReadyGuide({
           </div>
         </div>
       )}
+      {!saved && forms.length > 0 && (
+        <fieldset className="rounded-md border-2 border-blue-600 bg-blue-50 p-3">
+          <legend className="rounded bg-blue-600 px-2 py-0.5 text-sm font-bold text-white">形式を選ぶ</legend>
+          <div className="mt-1 grid grid-cols-2 gap-2">
+            {forms.map((n) => {
+              const checked = requiredCount === n;
+              return (
+                <label
+                  key={n}
+                  className={cn(
+                    "flex cursor-pointer items-center gap-2 rounded border-2 px-3 py-2",
+                    checked ? "border-blue-700 bg-white shadow-sm" : "border-transparent bg-blue-100/60 hover:bg-blue-100",
+                  )}
+                >
+                  <input type="radio" name="form" checked={checked} onChange={() => onRequiredCountChange(n)} />
+                  <span>
+                    <span className="block font-bold">{n === exam.answer_count ? "本番どおり" : "1問だけ"}</span>
+                    <span className="block text-xs tabular-nums text-neutral-700">
+                      {n}問・{Math.round(timeLimitFor(exam, n) / 60)}分
+                    </span>
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+          <p className="mt-2 text-xs text-neutral-700">
+            時間がないときは「1問だけ」。時間は本番の時間配分（{exam.minutes}分 ÷ {exam.answer_count}問）に合わせています。
+          </p>
+        </fieldset>
+      )}
       <h2 className="text-base font-bold">開始前の準備</h2>
       <ul className="list-disc space-y-1 pl-5">
         <li>
-          試験時間は{exam.minutes}分、{exam.question_count}問中{exam.answer_count}問を解答します。
+          試験時間は{Math.round(timeLimitFor(exam, requiredCount) / 60)}分、{exam.question_count}問中{requiredCount}
+          問を解答します。
         </li>
         <li>左右の境界をドラッグして、問題と解答欄の幅を決めてください。</li>
         <li>拡大・縮小のスライダーで、問題の表示の大きさを決めてください。</li>

@@ -108,6 +108,9 @@ export type ResultSummary = {
   subject: string;
   legacyName: string;
   selectedQuestions: number[];
+  /** 解答する問題の数と制限時間。本番どおりか、1問だけの短い演習かを見分ける */
+  requiredCount: number;
+  timeLimitSeconds: number;
   finishedAt: string;
   elapsedSeconds: number;
 };
