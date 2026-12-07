@@ -88,6 +88,7 @@ export type ExamResult = {
   finishedAt: string;
   timeLimitSeconds: number;
   elapsedSeconds: number;
+  /** timeout は以前の結果だけ（2026-12-07 から時間切れでは終了しない） */
   finishedBy: "user" | "timeout";
   answers: ResultAnswer[];
   /** 問題冊子に付けたマーカーと、描いたリレーションシップの線（ステップ5で追加） */

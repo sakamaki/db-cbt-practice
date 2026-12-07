@@ -28,7 +28,8 @@ import {
   reverseLine,
   toElbow,
 } from "@/lib/annotations";
-import { answerKey, buildResultAnswers, formatDuration, isAnswered, timeLimitFor } from "@/lib/answers";
+import { answerKey, buildResultAnswers, formatRemaining, isAnswered, timeLimitFor } from "@/lib/answers";
+import { playChime, unlockChime } from "@/lib/chime";
 import { fileUrl, saveResult } from "@/lib/data";
 import { type ExamProgress, deleteProgress, loadProgress, saveProgress } from "@/lib/progress-store";
 import type { AnswerItem, AnswerSheet, AnswerValue, Answers, CatalogExam, ExamResult } from "@/lib/types";
@@ -81,7 +82,9 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
     ? clock.elapsedBeforeMs + Math.max(0, now - clock.resumedAt)
     : (saved?.elapsedMs ?? 0);
   const elapsed = Math.floor(elapsedMs / 1000);
-  const remaining = Math.max(0, limitSeconds - elapsed);
+  // 練習なので、制限時間を過ぎても終わらせない。超えた分はマイナスで数える（2026-12-07）
+  const remaining = limitSeconds - elapsed;
+  const overtime = remaining < 0;
   const running = phase === "running";
 
   const selectedQuestions = useMemo(
@@ -105,17 +108,17 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
     }
   });
 
-  // タイマー。時間切れになったら自動で終了する
-  const timedOutRef = useRef(false);
-  const finishRef = useRef<(by: ExamResult["finishedBy"]) => Promise<void>>(async () => {});
+  // タイマー。制限時間になったら音を鳴らす（1回だけ）。終了はしない
   useEffect(() => {
     if (phase !== "running" || !clock) return;
+    // 制限時間を過ぎてから再開したときは鳴らさない
+    let chimed = clock.elapsedBeforeMs >= limitSeconds * 1000;
     const t = setInterval(() => {
       const current = Date.now();
       setNow(current);
-      if (clock.elapsedBeforeMs + (current - clock.resumedAt) >= limitSeconds * 1000 && !timedOutRef.current) {
-        timedOutRef.current = true; // 保存に失敗しても自動では1回だけ。あとは確認ダイアログの「OK」で保存し直す
-        void finishRef.current("timeout");
+      if (!chimed && clock.elapsedBeforeMs + (current - clock.resumedAt) >= limitSeconds * 1000) {
+        chimed = true;
+        playChime();
       }
     }, 250);
     return () => clearInterval(t);
@@ -139,6 +142,7 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
   }, [exam.id, exam.answer_count]);
 
   const start = () => {
+    unlockChime();
     const t = Date.now();
     setClock({ startedAt: t, resumedAt: t, elapsedBeforeMs: 0, resumeCount: 0 });
     setNow(t);
@@ -149,6 +153,7 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
   /** 保存してある途中経過から再開する */
   const resume = () => {
     if (!saved) return;
+    unlockChime();
     const t = Date.now();
     setClock({
       startedAt: Date.parse(saved.startedAt),
@@ -248,10 +253,7 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
         startedAt: new Date(clock.startedAt).toISOString(),
         finishedAt: new Date(finishedAt).toISOString(),
         timeLimitSeconds: limitSeconds,
-        elapsedSeconds: Math.min(
-          limitSeconds,
-          Math.round((clock.elapsedBeforeMs + (finishedAt - clock.resumedAt)) / 1000),
-        ),
+        elapsedSeconds: Math.round((clock.elapsedBeforeMs + (finishedAt - clock.resumedAt)) / 1000),
         finishedBy,
         answers: buildResultAnswers(selectedQuestions, answers),
         annotations,
@@ -275,9 +277,6 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
     [annotations, answers, clock, exam, limitSeconds, memo, requiredCount, reviewKeys, router, selected, selectedQuestions],
   );
 
-  useEffect(() => {
-    finishRef.current = finish;
-  }, [finish]);
 
   // 線の編集
   const selectedLine = annotations.lines.find((l) => l.id === selectedLineId) ?? null;
@@ -348,7 +347,7 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
 
   const onToolChange = (t: Tool) => {
     setTool(t);
-    if (t.mode !== "line" && t.mode !== "normal") setSelectedLineId(null);
+    if (t.mode !== "normal") setSelectedLineId(null);
   };
 
   // 図の範囲が分かる欄は、その図の中の線だけを数える
@@ -439,13 +438,15 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
           </>
         )}
         <div className="flex items-baseline gap-1.5 pl-2" aria-live="off">
-          <span className="text-xs text-slate-300">残り時間</span>
+          <span className={`text-xs ${overtime ? "font-bold text-red-400" : "text-slate-300"}`}>
+            {overtime ? "超過" : "残り時間"}
+          </span>
           <span
-            className={`w-[4.5em] text-right font-mono text-lg font-bold tabular-nums ${
+            className={`w-[5em] text-right font-mono text-lg font-bold tabular-nums ${
               running && remaining <= 300 ? "text-red-400" : ""
             }`}
           >
-            {formatDuration(remaining)}
+            {formatRemaining(remaining)}
           </span>
         </div>
       </AppHeader>
@@ -622,7 +623,7 @@ export function ExamScreen({ exam, sheet }: { exam: CatalogExam; sheet: AnswerSh
         requiredCount={requiredCount}
         saving={saving}
         error={saveError}
-        onConfirm={() => void finish(timedOutRef.current ? "timeout" : "user")}
+        onConfirm={() => void finish("user")}
       />
     </div>
   );
@@ -655,7 +656,7 @@ function ReadyGuide({
             <dt className="text-neutral-600">中断した日時</dt>
             <dd>{new Date(saved.savedAt).toLocaleString("ja-JP")}</dd>
             <dt className="text-neutral-600">残り時間</dt>
-            <dd className="tabular-nums">{formatDuration(timeLimitFor(exam, savedCount) - saved.elapsedMs / 1000)}</dd>
+            <dd className="tabular-nums">{formatRemaining(Math.floor(timeLimitFor(exam, savedCount) - saved.elapsedMs / 1000))}</dd>
             <dt className="text-neutral-600">形式</dt>
             <dd>
               {savedCount}問・{Math.round(timeLimitFor(exam, savedCount) / 60)}分
@@ -712,6 +713,7 @@ function ReadyGuide({
           試験時間は{Math.round(timeLimitFor(exam, requiredCount) / 60)}分、{exam.question_count}問中{requiredCount}
           問を解答します。
         </li>
+        <li>時間になると音が鳴ります。練習なので終了はせず、超えた時間を「-」付きで数え続けます。結果には、かかった時間をそのまま残します。</li>
         <li>左右の境界をドラッグして、問題と解答欄の幅を決めてください。</li>
         <li>拡大・縮小のスライダーで、問題の表示の大きさを決めてください。</li>
         <li>画面右上で、解像度とフルスクリーンを切り替えられます。</li>
@@ -721,7 +723,7 @@ function ReadyGuide({
       <h2 className="pt-2 text-base font-bold">解くための道具</h2>
       <ul className="list-disc space-y-1 pl-5">
         <li>問題の上の帯：マーカー（赤・青・黄、ドラッグで矩形）、消しゴム、クリア、リレーションシップの線（1対1、1対多）、三角（スーパータイプ／サブタイプ）。</li>
-        <li>線は「通常」でクリックすると選べ、種類の変更・向きの反転・削除ができます。選んだ線は、端の丸で端点を動かし、線の途中の小さな丸をドラッグすると折り曲げられます。曲げた点はダブルクリックで消せます。Esc で通常に戻ります。</li>
+        <li>線ツールでは、ドラッグして離すと線が確定します。最後に引いた線の終点（薄い丸）から続けてドラッグすると、折れ線として1本のまま伸ばせます。別の線にしたいときは、終点以外から引き始めるか、帯の線のボタンを押し直してください。描いた線は「通常」でクリックすると選べ、種類の変更・向きの反転・削除ができます。選んだ線は、端の丸で端点を動かし、線の途中の小さな丸をドラッグすると折り曲げられます。曲げた点はダブルクリックで消せます。Esc で通常に戻ります。</li>
         <li>線の端をほかの線や三角の近くまで持っていくと、その上につながります（緑の丸が目印）。三角では頂点と底辺の中点に優先してつながります。</li>
         <li>三角（帯の△）：クリックで置きます。通常モードでドラッグして動かし、ダブルクリックで向きを変えます（上→右→下→左）。1つの三角から複数のサブタイプに分かれる形は、三角を置き、スーパータイプから頂点へ、各サブタイプから底辺へ、端なしの線（1対1）を引きます。</li>
         <li>画面の下の帯：解答状況、メモ、問題（別画面）、後で見直す、前の欄・次の欄。</li>

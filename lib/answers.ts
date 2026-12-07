@@ -91,6 +91,11 @@ export function formatDuration(seconds: number): string {
   return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
 
+/** 残り時間。制限時間を過ぎたら「-」を付けて超過した時間を出す */
+export function formatRemaining(seconds: number): string {
+  return seconds < 0 ? `-${formatDuration(-seconds)}` : formatDuration(seconds);
+}
+
 /**
  * 解答する問題数に応じた制限時間（秒）。本番の時間配分（試験時間 ÷ 解答数）に合わせる。
  * 例：B-1 は90分で2問なので、1問だけなら45分。

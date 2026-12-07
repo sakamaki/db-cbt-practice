@@ -45,7 +45,7 @@ type Props = {
 
 type Draft =
   | { kind: "marker"; x0: number; y0: number; x1: number; y1: number }
-  | { kind: "line"; x0: number; y0: number; x1: number; y1: number };
+  | { kind: "line"; x0: number; y0: number; x1: number; y1: number; extend?: string };
 
 /** 1ページ分の重ね描きの層 */
 export function AnnotationLayer({
@@ -65,6 +65,11 @@ export function AnnotationLayer({
   const [triDrag, setTriDrag] = useState<{ id: string; dx: number; dy: number } | null>(null);
   /** 線の端がほかの線に吸い付いている位置（目印を出す） */
   const [snapAt, setSnapAt] = useState<Point | null>(null);
+  /**
+   * 続けて引ける線。最後に引いた線の終点からドラッグすると、その線に区間を足して1本のまま伸ばす。
+   * 道具（tool）ごとに持ち、帯の線のボタンを押し直す・Esc・別の道具に替えると区切れる
+   */
+  const [chain, setChain] = useState<{ id: string; tool: Tool } | null>(null);
   // ドラッグ中の window のイベントから最新の値を使うため、描画のたびに控えておく
   const latest = useRef({ annotations, onChange, width, height });
   useEffect(() => {
@@ -76,6 +81,8 @@ export function AnnotationLayer({
   const markers = annotations.markers.filter((m) => m.page === page);
   const lines = annotations.lines.filter((l) => l.page === page);
   const triangles = (annotations.triangles ?? []).filter((t) => t.page === page);
+  const chainLine =
+    chain && chain.tool === tool && tool.mode === "line" ? lines.find((l) => l.id === chain.id) : undefined;
 
   // 枠が transform: scale() で縮小されていても正しく取れるよう、画面上の矩形との比で求める
   const toRelative = (e: React.PointerEvent) => {
@@ -97,7 +104,16 @@ export function AnnotationLayer({
       onChange?.({ ...annotations, triangles: [...(annotations.triangles ?? []), t] });
       return;
     }
-    if (tool.mode === "line") p = snapToLines(p, lines, width, height, LINE_SNAP_PX, triangles) ?? p;
+    if (tool.mode === "line") {
+      // 最後に引いた線の終点から引き始めたら、その線を伸ばす
+      if (chainLine && Math.hypot((p.x - chainLine.x2) * width, (p.y - chainLine.y2) * height) <= LINE_SNAP_PX) {
+        const { x2: x, y2: y } = chainLine;
+        setDraft({ kind: "line", x0: x, y0: y, x1: x, y1: y, extend: chainLine.id });
+        onSelectLine?.(null);
+        return;
+      }
+      p = snapToLines(p, lines, width, height, LINE_SNAP_PX, triangles) ?? p;
+    }
     setDraft({ kind: tool.mode === "marker" ? "marker" : "line", x0: p.x, y0: p.y, x1: p.x, y1: p.y });
     onSelectLine?.(null);
   };
@@ -109,7 +125,9 @@ export function AnnotationLayer({
       // 始点と縦・横に揃えやすくし、ほかの線の近くならその上につなぐ
       if (Math.abs(p.x - draft.x0) * width < SNAP_PX) p = { ...p, x: draft.x0 };
       if (Math.abs(p.y - draft.y0) * height < SNAP_PX) p = { ...p, y: draft.y0 };
-      const s = snapToLines(p, lines, width, height, LINE_SNAP_PX, triangles);
+      // 伸ばしている線そのものには吸い付かせない
+      const others = draft.extend ? lines.filter((l) => l.id !== draft.extend) : lines;
+      const s = snapToLines(p, others, width, height, LINE_SNAP_PX, triangles);
       setSnapAt(s);
       if (s) p = s;
     }
@@ -133,6 +151,16 @@ export function AnnotationLayer({
     } else if (draft.kind === "line" && tool.mode === "line") {
       const len = Math.hypot((draft.x1 - draft.x0) * width, (draft.y1 - draft.y0) * height);
       if (len < MIN_LINE_PX) return;
+      if (draft.extend) {
+        // 終点を折り曲げ点にして、新しい終点まで伸ばす
+        onChange({
+          ...annotations,
+          lines: annotations.lines.map((l) =>
+            l.id === draft.extend ? withPoints(l, [...linePoints(l), { x: draft.x1, y: draft.y1 }]) : l,
+          ),
+        });
+        return;
+      }
       const line: RelationLine = {
         id: newId(),
         page,
@@ -142,8 +170,10 @@ export function AnnotationLayer({
         y2: draft.y1,
         kind: tool.kind,
       };
+      // 引いた線は選ばずにそのまま確定し、続けて次の線を引けるようにする（2026-12-07）。
+      // 編集（種類・向き・折り曲げ・削除）は「通常」で線をクリックして行う
       onChange({ ...annotations, lines: [...annotations.lines, line] });
-      onSelectLine?.(line.id);
+      setChain({ id: line.id, tool });
     }
   };
 
@@ -258,8 +288,9 @@ export function AnnotationLayer({
     onChange?.({ ...annotations, lines: annotations.lines.filter((l) => l.id !== id) });
 
   const erasing = editable && tool.mode === "eraser";
-  const linesClickable = editable && (tool.mode === "normal" || tool.mode === "line" || erasing);
-  const handleLine = editable && !erasing ? lines.find((l) => l.id === selectedLineId) : undefined;
+  // 線モードでは線をクリックで選ばない。ほかの線の上からでも新しい線を引き始められるようにする
+  const linesClickable = editable && (tool.mode === "normal" || erasing);
+  const handleLine = editable && tool.mode === "normal" ? lines.find((l) => l.id === selectedLineId) : undefined;
 
   return (
     <div
@@ -307,20 +338,22 @@ export function AnnotationLayer({
         />
       )}
       <svg className="absolute inset-0 overflow-visible" width={width} height={height}>
-        {lines.map((l) => (
-          <LineShape
-            key={l.id}
-            line={l}
-            width={width}
-            height={height}
-            selected={l.id === selectedLineId}
-            clickable={linesClickable}
-            onClick={() => (erasing ? eraseLine(l.id) : onSelectLine?.(l.id))}
-          />
-        ))}
+        {lines
+          .filter((l) => !(draft?.kind === "line" && l.id === draft.extend))
+          .map((l) => (
+            <LineShape
+              key={l.id}
+              line={l}
+              width={width}
+              height={height}
+              selected={l.id === selectedLineId}
+              clickable={linesClickable}
+              onClick={() => (erasing ? eraseLine(l.id) : onSelectLine?.(l.id))}
+            />
+          ))}
         {draft?.kind === "line" && tool.mode === "line" && (
           <LineShape
-            line={{ id: "draft", page, x1: draft.x0, y1: draft.y0, x2: draft.x1, y2: draft.y1, kind: tool.kind }}
+            line={draftLine(draft, lines, page, tool.kind)}
             width={width}
             height={height}
             selected={false}
@@ -360,6 +393,19 @@ export function AnnotationLayer({
             onPointDoubleClick={(i) => removeBend(handleLine, i)}
           />
         )}
+        {/* 続けて引ける終点の目印 */}
+        {chainLine && !draft && (
+          <circle
+            cx={chainLine.x2 * width}
+            cy={chainLine.y2 * height}
+            r={4}
+            fill={LINE_COLOR}
+            fillOpacity={0.35}
+            stroke={LINE_COLOR}
+            strokeWidth={1}
+            pointerEvents="none"
+          />
+        )}
         {/* 線の端がほかの線につながる位置の目印 */}
         {snapAt && (
           <circle
@@ -375,6 +421,13 @@ export function AnnotationLayer({
       </svg>
     </div>
   );
+}
+
+/** ドラッグ中の線。伸ばしているときは、元の線に今の区間を足した形 */
+function draftLine(draft: Extract<Draft, { kind: "line" }>, lines: RelationLine[], page: number, kind: LineKind): RelationLine {
+  const base = draft.extend ? lines.find((l) => l.id === draft.extend) : undefined;
+  if (base) return withPoints({ ...base, id: "draft" }, [...linePoints(base), { x: draft.x1, y: draft.y1 }]);
+  return { id: "draft", page, x1: draft.x0, y1: draft.y0, x2: draft.x1, y2: draft.y1, kind };
 }
 
 function LineShape({

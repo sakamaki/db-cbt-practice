@@ -62,7 +62,14 @@ export default function ResultsPage() {
                   <td className="px-2 py-2">
                     {r.selectedQuestions.length > 0 ? r.selectedQuestions.map((n) => `問${n}`).join("・") : "なし"}
                   </td>
-                  <td className="px-2 py-2 tabular-nums">{formatDuration(r.elapsedSeconds)}</td>
+                  <td className="px-2 py-2 tabular-nums">
+                    {formatDuration(r.elapsedSeconds)}
+                    {r.elapsedSeconds > r.timeLimitSeconds && (
+                      <span className="ml-1 text-xs text-red-600">
+                        +{formatDuration(r.elapsedSeconds - r.timeLimitSeconds)}超過
+                      </span>
+                    )}
+                  </td>
                   <td className="px-4 py-2 text-right whitespace-nowrap">
                     <Button asChild size="sm">
                       <Link href={`/results/${encodeURIComponent(r.name)}`}>振り返る</Link>

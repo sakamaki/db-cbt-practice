@@ -74,6 +74,11 @@ export function ResultReview({
           {result.requiredCount}問・{Math.round(result.timeLimitSeconds / 60)}分 ／{" "}
           {new Date(result.finishedAt).toLocaleString("ja-JP")} 終了 ／ かかった時間{" "}
           {formatDuration(result.elapsedSeconds)}
+          {result.elapsedSeconds > result.timeLimitSeconds && (
+            <span className="font-bold text-red-300">
+              （{formatDuration(result.elapsedSeconds - result.timeLimitSeconds)} 超過）
+            </span>
+          )}
           {result.finishedBy === "timeout" && "（時間切れ）"}
         </span>
         <Button asChild size="sm" variant="secondary" className="h-7">

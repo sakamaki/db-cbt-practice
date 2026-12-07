@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AppHeader } from "@/components/app-header";
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/native-select";
-import { formatDuration } from "@/lib/answers";
+import { formatRemaining, timeLimitFor } from "@/lib/answers";
 import { fetchAnswerSheetIds, fetchCatalog, fetchResults } from "@/lib/data";
 import { type ExamProgress, listProgress } from "@/lib/progress-store";
 import type { CatalogExam, ResultSummary } from "@/lib/types";
@@ -140,7 +140,7 @@ export default function HomePage() {
                           </Button>
                           {paused && (
                             <span className="text-xs text-amber-700" title={`中断した日時 ${new Date(paused.savedAt).toLocaleString("ja-JP")}`}>
-                              中断中（残り{formatDuration(e.minutes * 60 - paused.elapsedMs / 1000)}）
+                              中断中（残り{formatRemaining(Math.floor(timeLimitFor(e, paused.requiredCount ?? e.answer_count) - paused.elapsedMs / 1000))}）
                             </span>
                           )}
                         </div>
