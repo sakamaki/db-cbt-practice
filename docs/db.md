@@ -126,7 +126,8 @@ type Answers = Record<string /* <大問番号>:<欄のid> */, AnswerValue>;
 ```
 
 - `color`：`red`／`blue`／`yellow`。
-- `kind`：`one-to-one`／`one-to-many`／`supertype`。`one-to-many` は (x2, y2) の側が「多」、`supertype` は (x2, y2) の側がスーパータイプ。
+- `kind`：`one-to-one`／`one-to-many`／`supertype`。`one-to-many` は (x2, y2) の側が「多」、`supertype` は (x2, y2) の側がスーパータイプ（2026-12-07 から描けない。以前に描いたものの表示だけ）。
+- `triangles`：三角のマークの配列 `[{ "id": "…", "page": 8, "x": 0.32, "y": 0.71, "dir": "up" }]`。(x, y) は三角の中心、`dir` は頂点の向き（`up`／`right`／`down`／`left`）。2026-12-07 追加。以前の途中経過・結果JSONにはない（ないときは空として扱う）。
 - `points`：折り曲げ点の配列 `[{ "x": 0.63, "y": 0.30 }, …]`（始点側から順に）。直線のときは持たない（2026-12-06 追加。以前の結果JSON・途中経過はそのまま読める）。
 
 ## 途中経過（IndexedDB、`lib/progress-store.ts`）

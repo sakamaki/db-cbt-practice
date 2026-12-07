@@ -28,6 +28,13 @@ export const LINE_KINDS = {
 
 export type LineKind = keyof typeof LINE_KINDS;
 
+/**
+ * 道具の帯・選んだ線の帯で選べる線の種類。
+ * スーパータイプ／サブタイプは三角のマークと端なしの線で描くので選ばせない（2026-12-07）。
+ * 以前に描いた supertype の線は、そのまま表示する。
+ */
+export const SELECTABLE_LINE_KINDS: LineKind[] = ["one-to-one", "one-to-many"];
+
 export type Point = { x: number; y: number };
 
 /**
@@ -133,16 +140,113 @@ export function toElbow(l: RelationLine): RelationLine {
   return { ...l, points: [isA ? cornerB : cornerA] };
 }
 
-export type Annotations = { markers: Marker[]; lines: RelationLine[] };
+/** 三角の向き（頂点の向く方。スーパータイプの側） */
+export type TriangleDir = "up" | "right" | "down" | "left";
 
-export const EMPTY_ANNOTATIONS: Annotations = { markers: [], lines: [] };
+/**
+ * 三角のマーク（スーパータイプ／サブタイプの分かれ目）。(x, y) は三角の中心。
+ * 線とは別に置き、頂点・底辺に線をつなぐ（2026-12-07 追加）。
+ */
+export type TriangleMark = { id: string; page: number; x: number; y: number; dir: TriangleDir };
+
+/** triangles は 2026-12-07 追加。以前の途中経過・結果JSONにはない */
+export type Annotations = { markers: Marker[]; lines: RelationLine[]; triangles?: TriangleMark[] };
+
+export const EMPTY_ANNOTATIONS: Annotations = { markers: [], lines: [], triangles: [] };
+
+/** 三角の大きさ。ページの幅に対する割合で決め、拡大率を変えても図との釣り合いが変わらないようにする */
+const TRI_HEIGHT = 0.016;
+const TRI_HALF_BASE = 0.0095;
+
+export const NEXT_DIR: Record<TriangleDir, TriangleDir> = { up: "right", right: "down", down: "left", left: "up" };
+
+/**
+ * 三角の頂点・底辺の両端・底辺の中点（相対座標）。
+ * 幅と高さの比（aspect = 表示の高さ ÷ 幅）で、縦方向の長さを相対座標に直す。
+ */
+export function triangleGeometry(t: TriangleMark, aspect: number) {
+  const h = TRI_HEIGHT / 2;
+  const b = TRI_HALF_BASE;
+  // 頂点が上向きのときの、中心からのずれ（ページ幅を1とした長さ）
+  const base = { apex: [0, -h], left: [-b, h], right: [b, h], mid: [0, h] } as const;
+  const rot = ([dx, dy]: readonly [number, number]): [number, number] => {
+    switch (t.dir) {
+      case "up":
+        return [dx, dy];
+      case "right":
+        return [-dy, dx];
+      case "down":
+        return [-dx, -dy];
+      case "left":
+        return [dy, -dx];
+    }
+  };
+  const at = (v: readonly [number, number]): Point => {
+    const [dx, dy] = rot(v);
+    return { x: t.x + dx, y: t.y + dy / aspect };
+  };
+  return { apex: at(base.apex), left: at(base.left), right: at(base.right), mid: at(base.mid) };
+}
 
 export type Tool =
   | { mode: "normal" }
   | { mode: "marker"; color: MarkerColor }
   | { mode: "eraser" }
-  | { mode: "line"; kind: LineKind };
+  | { mode: "line"; kind: LineKind }
+  | { mode: "triangle" };
 
 export function newId(): string {
   return Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+}
+
+/**
+ * 点 p を、近くにあるほかの線の上へ吸い寄せる（線の端をほかの線につなぐため）。
+ * 距離は表示上のピクセルで測る（width・height はページの表示の大きさ）。
+ * いちばん近い線の上の点が px 以内なら、その点を返す。なければ null。
+ */
+export function snapToLines(
+  p: Point,
+  lines: RelationLine[],
+  width: number,
+  height: number,
+  px: number,
+  triangles: TriangleMark[] = [],
+): Point | null {
+  // 三角の頂点と底辺の中点には、線の上より優先してつなぐ
+  const aspect = height / width;
+  let near: { d: number; q: Point } | null = null;
+  for (const t of triangles) {
+    const g = triangleGeometry(t, aspect);
+    for (const q of [g.apex, g.mid]) {
+      const d = Math.hypot((p.x - q.x) * width, (p.y - q.y) * height);
+      if (d <= px && (!near || d < near.d)) near = { d, q };
+    }
+  }
+  if (near) return near.q;
+
+  const polylines = [
+    ...lines.map(linePoints),
+    ...triangles.map((t) => {
+      const g = triangleGeometry(t, aspect);
+      return [g.apex, g.left, g.right, g.apex];
+    }),
+  ];
+  let best: { d: number; q: Point } | null = null;
+  for (const pts of polylines) {
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i];
+      const b = pts[i + 1];
+      // ピクセルの座標で、線分の上のいちばん近い点を求める
+      const ax = a.x * width, ay = a.y * height;
+      const bx = b.x * width, by = b.y * height;
+      const qx = p.x * width, qy = p.y * height;
+      const dx = bx - ax, dy = by - ay;
+      const len2 = dx * dx + dy * dy;
+      const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((qx - ax) * dx + (qy - ay) * dy) / len2));
+      const cx = ax + t * dx, cy = ay + t * dy;
+      const d = Math.hypot(qx - cx, qy - cy);
+      if (d <= px && (!best || d < best.d)) best = { d, q: { x: cx / width, y: cy / height } };
+    }
+  }
+  return best?.q ?? null;
 }

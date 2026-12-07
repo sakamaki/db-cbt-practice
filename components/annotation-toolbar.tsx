@@ -2,7 +2,7 @@
 
 import { cn } from "cn";
 import { Eraser, MousePointer2 } from "lucide-react";
-import { LINE_KINDS, type LineKind, MARKER_COLORS, type MarkerColor, type Tool } from "@/lib/annotations";
+import { LINE_KINDS, type LineKind, SELECTABLE_LINE_KINDS, MARKER_COLORS, type MarkerColor, type Tool } from "@/lib/annotations";
 
 type Props = {
   tool: Tool;
@@ -14,7 +14,7 @@ type Props = {
   linesOnly?: boolean;
 };
 
-/** 通常・マーカー（3色）・消しゴム・線（3種類）・クリア */
+/** 通常・マーカー（3色）・消しゴム・線（3種類）・三角・クリア */
 export function AnnotationToolbar({ tool, onToolChange, onClearMarkers, disabled, linesOnly }: Props) {
   return (
     <div className={cn("flex items-center gap-1", disabled && "pointer-events-none opacity-40")}>
@@ -46,7 +46,7 @@ export function AnnotationToolbar({ tool, onToolChange, onClearMarkers, disabled
       </button>
       )}
       <Divider />
-      {(Object.keys(LINE_KINDS) as LineKind[]).map((k) => (
+      {SELECTABLE_LINE_KINDS.map((k) => (
         <ToolButton
           key={k}
           active={tool.mode === "line" && tool.kind === k}
@@ -56,6 +56,15 @@ export function AnnotationToolbar({ tool, onToolChange, onClearMarkers, disabled
           <LineIcon kind={k} />
         </ToolButton>
       ))}
+      <ToolButton
+        active={tool.mode === "triangle"}
+        onClick={() => onToolChange({ mode: "triangle" })}
+        title="三角（スーパータイプ／サブタイプの分かれ目）：クリックで置く。通常モードでドラッグして動かし、ダブルクリックで向きを変える"
+      >
+        <svg width="14" height="12" viewBox="0 0 14 12" className="text-blue-800">
+          <polygon points="7,1.5 12.5,10.5 1.5,10.5" fill="white" stroke="currentColor" strokeWidth="1.4" />
+        </svg>
+      </ToolButton>
     </div>
   );
 }
@@ -95,17 +104,8 @@ function Divider() {
 function LineIcon({ kind }: { kind: LineKind }) {
   return (
     <svg width="16" height="12" viewBox="0 0 16 12" className="text-blue-800">
-      {kind === "supertype" ? (
-        <>
-          <line x1="1" y1="6" x2="9" y2="6" stroke="currentColor" strokeWidth="1.5" />
-          <polygon points="9,2 15,6 9,10" fill="white" stroke="currentColor" strokeWidth="1.3" />
-        </>
-      ) : (
-        <>
-          <line x1="1" y1="6" x2="15" y2="6" stroke="currentColor" strokeWidth="1.5" />
-          {kind === "one-to-many" && <polyline points="10,2 15,6 10,10" fill="none" stroke="currentColor" strokeWidth="1.5" />}
-        </>
-      )}
+      <line x1="1" y1="6" x2="15" y2="6" stroke="currentColor" strokeWidth="1.5" />
+      {kind === "one-to-many" && <polyline points="10,2 15,6 10,10" fill="none" stroke="currentColor" strokeWidth="1.5" />}
     </svg>
   );
 }
