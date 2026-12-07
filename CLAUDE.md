@@ -41,6 +41,7 @@
 | `mise.toml` | 開発に使う道具（poppler） | 管理する |
 | `data/answer-sheets/*.draft.json` | 解答欄の定義の下書き | 除外 |
 | `app/`、`components/`、`lib/` | Next.js のアプリ（`components/ui/` は shadcn/ui）。API は `docs/api.md`、データの形は `docs/db.md` | 管理する |
+| `.claude/skills/add-past-exam/` | 過去問を足す手順のスキル（試験IDの説明、カタログと解答欄の定義の作り方） | 管理する |
 | `scripts/build_catalog.py` | `programs/` から `data/catalog.json` を作る | 管理する |
 | `scripts/build_answer_sheet.py` | 解答例PDFから解答欄の定義の下書きを作る | 管理する |
 | `spike/` | 技術検証のスクリプトと結果 | 管理する |
