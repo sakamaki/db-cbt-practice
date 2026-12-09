@@ -1,3 +1,5 @@
+このプロジェクトの方針・ルール・ディレクトリ構成は `CLAUDE.md` を参照すること。初期セットアップや過去問追加のスキルは `.claude/skills/` にある。
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
